@@ -889,7 +889,8 @@
       "suggestTask": "recomendado",
       "createTask": "Crear tarea",
       "joinTask": "Añadir a la tarea",
-      "leaveTask": "Quitar de la tarea"
+      "leaveTask": "Quitar de la tarea",
+      "color": "Colour"
     },
     "smart": {
       "title": "Bus domótico",
@@ -1115,6 +1116,16 @@
       "fromLinks": "from terminal links",
       "position": "Switch position",
       "positionOff": "0 (off)"
+    },
+    "colorAuto": "Auto (from conductor)",
+    "color": {
+      "brown": "brown",
+      "black": "black",
+      "grey": "grey",
+      "blue": "blue",
+      "green-yellow": "green-yellow",
+      "red": "red",
+      "white": "white"
     }
   },
   "landing": {

@@ -889,7 +889,8 @@
       "suggestTask": "рекомендуем",
       "createTask": "Создать задание",
       "joinTask": "Добавить к заданию",
-      "leaveTask": "Убрать из задания"
+      "leaveTask": "Убрать из задания",
+      "color": "Colour"
     },
     "smart": {
       "title": "Шина умного дома",
@@ -1115,6 +1116,16 @@
       "fromLinks": "from terminal links",
       "position": "Switch position",
       "positionOff": "0 (off)"
+    },
+    "colorAuto": "Auto (from conductor)",
+    "color": {
+      "brown": "brown",
+      "black": "black",
+      "grey": "grey",
+      "blue": "blue",
+      "green-yellow": "green-yellow",
+      "red": "red",
+      "white": "white"
     }
   },
   "landing": {
