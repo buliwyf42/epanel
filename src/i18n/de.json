@@ -793,7 +793,12 @@
       "file": "aus Datei",
       "new": "neues Projekt",
       "preview": "Vorschau aus dem Editor"
-    }
+    },
+    "panelTitle": "Verteileransicht",
+    "showScrews": "Klemmschrauben",
+    "showScrewsHint": "Schrauben über und unter jedem Gerät zeigen: wie eingetragen, sonst die Standardbelegung nach Polzahl.",
+    "showTerminalIds": "Klemmenbezeichnungen",
+    "showTerminalIdsHint": "Die Bezeichnungen der Klemmen neben den Schrauben anzeigen."
   },
   "editor": {
     "title": "Editor",
