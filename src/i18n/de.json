@@ -128,11 +128,12 @@
       "other": "Sonstiges",
       "afdd": "Brandschutzschalter",
       "fuse": "Sicherung",
+      "neozed": "NEOZED-Sicherung",
       "time-relay": "Zeitschaltuhr",
       "impulse-relay": "Stromstoßschalter",
       "dimmer": "Dimmer",
       "psu": "Netzteil 12/24 V",
-      "ats": "Automatischer Umschalter",
+      "ats": "Umschalter Netz/Ersatz",
       "ups": "USV"
     },
     "typeShort": {
@@ -155,6 +156,7 @@
       "other": "Sonstiges",
       "afdd": "AFDD",
       "fuse": "Sicherung",
+      "neozed": "NEOZED",
       "time-relay": "Zeituhr",
       "impulse-relay": "Stromstoß",
       "dimmer": "Dimmer",
@@ -214,11 +216,12 @@
       "other": "Alles, was nicht in dieser Liste steht",
       "afdd": "Trennt den Stromkreis bei Störlichtbögen: lockerer Kontakt, beschädigte Leitung",
       "fuse": "Schmelzeinsatz im Halter. Brennt bei Überlast durch, nur durch gleichen Nennstrom ersetzen",
+      "neozed": "D0-Schraubsicherungen im Sockel, je Pol eine runde Kappe. Der farbige Kennmelder fällt heraus, wenn die Sicherung auslöst",
       "time-relay": "Schaltet eine Last nach Zeitplan: Boiler, Beleuchtung, Handtuchheizkörper",
       "impulse-relay": "Licht, das über Taster von mehreren Stellen geschaltet wird",
       "dimmer": "Regelt die Helligkeit stufenlos",
       "psu": "Versorgt LED-Streifen, Sensoren, Kleinspannungsgeräte",
-      "ats": "Schaltet die Wohnung bei Ausfall auf eine zweite Einspeisung oder einen Generator um",
+      "ats": "Schaltet zwischen Netz und zweiter Einspeisung oder Generator um, von Hand (I–0–II) oder automatisch",
       "ups": "Hält Router, Heizkessel oder Pumpe bei Stromausfall per Akku in Betrieb"
     }
   },

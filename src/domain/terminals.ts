@@ -94,7 +94,7 @@ function conductorsFor(d: Device): (Terminal['conductor'] | undefined)[] {
 }
 
 // devices whose terminals follow their poles closely enough to draw them without a list
-const POLE_LAYOUT_TYPES: readonly Device['type'][] = ['mcb', 'rcd', 'rcbo', 'afdd', 'switch', 'fuse', 'meter', 'contactor', 'ats']
+const POLE_LAYOUT_TYPES: readonly Device['type'][] = ['mcb', 'rcd', 'rcbo', 'afdd', 'switch', 'fuse', 'neozed', 'meter', 'contactor', 'ats']
 
 // what the panel draws: the entered terminals, else the standard set for pole-based types, else nothing (one screw
 // per module then)
