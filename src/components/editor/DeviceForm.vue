@@ -79,7 +79,8 @@ const upstreamOptions = computed(() => {
       }
     }
   }
-  return d.value.devices.filter((x) => !banned.has(x.id) && x.type !== 'bus' && x.type !== 'terminal')
+  // terminal blocks may feed: a coarse "fed from the block" until the terminal links are known
+  return d.value.devices.filter((x) => !banned.has(x.id) && x.type !== 'bus')
 })
 
 function circuit() {
