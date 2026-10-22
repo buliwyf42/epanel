@@ -79,7 +79,7 @@ const upstreamOptions = computed(() => {
       }
     }
   }
-  // terminal blocks may feed: a coarse "fed from the block" until the terminal links are known
+  // terminal blocks distribute a feed to several devices, so they are valid feeders; busbars stay out
   return d.value.devices.filter((x) => !banned.has(x.id) && x.type !== 'bus')
 })
 
