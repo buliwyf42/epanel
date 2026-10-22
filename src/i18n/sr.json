@@ -177,13 +177,15 @@
       "rcd": "FID zaštita",
       "serial": "Fabrički broj",
       "entity": "Home Assistant entitet",
-      "entityHint": "Npr. senzor snage ovog strujnog kola. Prikazuje se u detaljima, sa linkom ako je adresa Home Assistanta zadata."
+      "entityHint": "Npr. senzor snage ovog strujnog kola. Prikazuje se u detaljima, sa linkom ako je adresa Home Assistanta zadata.",
+      "orderNo": "Kataloški broj"
     },
     "place": "Red {row}, {pos}. sleva",
     "showOnPlan": "Na planu",
     "simulate": "Šta ostaje bez struje?",
     "specs": "Karakteristike",
     "openInHa": "Otvori u Home Assistantu",
+    "datasheet": "Tehnički list",
     "load": "Opterećenje",
     "loadHint": "Procenjena snaga {demand} kW od {nameplate} kW priključenih uređaja (uz faktor istovremenosti).",
     "powers": "Napaja tačaka: {n}",
@@ -907,7 +909,10 @@
       "createTask": "Napravi zadatak",
       "joinTask": "Dodaj u zadatak",
       "leaveTask": "Ukloni iz zadatka",
-      "color": "Boja"
+      "color": "Boja",
+      "catalogModel": "Model",
+      "catalogGeneric": "Opšti",
+      "catalogHint": "Izaberite proizvod da preuzmete podatke proizvođača i oznake klema. Sve ostaje izmenljivo."
     },
     "smart": {
       "title": "Magistrala pametne kuće",

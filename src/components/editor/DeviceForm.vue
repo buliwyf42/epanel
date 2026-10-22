@@ -19,6 +19,7 @@ import MarkdownTextarea from './MarkdownTextarea.vue'
 import NumberInput from './NumberInput.vue'
 import SmartForm from './SmartForm.vue'
 import TerminalsForm from './TerminalsForm.vue'
+import { applyCatalog, catalogEntry, catalogFor } from '@/domain/catalog'
 import { buildTerminalIndex, effectiveUpstream, feedGroups } from '@/domain/terminals'
 import { POSITION_OFF } from '@/domain/model'
 
@@ -26,6 +27,13 @@ const props = defineProps<{ id: string }>()
 const { d } = useDraft()
 // resolved from the draft instead of passed in, so the form edits the store directly
 const device = computed(() => d.value.devices.find((x) => x.id === props.id)!)
+// picking a model copies its data; "generic" only forgets which entry the values came from
+const models = computed(() => catalogFor(device.value.type))
+function pickModel(v: unknown) {
+  const e = catalogEntry(v as string)
+  if (e) applyCatalog(device.value, e)
+  else device.value.catalog = undefined
+}
 const placed = computed(() => !!findItem(d.value, props.id))
 const tasks = computed(() => d.value.maintenance.tasks.filter((x) => x.devices.includes(props.id)))
 const template = computed(() => {
@@ -102,6 +110,15 @@ function circuit() {
             <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem v-for="tp in DEVICE_TYPES" :key="tp" :value="tp">{{ t(`device.type.${tp}`) }}</SelectItem>
+            </SelectContent>
+          </Select>
+        </FormRow>
+        <FormRow v-if="models.length" :label="t('editor.panel.catalogModel')" :hint="t('editor.panel.catalogHint')" class="col-span-2">
+          <Select :model-value="device.catalog ?? '__'" @update:model-value="pickModel">
+            <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="__">{{ t('editor.panel.catalogGeneric') }}</SelectItem>
+              <SelectItem v-for="m in models" :key="m.id" :value="m.id">{{ m.brand }} {{ m.model }}</SelectItem>
             </SelectContent>
           </Select>
         </FormRow>

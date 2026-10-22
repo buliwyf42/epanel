@@ -10,6 +10,7 @@ import DeviceChip from '@/components/common/DeviceChip.vue'
 import CheckItem from '@/components/common/CheckItem.vue'
 import { POINT_ICONS } from '@/components/common/kinds'
 import FloorPlan from '@/components/plan/FloorPlan.vue'
+import { catalogEntry } from '@/domain/catalog'
 import { locate } from '@/domain/layout'
 import { deviceLoad } from '@/domain/load'
 import { isoDay } from '@/domain/maintenance'
@@ -63,6 +64,9 @@ const byRoom = computed(() => {
   }))
 })
 
+// the catalog entry the device was filled from: order number, maker's note and datasheet link
+const catalog = computed(() => catalogEntry(device.value?.catalog))
+
 const specs = computed(() => {
   const d = device.value
   if (!d) return []
@@ -75,6 +79,7 @@ const specs = computed(() => {
   if (d.circuit?.lengthM) rows.push([t('device.field.length'), `${d.circuit.lengthM} ${t('units.m')}`])
   if (d.brand || d.model) rows.push([t('device.field.model'), [d.brand, d.model].filter(Boolean).join(' ')])
   if (d.serial) rows.push([t('device.field.serial'), d.serial])
+  if (catalog.value?.orderNo) rows.push([t('device.field.orderNo'), catalog.value.orderNo])
   if (d.phase) rows.push([t('device.field.phase'), d.phase])
   if (d.entity) rows.push([t('device.field.entity'), d.entity])
   if (rcd.value && rcd.value.id !== d.id) rows.push([t('device.field.rcd'), `${rcd.value.id} · ${rcd.value.leakage ?? '?'} mA`])
@@ -183,6 +188,10 @@ function simulateOff() {
       </dl>
       <a v-if="haLink" :href="haLink" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 text-sm text-primary hover:underline">
         <ExternalLink class="size-4" /> {{ t('device.openInHa') }}
+      </a>
+      <p v-if="catalog?.note" class="mt-2 text-xs text-muted-foreground">{{ catalog.note }}</p>
+      <a v-if="catalog?.datasheet" :href="catalog.datasheet" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 text-sm text-primary hover:underline">
+        <ExternalLink class="size-4" /> {{ t('device.datasheet') }}
       </a>
     </section>
 

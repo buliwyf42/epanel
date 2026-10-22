@@ -177,13 +177,15 @@
       "rcd": "RCD protection",
       "serial": "Serial number",
       "entity": "Home Assistant entity",
-      "entityHint": "E.g. the power sensor of this circuit. Shown in the details, linked when the Home Assistant address is set."
+      "entityHint": "E.g. the power sensor of this circuit. Shown in the details, linked when the Home Assistant address is set.",
+      "orderNo": "Order number"
     },
     "place": "Row {row}, #{pos} from the left",
     "showOnPlan": "On the plan",
     "simulate": "What goes dark?",
     "specs": "Specifications",
     "openInHa": "Open in Home Assistant",
+    "datasheet": "Datasheet",
     "load": "Load",
     "loadHint": "Estimated demand {demand} kW out of {nameplate} kW connected (diversity applied).",
     "powers": "Points supplied: {n}",
@@ -907,7 +909,10 @@
       "createTask": "Create task",
       "joinTask": "Add to task",
       "leaveTask": "Remove from task",
-      "color": "Colour"
+      "color": "Colour",
+      "catalogModel": "Model",
+      "catalogGeneric": "Generic",
+      "catalogHint": "Pick a product to copy its maker data and terminal marks. Everything stays editable."
     },
     "smart": {
       "title": "Smart-home bus",

@@ -177,13 +177,15 @@
       "rcd": "FI-Schutz",
       "serial": "Seriennummer",
       "entity": "Home-Assistant-Entität",
-      "entityHint": "Z. B. der Leistungssensor dieses Stromkreises. Steht in den Details, mit Link, sobald die Home-Assistant-Adresse gesetzt ist."
+      "entityHint": "Z. B. der Leistungssensor dieses Stromkreises. Steht in den Details, mit Link, sobald die Home-Assistant-Adresse gesetzt ist.",
+      "orderNo": "Bestellnummer"
     },
     "place": "Reihe {row}, Nr. {pos} von links",
     "showOnPlan": "Im Plan",
     "simulate": "Was wird dunkel?",
     "specs": "Technische Daten",
     "openInHa": "In Home Assistant öffnen",
+    "datasheet": "Datenblatt",
     "load": "Last",
     "loadHint": "Geschätzter Bedarf {demand} kW von {nameplate} kW Anschlussleistung (mit Gleichzeitigkeit).",
     "powers": "Versorgte Punkte: {n}",
@@ -907,7 +909,10 @@
       "createTask": "Aufgabe anlegen",
       "joinTask": "Zur Aufgabe hinzufügen",
       "leaveTask": "Aus Aufgabe entfernen",
-      "color": "Farbe"
+      "color": "Farbe",
+      "catalogModel": "Modell",
+      "catalogGeneric": "Generisch",
+      "catalogHint": "Ein Produkt wählen, um Herstellerdaten und Klemmenbezeichnungen zu übernehmen. Alles bleibt editierbar."
     },
     "smart": {
       "title": "Smart-Home-Bus",

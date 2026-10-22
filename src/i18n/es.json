@@ -177,13 +177,15 @@
       "rcd": "Protección diferencial",
       "serial": "Número de serie",
       "entity": "Entidad de Home Assistant",
-      "entityHint": "P. ej. el sensor de potencia de este circuito. Se muestra en los detalles, con enlace si la dirección de Home Assistant está definida."
+      "entityHint": "P. ej. el sensor de potencia de este circuito. Se muestra en los detalles, con enlace si la dirección de Home Assistant está definida.",
+      "orderNo": "Referencia"
     },
     "place": "Fila {row}, n.º {pos} desde la izquierda",
     "showOnPlan": "En el plano",
     "simulate": "¿Qué se queda sin luz?",
     "specs": "Características",
     "openInHa": "Abrir en Home Assistant",
+    "datasheet": "Ficha técnica",
     "load": "Carga",
     "loadHint": "Demanda estimada de {demand} kW sobre {nameplate} kW conectados (con coeficiente de simultaneidad).",
     "powers": "Puntos que alimenta: {n}",
@@ -907,7 +909,10 @@
       "createTask": "Crear tarea",
       "joinTask": "Añadir a la tarea",
       "leaveTask": "Quitar de la tarea",
-      "color": "Color"
+      "color": "Color",
+      "catalogModel": "Modelo",
+      "catalogGeneric": "Genérico",
+      "catalogHint": "Elige un producto para copiar los datos del fabricante y las marcas de bornas. Todo sigue editable."
     },
     "smart": {
       "title": "Bus domótico",
