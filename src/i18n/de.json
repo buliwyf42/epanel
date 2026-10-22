@@ -173,12 +173,15 @@
       "model": "Modell",
       "phase": "Phase",
       "rcd": "FI-Schutz",
-      "serial": "Seriennummer"
+      "serial": "Seriennummer",
+      "entity": "Home-Assistant-Entität",
+      "entityHint": "Z. B. der Leistungssensor dieses Stromkreises. Steht in den Details, mit Link, sobald die Home-Assistant-Adresse gesetzt ist."
     },
     "place": "Reihe {row}, Nr. {pos} von links",
     "showOnPlan": "Im Plan",
     "simulate": "Was wird dunkel?",
     "specs": "Technische Daten",
+    "openInHa": "In Home Assistant öffnen",
     "load": "Last",
     "loadHint": "Geschätzter Bedarf {demand} kW von {nameplate} kW Anschlussleistung (mit Gleichzeitigkeit).",
     "powers": "Versorgte Punkte: {n}",
@@ -750,7 +753,8 @@
     "printHint": "Mit 100 % Skalierung drucken, ohne „An Seite anpassen“. Jede Zelle ist 17,5 mm je TE breit.",
     "scan": "Handykamera hierauf richten: sehen, welcher Automat was abschaltet und was zu tun ist, wenn etwas auslöst.",
     "emergencyLine": "Ausgelöst? Scannen",
-    "row": "Reihe {n}"
+    "row": "Reihe {n}",
+    "terminalPlan": "Klemmenplan"
   },
   "qr": {
     "description": "Mit der Handykamera scannen.",
@@ -827,6 +831,8 @@
       "addressHint": "Optional. Wird nur verschlüsselt gespeichert.",
       "publicUrl": "Seitenadresse",
       "publicUrlHint": "Wo die App veröffentlicht ist. Nötig für QR-Codes.",
+      "homeAssistantUrl": "Home Assistant",
+      "homeAssistantUrlHint": "Basisadresse deines Home Assistant. Geräte mit einer Entität bekommen einen Link zu deren Verlauf.",
       "supply": "Einspeisung",
       "phases": "Phasen",
       "voltage": "Spannung",
