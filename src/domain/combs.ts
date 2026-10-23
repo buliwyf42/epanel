@@ -51,6 +51,22 @@ export function placeCombs(data: Pick<PanelData, 'rows' | 'devices'>): PlacedCom
   return out
 }
 
+// a comb is a supply: on the devices under it the terminals on its side become inputs, the others outputs. Only plain
+// in/out terminals are touched; bus terminals and devices without entered terminals stay as they are
+export function orientUnderCombs(data: Pick<PanelData, 'rows' | 'devices'>) {
+  const byId = new Map(data.devices.map((d) => [d.id, d]))
+  for (const row of data.rows) {
+    const ids = row.items.filter((i): i is string => typeof i === 'string')
+    for (const comb of row.combs ?? []) {
+      const a = ids.indexOf(comb.first)
+      const b = ids.indexOf(comb.last)
+      if (a < 0 || b < 0) continue
+      for (const id of ids.slice(Math.min(a, b), Math.max(a, b) + 1))
+        for (const t of byId.get(id)?.terminals ?? []) if (t.role !== 'bus') t.role = t.side === comb.side ? 'in' : 'out'
+    }
+  }
+}
+
 // the combs as devices for the graph; a tooth is an output, so it feeds a breaker's input on that side
 export function combDevices(data: Pick<PanelData, 'rows' | 'devices'>): Device[] {
   return placeCombs(data).map(({ comb, teeth }) => ({

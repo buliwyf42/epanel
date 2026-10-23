@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { Plus, Trash2 } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import type { Comb, Row } from '@/domain/model'
+import { orientUnderCombs } from '@/domain/combs'
 import { refKey } from '@/domain/terminals'
 import { useDraft } from '@/composables/useDraft'
 import { useText } from '@/composables/useText'
@@ -28,6 +29,12 @@ function add(row: Row) {
   const ids = devicesOf(row)
   row.combs = [...(row.combs ?? []), { id: `K${n}`, first: ids[0]!, last: ids.at(-1)!, side: 'top', conductors: ['L1'] }]
 }
+
+// adding, moving or turning a comb re-orients the terminals under it: its side is the supply
+watch(
+  () => JSON.stringify(d.value.rows.map((r) => (r.combs ?? []).map((c) => [c.first, c.last, c.side]))),
+  () => orientUnderCombs(d.value),
+)
 
 function setFeed(c: Comb, v: unknown) {
   if (v === '__') delete c.feed

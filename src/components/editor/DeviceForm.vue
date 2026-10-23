@@ -20,6 +20,7 @@ import NumberInput from './NumberInput.vue'
 import SmartForm from './SmartForm.vue'
 import TerminalsForm from './TerminalsForm.vue'
 import { applyCatalog, applySeries, catalogEntry, catalogGroups } from '@/domain/catalog'
+import { combDevices } from '@/domain/combs'
 import { buildTerminalIndex, effectiveUpstream, feedGroups } from '@/domain/terminals'
 import { POSITION_OFF } from '@/domain/model'
 
@@ -72,7 +73,8 @@ function commitId() {
 
 // a feeder named by terminal links overrides the hand-set one, so the select gives way to a read-only line
 const derivedUpstream = computed(() => {
-  const idx = buildTerminalIndex(d.value.devices)
+  // comb busbars feed the devices under them, as in the graph
+  const idx = buildTerminalIndex([...d.value.devices, ...combDevices(d.value)])
   return idx.feeds.has(device.value.id) ? effectiveUpstream(device.value, idx) : undefined
 })
 const groups = computed(() => feedGroups(device.value))

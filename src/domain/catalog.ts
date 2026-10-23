@@ -58,11 +58,20 @@ export function catalogGroups(type: DeviceType): { brand: string; entries: Catal
 export const catalogEntry = (id?: string) => (id ? CATALOG.find((e) => e.id === id) : undefined)
 
 // keeps links, colour and cross-section of terminals with the same id, so picking a model after wiring cuts nothing
+// and keeps whether a terminal is input or output: on devices fed from either side the installation decides, e.g. a
+// comb busbar below makes the bottom terminals the inputs
 function mergeTerminals(old: Terminal[], next: Terminal[]): Terminal[] {
   const byId = new Map(old.map((t) => [t.id, t]))
   return next.map((t) => {
     const o = byId.get(t.id)
-    return { ...t, ...(o?.to ? { to: o.to } : {}), ...(o?.color ? { color: o.color } : {}), ...(o?.crossSection ? { crossSection: o.crossSection } : {}) }
+    const flipped = o && o.role !== t.role && o.role !== 'bus' && t.role !== 'bus'
+    return {
+      ...t,
+      ...(flipped ? { role: o.role } : {}),
+      ...(o?.to ? { to: o.to } : {}),
+      ...(o?.color ? { color: o.color } : {}),
+      ...(o?.crossSection ? { crossSection: o.crossSection } : {}),
+    }
   })
 }
 

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { removeDevice, renameDevice } from '@/editor/ops'
 import { runChecks } from '../checks'
-import { placeCombs } from '../combs'
+import { orientUnderCombs, placeCombs } from '../combs'
+import { applyCatalog, catalogEntry } from '../catalog'
 import { buildGraph } from '../graph'
 import { referenceIssues } from '../model'
 import { tiny } from './fixture'
@@ -54,5 +55,22 @@ describe('comb busbar', () => {
     d.rows[0]!.combs[0]!.last = 'XX'
     d.rows[0]!.combs[0]!.id = 'F2'
     expect(referenceIssues(d).map((i) => i.message)).toEqual(['duplicate id F2', 'comb F2 ends at XX, which is not on this rail'])
+  })
+
+  it('below the devices: orienting makes the bottom terminals inputs, and a catalog change keeps that', () => {
+    const d = panel()
+    d.rows[0]!.combs[0]!.side = 'bottom'
+    d.devices.find((x) => x.id === 'FI')!.terminals[0]!.side = 'top'
+    // before orienting the comb's teeth meet outputs and feed nothing
+    expect(buildGraph(d).upstreamOf('F2')).toBeUndefined()
+    orientUnderCombs(d)
+    const f2 = d.devices.find((x) => x.id === 'F2')!
+    expect(f2.terminals.map((t) => `${t.id}:${t.role}`)).toEqual(['1:out', '2:in'])
+    expect(buildGraph(d).upstreamOf('F2')).toBe('K1')
+    // picking a series value again must not turn the terminals back
+    Object.assign(f2, { poles: 1, curve: 'B', rating: 16 })
+    applyCatalog(f2, catalogEntry('abb-s200')!)
+    expect(f2.terminals.map((t) => `${t.id}:${t.role}`)).toEqual(['1:out', '2:in'])
+    expect(buildGraph(d).upstreamOf('F2')).toBe('K1')
   })
 })
