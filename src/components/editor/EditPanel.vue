@@ -163,6 +163,9 @@ function used(i: number) {
         <Button v-else variant="outline" size="sm" class="mb-5" @click="moveToRow(d, selected.id, Math.max(0, d.rows.length - 1))">{{ t('editor.panel.place') }}</Button>
         <DeviceForm :id="selected.id" :key="selected.id" />
       </div>
+      <div v-else-if="ui.selectedComb" class="rounded-2xl border bg-card p-4">
+        <CombsForm :id="ui.selectedComb" />
+      </div>
       <div v-else class="rounded-2xl border border-dashed p-6 text-sm text-muted-foreground">
         <p class="mb-2 flex items-center gap-2 font-medium text-foreground">
           <span class="grid size-6 place-items-center rounded-full bg-primary text-primary-foreground"><Plus class="size-3.5" /></span>

@@ -36,9 +36,9 @@ const innerW = computed(() => maxModules.value * MODULE + RAIL_PAD * 2)
 const width = computed(() => innerW.value + frame * 2)
 const height = computed(() => rows.value.length * rowPitch + frame * 2 + 30)
 
-// in the editor a click on a comb jumps to its entry in the comb section below the rails
+// in the editor a click on a comb opens its settings in the side panel, a second click closes them
 function editComb(id: string) {
-  document.getElementById(`comb-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  ui.selectComb(ui.selectedComb === id ? null : id)
 }
 
 // comb busbars per rail index: a copper bar over the covered screws with one tooth per linked terminal
@@ -208,7 +208,7 @@ function label(id: string) {
         v-for="pc in combsByRow.get(onlyRow ?? ri) ?? []"
         :key="'comb-' + pc.comb.id"
         class="comb"
-        :class="{ 'is-editable': addable }"
+        :class="{ 'is-editable': addable, 'is-selected': addable && ui.selectedComb === pc.comb.id }"
         aria-hidden="true"
         @click="addable && editComb(pc.comb.id)"
       >
@@ -243,6 +243,9 @@ function label(id: string) {
 .comb.is-editable {
   pointer-events: auto;
   cursor: pointer;
+}
+.comb.is-selected {
+  filter: drop-shadow(0 0 2px var(--color-primary, #2563eb));
 }
 .device-hit:focus-visible {
   outline: none;

@@ -7,6 +7,8 @@ import { useData } from './data'
 export const useUi = defineStore('ui', () => {
   const selectedDevice = ref<string | null>(null)
   const selectedPoint = ref<string | null>(null)
+  // a comb busbar is no device, so it has a selection of its own; one of the two is selected at a time
+  const selectedComb = ref<string | null>(null)
   const hoverDevice = ref<string | null>(null)
   const searchOpen = ref(false)
   // a per-device convenience: losing it to a private window only means the sidebar opens wide
@@ -83,6 +85,12 @@ export const useUi = defineStore('ui', () => {
   function select(id: string | null) {
     selectedDevice.value = id
     if (id) selectedPoint.value = null
+    if (id) selectedComb.value = null
+  }
+
+  function selectComb(id: string | null) {
+    selectedComb.value = id
+    if (id) selectedDevice.value = null
   }
 
   function selectPoint(id: string | null) {
@@ -108,6 +116,8 @@ export const useUi = defineStore('ui', () => {
   }
 
   return {
+    selectedComb,
+    selectComb,
     showScrews,
     showTerminalIds,
     selectedDevice,
