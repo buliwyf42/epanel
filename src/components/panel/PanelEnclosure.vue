@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { placeCombs } from '@/domain/combs'
 import { tr } from '@/domain/model'
 import { useData } from '@/stores/data'
 import { useUi } from '@/stores/ui'
@@ -34,6 +35,14 @@ const frame = 26
 const innerW = computed(() => maxModules.value * MODULE + RAIL_PAD * 2)
 const width = computed(() => innerW.value + frame * 2)
 const height = computed(() => rows.value.length * rowPitch + frame * 2 + 30)
+
+// comb busbars per rail index: a copper bar over the covered screws with one tooth per linked terminal
+const combsByRow = computed(() => {
+  const m = new Map<number, ReturnType<typeof placeCombs>>()
+  if (!data.data) return m
+  for (const pc of placeCombs(data.data)) m.set(pc.rowIndex, [...(m.get(pc.rowIndex) ?? []), pc])
+  return m
+})
 
 const issueByDevice = computed(() => {
   const m = new Map<string, 'error' | 'warn'>()
@@ -189,11 +198,35 @@ function label(id: string) {
           <path d="M -6 0 H 6 M 0 -6 V 6" />
         </g>
       </g>
+
+      <g v-for="pc in combsByRow.get(onlyRow ?? ri) ?? []" :key="'comb-' + pc.comb.id" class="comb" aria-hidden="true">
+        <rect
+          v-for="(tooth, k) in pc.teeth"
+          :key="k"
+          :x="tooth.x * MODULE - 2"
+          :y="pc.comb.side === 'top' ? 7 : HEIGHT - 16"
+          width="4"
+          height="9"
+          rx="1"
+          fill="url(#brass)"
+          stroke="#7a5f17"
+          stroke-width="0.5"
+        />
+        <rect :x="pc.start * MODULE + 3" :y="pc.comb.side === 'top' ? 2 : HEIGHT - 8" :width="(pc.end - pc.start) * MODULE - 6" height="6" rx="1.5" fill="url(#brass)" stroke="#7a5f17" stroke-width="0.6" />
+        <text :x="pc.start * MODULE + 5" :y="pc.comb.side === 'top' ? -2 : HEIGHT + 4" class="combl">{{ pc.comb.id }} · {{ pc.comb.conductors.join('') }}</text>
+      </g>
     </g>
   </svg>
 </template>
 
 <style scoped>
+.combl {
+  font: 600 9px ui-monospace, monospace;
+  fill: #7a5f17;
+}
+.comb {
+  pointer-events: none;
+}
 .device-hit:focus-visible {
   outline: none;
 }

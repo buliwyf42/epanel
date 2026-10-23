@@ -6,7 +6,7 @@ import { buildGraph } from '../graph'
 import { referenceIssues } from '../model'
 import { tiny } from './fixture'
 
-const mcb = (id: string) => ({ id, type: 'mcb', terminals: [{ id: '1', side: 'top', role: 'in', clamps: 2 }, { id: '2', side: 'bottom', role: 'out', clamps: 2 }] })
+const mcb = (id: string) => ({ id, type: 'mcb' as const, terminals: [{ id: '1', side: 'top' as const, role: 'in' as const, clamps: 2 }, { id: '2', side: 'bottom' as const, role: 'out' as const, clamps: 2 }] })
 
 // FI → comb K1 (3-phase, over F1–F3 with a blank between F2 and F3) → F1, F2, F3
 function panel() {
