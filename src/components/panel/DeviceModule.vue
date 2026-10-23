@@ -94,11 +94,18 @@ function fitWidth(text?: string) {
   const room = W.value - 8
   return text && text.length * 4.8 > room ? room : undefined
 }
+// a bar names its conductor through its entered terminals (all N or all PE); without them the id or a tag decides
 const busColor = computed(() => {
+  const cs = new Set(props.device.terminals.map((x) => x.conductor).filter(Boolean))
+  if (cs.size === 1 && (cs.has('PE') || cs.has('N'))) return cs.has('PE') ? 'pe' : 'n'
   const id = props.device.id.toUpperCase()
   if (id.includes('PE') || props.device.tags.some((x) => /pe|земл|earth/i.test(x))) return 'pe'
   return 'n'
 })
+// one screw per entered clamp (a strip with 16 has 16), else two per module; the screws shrink to keep a gap
+const busScrews = computed(() => props.device.terminals.length || Math.max(2, Math.round(props.width * 2)))
+const busPitch = computed(() => (W.value - 12) / busScrews.value)
+const busR = computed(() => Math.min(5, busPitch.value * 0.38))
 </script>
 
 <template>
@@ -212,8 +219,8 @@ const busColor = computed(() => {
     <template v-else-if="t === 'bus'">
       <rect x="1" y="60" :width="W - 2" height="56" rx="4" :fill="busColor === 'pe' ? 'url(#pe-base)' : 'url(#n-base)'" stroke="#334" stroke-opacity="0.4" />
       <rect x="6" y="76" :width="W - 12" height="24" rx="2" fill="url(#brass)" stroke="#7a5f17" />
-      <g v-for="i in Math.max(2, Math.round(width * 2))" :key="'s' + i">
-        <circle :cx="6 + (i - 0.5) * ((W - 12) / Math.max(2, Math.round(width * 2)))" cy="88" r="5" fill="url(#screw)" stroke="#6b5a20" stroke-width="0.6" />
+      <g v-for="i in busScrews" :key="'s' + i">
+        <circle :cx="6 + (i - 0.5) * busPitch" cy="88" :r="busR" fill="url(#screw)" stroke="#6b5a20" stroke-width="0.6" />
       </g>
       <text :x="W / 2" y="132" text-anchor="middle" class="busl">{{ busColor === 'pe' ? 'PE' : 'N' }}</text>
     </template>
