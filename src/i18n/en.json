@@ -1156,6 +1156,17 @@
       "green-yellow": "green-yellow",
       "red": "red",
       "white": "white"
+    },
+    "combs": {
+      "title": "Comb busbars",
+      "hint": "A comb busbar lies over neighbouring devices on one rail and links their terminals on its side; the phases repeat module by module. Its feed is where it takes power from.",
+      "add": "Comb busbar",
+      "id": "Name",
+      "first": "From",
+      "last": "To",
+      "side": "Side",
+      "conductors": "Phases",
+      "feed": "Feed"
     }
   },
   "landing": {

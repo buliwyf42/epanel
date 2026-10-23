@@ -1156,6 +1156,17 @@
       "green-yellow": "verde-amarillo",
       "red": "rojo",
       "white": "blanco"
+    },
+    "combs": {
+      "title": "Peines de conexión",
+      "hint": "Un peine se coloca sobre dispositivos vecinos de un carril y une sus bornas de ese lado; las fases se repiten módulo a módulo. La alimentación es de dónde toma corriente.",
+      "add": "Peine",
+      "id": "Nombre",
+      "first": "Desde",
+      "last": "Hasta",
+      "side": "Lado",
+      "conductors": "Fases",
+      "feed": "Alimentación"
     }
   },
   "landing": {

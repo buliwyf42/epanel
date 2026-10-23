@@ -212,8 +212,9 @@ function label(id: string) {
           stroke="#7a5f17"
           stroke-width="0.5"
         />
-        <rect :x="pc.start * MODULE + 3" :y="pc.comb.side === 'top' ? 2 : HEIGHT - 8" :width="(pc.end - pc.start) * MODULE - 6" height="6" rx="1.5" fill="url(#brass)" stroke="#7a5f17" stroke-width="0.6" />
-        <text :x="pc.start * MODULE + 5" :y="pc.comb.side === 'top' ? -2 : HEIGHT + 4" class="combl">{{ pc.comb.id }} · {{ pc.comb.conductors.join('') }}</text>
+        <rect :x="pc.start * MODULE + 3" :y="pc.comb.side === 'top' ? 0 : HEIGHT - 10" :width="(pc.end - pc.start) * MODULE - 6" height="9" rx="1.5" fill="url(#brass)" stroke="#7a5f17" stroke-width="0.6" />
+        <!-- the name sits on the bar: above the device it would cover the nameplate of the first rail -->
+        <text :x="pc.start * MODULE + 6" :y="pc.comb.side === 'top' ? 7 : HEIGHT - 3" class="combl">{{ pc.comb.id }} · {{ pc.comb.conductors.join('') }}</text>
       </g>
     </g>
   </svg>
@@ -221,8 +222,8 @@ function label(id: string) {
 
 <style scoped>
 .combl {
-  font: 600 9px ui-monospace, monospace;
-  fill: #7a5f17;
+  font: 700 7px ui-monospace, monospace;
+  fill: #3d2e08;
 }
 .comb {
   pointer-events: none;

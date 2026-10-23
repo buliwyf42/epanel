@@ -11,6 +11,7 @@ import { addDevice, addRow, feederAt, findItem, insertBlank, moveItem, moveToRow
 import { useDraft } from '@/composables/useDraft'
 import { useText } from '@/composables/useText'
 import { useUi } from '@/stores/ui'
+import CombsForm from './CombsForm.vue'
 import DeviceForm from './DeviceForm.vue'
 import DeviceTypePicker from './DeviceTypePicker.vue'
 import NumberInput from './NumberInput.vue'
@@ -122,6 +123,7 @@ function used(i: number) {
         </div>
         </template>
         <Button variant="outline" size="sm" data-tour="epanel-addrow" @click="addRow(d)"><Plus /> {{ t('editor.panel.addRow') }}</Button>
+        <CombsForm />
       </div>
 
       <div v-if="unplaced.length" class="rounded-xl border border-warn/40 bg-warn/10 p-3">

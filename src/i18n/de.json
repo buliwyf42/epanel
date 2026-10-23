@@ -1156,6 +1156,17 @@
       "green-yellow": "grün-gelb",
       "red": "rot",
       "white": "weiß"
+    },
+    "combs": {
+      "title": "Kammschienen",
+      "hint": "Eine Kammschiene liegt über benachbarten Geräten einer Hutschiene und verbindet deren Klemmen auf ihrer Seite; die Phasen wiederholen sich Teilungseinheit für Teilungseinheit. Die Einspeisung ist, woher sie Strom bekommt.",
+      "add": "Kammschiene",
+      "id": "Bezeichnung",
+      "first": "Von",
+      "last": "Bis",
+      "side": "Seite",
+      "conductors": "Phasen",
+      "feed": "Einspeisung"
     }
   },
   "landing": {

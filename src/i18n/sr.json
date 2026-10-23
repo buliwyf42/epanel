@@ -1156,6 +1156,17 @@
       "green-yellow": "zeleno-žuta",
       "red": "crvena",
       "white": "bela"
+    },
+    "combs": {
+      "title": "Češljaste šine",
+      "hint": "Češljasta šina leži preko susednih uređaja na jednoj DIN šini i povezuje njihove kleme na svojoj strani; faze se ponavljaju modul po modul. Napajanje je odakle dobija struju.",
+      "add": "Češljasta šina",
+      "id": "Oznaka",
+      "first": "Od",
+      "last": "Do",
+      "side": "Strana",
+      "conductors": "Faze",
+      "feed": "Napajanje"
     }
   },
   "landing": {
