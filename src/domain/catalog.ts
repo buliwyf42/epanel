@@ -19,6 +19,8 @@ export interface CatalogSeries {
   modelPattern?: string
   // keyed by the series' dimensions joined with "-", in the order poles, curve, rating, leakage, class: "1-B-16"
   orderNos?: Record<string, string>
+  // the maker's type name per variant, same keys; wins over `modelPattern` where makers pad or abbreviate unevenly
+  models?: Record<string, string>
 }
 
 export interface CatalogEntry {
@@ -92,7 +94,9 @@ export function applySeries(d: Device, s: CatalogSeries) {
   if (w) d.width = w
   const ts = s.terminalsByPoles?.[d.poles]
   if (ts) d.terminals = mergeTerminals(d.terminals, ts)
-  if (s.modelPattern) {
+  const named = s.models?.[variantKey(d, s)]
+  if (named) d.model = named
+  else if (s.modelPattern) {
     const v: Record<string, unknown> = { poles: d.poles, curve: d.curve, rating: d.rating, leakage: d.leakage, class: d.rcdClass }
     d.model = s.modelPattern.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''))
   }

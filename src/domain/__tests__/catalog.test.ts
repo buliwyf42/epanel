@@ -32,6 +32,7 @@ const Entry = z.strictObject({
       terminalsByPoles: z.record(z.string(), z.array(Terminal)).optional(),
       modelPattern: z.string().optional(),
       orderNos: z.record(z.string(), z.string()).optional(),
+      models: z.record(z.string(), z.string()).optional(),
     })
     .optional(),
 })
