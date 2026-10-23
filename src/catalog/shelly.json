@@ -1,0 +1,3725 @@
+[
+  {
+    "id": "shelly-pro-1",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Pro 1",
+    "orderNo": "SPSW-201XE16EU",
+    "poles": 1,
+    "width": 1,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-1-v1",
+    "note": "Potential-free relay contact I-O, independent of the device supply L/N; inputs SW1/SW2 switched against L.",
+    "terminals": [
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "SW1",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "SW2",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "LAN",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "bottom",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "bottom",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-1pm",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Pro 1PM",
+    "orderNo": "SPSW-201PE16EU",
+    "poles": 1,
+    "width": 1,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-1pm-v1",
+    "note": "Relay contact I-O with power metering; inputs SW1/SW2 switched against L.",
+    "terminals": [
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "SW1",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "SW2",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "LAN",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "bottom",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "bottom",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-2",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Pro 2",
+    "orderNo": "SPSW-202XE16EU",
+    "poles": 2,
+    "width": 1,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-2-v1",
+    "note": "Two potential-free contacts I1-O1 and I2-O2 in two stacked top rows; 25 A total.",
+    "terminals": [
+      {
+        "id": "O1",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I1",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "O2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "SW1",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "SW2",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "LAN",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "bottom",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "bottom",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-2pm",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Pro 2PM",
+    "orderNo": "SPSW-202PE16EU",
+    "poles": 2,
+    "width": 1,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-2pm-v1",
+    "note": "Two metered channels I1-O1/I2-O2 (stacked top rows), switch or cover mode; 25 A total.",
+    "terminals": [
+      {
+        "id": "O1",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I1",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "O2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "SW1",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "SW2",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "LAN",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "bottom",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "bottom",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-3",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Pro 3",
+    "orderNo": "SPSW-003XE16EU",
+    "poles": 3,
+    "width": 3,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-3-v1",
+    "note": "Three potential-free contacts In-On; inputs S1-S3 switched against L; 48 A total.",
+    "terminals": [
+      {
+        "id": "O3",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I3",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "O2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "O1",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I1",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "LAN",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "S3",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "S2",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "S1",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "bottom",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "bottom",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-4pm",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Pro 4PM",
+    "orderNo": "SPSW-104PE16EU",
+    "poles": 4,
+    "width": 3,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-4pm-v2",
+    "note": "Pro 4PM V2: single top L terminal feeds O1-O4 and the device supply; 40 A total.",
+    "terminals": [
+      {
+        "id": "O4",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "O3",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "O2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "O1",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "LAN",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "N",
+        "side": "bottom",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "S4",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "S3",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "S2",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "S1",
+        "side": "bottom",
+        "role": "bus"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-4pm-v1",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Pro 4PM V1",
+    "orderNo": "SPSW-004PE16EU",
+    "poles": 4,
+    "width": 3,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-4pm",
+    "note": "V1 has four top terminals all printed L (one per channel, L next to O1, L-2..L-4 next to O2..O4); 40 A total.",
+    "terminals": [
+      {
+        "id": "O4",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "L-4",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "O3",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "L-3",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "O2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "L-2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "O1",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "LAN",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "N",
+        "side": "bottom",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "S4",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "S3",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "S2",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "S1",
+        "side": "bottom",
+        "role": "bus"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-dual-cover-pm",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Pro Dual Cover / Shutter PM",
+    "orderNo": "SPSH-002PE16EU",
+    "poles": 2,
+    "width": 3,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-dual-cover-pm",
+    "note": "Output terminals are printed as ▼/▲ under the group labels O1 and O2; S1/S2 control cover 1, S3/S4 cover 2.",
+    "terminals": [
+      {
+        "id": "O2▼",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "O2▲",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "O1▼",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "O1▲",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "LAN",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "N",
+        "side": "bottom",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "S4",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "S3",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "S2",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "S1",
+        "side": "bottom",
+        "role": "bus"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-dimmer-1pm",
+    "type": "dimmer",
+    "brand": "Shelly",
+    "model": "Pro Dimmer 1PM",
+    "orderNo": "SPDM-001PE01EU",
+    "poles": 1,
+    "width": 1,
+    "rating": 0.85,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-dimmer-1pm",
+    "note": "Bottom row has two terminals printed L (L-2 = second L, bridged in the diagram); 200 W at 230 V.",
+    "terminals": [
+      {
+        "id": "SW1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "SW2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "L",
+        "side": "bottom",
+        "role": "in"
+      },
+      {
+        "id": "L-2",
+        "side": "bottom",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "bottom",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "LAN",
+        "side": "bottom",
+        "role": "bus"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-dimmer-2pm",
+    "type": "dimmer",
+    "brand": "Shelly",
+    "model": "Pro Dimmer 2PM",
+    "orderNo": "SPDM-002PE01EU",
+    "poles": 2,
+    "width": 1,
+    "rating": 0.9,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-dimmer-2pm",
+    "note": "Bottom row has two terminals printed L (L-2 = second L); 200 W per channel at 230 V.",
+    "terminals": [
+      {
+        "id": "SW1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "SW2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "O1",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "SW3",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "SW4",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "O2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "L",
+        "side": "bottom",
+        "role": "in"
+      },
+      {
+        "id": "L-2",
+        "side": "bottom",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "bottom",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "LAN",
+        "side": "bottom",
+        "role": "bus"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-dimmer-0-1-10v-pm",
+    "type": "dimmer",
+    "brand": "Shelly",
+    "model": "Pro Dimmer 0/1-10V PM",
+    "orderNo": "SPCC-001PE10EU",
+    "poles": 1,
+    "width": 1,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-dimmer-0-1-10v-pm",
+    "note": "Relay I-O (16 A, metered) switches the driver supply; +/- is the 0-10 V current-sourcing control output to Dim+/Dim-.",
+    "terminals": [
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "-",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "+",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "SW1",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "SW2",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "LAN",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "bottom",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "bottom",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-rgbww-pm",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Pro RGBWW PM",
+    "orderNo": "SPDC-0D5PE16EU",
+    "width": 1,
+    "rating": 6,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-rgbww-pm",
+    "note": "12/24 V DC device with 5 output channels (6 A each, 16 A total); supply + at bottom, ⊥ at top; RJ45 not shown in the wiring diagram. Five output channels; the editor counts poles only up to 4.",
+    "terminals": [
+      {
+        "id": "O1",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "O2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "O3",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "O4",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "O5",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "⊥",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "SW1",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "SW2",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "SW3",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "SW4",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "SW5",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "+",
+        "side": "bottom",
+        "role": "in"
+      }
+    ],
+    "poles": 1
+  },
+  {
+    "id": "shelly-pro-3em",
+    "type": "meter",
+    "brand": "Shelly",
+    "model": "Pro 3EM",
+    "orderNo": "SPEM-003CEBEU",
+    "poles": 3,
+    "width": 1,
+    "rating": 120,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-3em",
+    "note": "120 A clamp CTs on IA/IB/IC, optional neutral CT on IN. Terminal C also supplies the device; RJ45 LAN port exists but is not labelled in the wiring diagram.",
+    "terminals": [
+      {
+        "id": "C",
+        "side": "top",
+        "role": "in",
+        "conductor": "L3"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "A",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "B",
+        "side": "top",
+        "role": "in",
+        "conductor": "L2"
+      },
+      {
+        "id": "IA",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "IB",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "IC",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "IN",
+        "side": "bottom",
+        "role": "bus"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-3em-400",
+    "type": "meter",
+    "brand": "Shelly",
+    "model": "Pro 3EM-400",
+    "orderNo": "SPEM-003CEBEU400",
+    "poles": 3,
+    "width": 1,
+    "rating": 400,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-3em-400",
+    "note": "400 A clamp CTs on IA/IB/IC, optional neutral CT on IN. Terminal C also supplies the device; RJ45 LAN port exists but is not labelled in the wiring diagram.",
+    "terminals": [
+      {
+        "id": "C",
+        "side": "top",
+        "role": "in",
+        "conductor": "L3"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "A",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "B",
+        "side": "top",
+        "role": "in",
+        "conductor": "L2"
+      },
+      {
+        "id": "IA",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "IB",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "IC",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "IN",
+        "side": "bottom",
+        "role": "bus"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-3em-3ct63",
+    "type": "meter",
+    "brand": "Shelly",
+    "model": "Pro 3EM-3CT63",
+    "orderNo": "SPEM-003CEBEU63",
+    "poles": 3,
+    "width": 1,
+    "rating": 63,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-3em-3ct63",
+    "note": "Combined 3-phase 63 A CT (3CT63) mounted over the breakers feeds IA/IB/IC. Terminal C also supplies the device; RJ45 LAN port exists but is not labelled in the wiring diagram.",
+    "terminals": [
+      {
+        "id": "C",
+        "side": "top",
+        "role": "in",
+        "conductor": "L3"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "A",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "B",
+        "side": "top",
+        "role": "in",
+        "conductor": "L2"
+      },
+      {
+        "id": "IA",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "IB",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "IC",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "IN",
+        "side": "bottom",
+        "role": "bus"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-em-50",
+    "type": "meter",
+    "brand": "Shelly",
+    "model": "Pro EM-50",
+    "orderNo": "SPEM-002CEBEU50",
+    "poles": 2,
+    "width": 1,
+    "rating": 50,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-em-50",
+    "note": "Two 50 A CT channels IA/IB; I-O is a dry-contact relay rated 2 A; LAN label from the device photo.",
+    "terminals": [
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "IA",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "IB",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "LAN",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "N",
+        "side": "bottom",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "L",
+        "side": "bottom",
+        "role": "in"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-3em-switch-add-on",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Pro 3EM Switch Add-on",
+    "orderNo": "FG3800235268131",
+    "poles": 1,
+    "width": 1,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-3em-switch-add-on",
+    "note": "Attaches to a Pro 3EM via the add-on interface and is powered from it; no model number published, orderNo is the shop SKU.",
+    "terminals": [
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I",
+        "side": "top",
+        "role": "in"
+      }
+    ]
+  },
+  {
+    "id": "shelly-lan-switch",
+    "type": "other",
+    "brand": "Shelly",
+    "model": "LAN Switch",
+    "orderNo": "FG3800235266830",
+    "poles": 1,
+    "width": 3,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-lan-switch",
+    "note": "5-port 10/100 Ethernet switch; all RJ45 ports are printed LAN (LAN-2..LAN-5 = further ports); orderNo is the shop SKU.",
+    "terminals": [
+      {
+        "id": "LAN",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "LAN-2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "LAN-3",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "LAN-4",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "LAN-5",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "bottom",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "bottom",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-sensor-add-on",
+    "type": "other",
+    "brand": "Shelly",
+    "model": "Pro Sensor Add-on",
+    "orderNo": "FG3800238073459",
+    "width": 1,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-sensor-add-on",
+    "note": "Spring terminals (GND, DATA, VCC, VREF, AIN, DIN, IN, OUT, several duplicated) sit on the front face, not top/bottom; powered from the host Pro device.",
+    "terminals": [],
+    "poles": 1
+  },
+  {
+    "id": "shelly-pro-modbus-add-on",
+    "type": "other",
+    "brand": "Shelly",
+    "model": "Pro Modbus Add-on RS485",
+    "orderNo": "FG3800238074487",
+    "width": 1,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-modbus-add-on",
+    "note": "RS485 A/B/GND on top and bottom 3-pin terminals, but the per-terminal labels are not legible in the published images.",
+    "terminals": [],
+    "poles": 1
+  },
+  {
+    "id": "shelly-pro-lora-add-on",
+    "type": "other",
+    "brand": "Shelly",
+    "model": "Pro LoRa Add-on",
+    "orderNo": "FG3800238073169",
+    "width": 1,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-lora-add-on",
+    "note": "No screw terminals; SMA antenna connector, powered from the host Pro device via the add-on interface.",
+    "terminals": [],
+    "poles": 1
+  },
+  {
+    "id": "shelly-pro-1cb-c10",
+    "type": "mcb",
+    "brand": "Shelly",
+    "model": "Pro 1CB C10",
+    "orderNo": "FG3800238073923",
+    "poles": 1,
+    "curve": "C",
+    "width": 2,
+    "rating": 10,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
+    "note": "Device model SPCB-01VENEU; orderNo is the shop SKU (EAN 3800238073923). N is a flying lead (through wire), not a screw terminal; 1/L and N supply the device.",
+    "terminals": [
+      {
+        "id": "1/L",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "LAN",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "2",
+        "side": "bottom",
+        "role": "out"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-1cb-c16",
+    "type": "mcb",
+    "brand": "Shelly",
+    "model": "Pro 1CB C16",
+    "orderNo": "FG3800238073930",
+    "poles": 1,
+    "curve": "C",
+    "width": 2,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
+    "note": "Device model SPCB-01VENEU; orderNo is the shop SKU (EAN 3800238073930). N is a flying lead (through wire), not a screw terminal; 1/L and N supply the device.",
+    "terminals": [
+      {
+        "id": "1/L",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "LAN",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "2",
+        "side": "bottom",
+        "role": "out"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-1cb-c32",
+    "type": "mcb",
+    "brand": "Shelly",
+    "model": "Pro 1CB C32",
+    "orderNo": "FG3800238073954",
+    "poles": 1,
+    "curve": "C",
+    "width": 2,
+    "rating": 32,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
+    "note": "Device model SPCB-01VENEU; orderNo is the shop SKU (EAN 3800238073954). N is a flying lead (through wire), not a screw terminal; 1/L and N supply the device.",
+    "terminals": [
+      {
+        "id": "1/L",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "LAN",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "2",
+        "side": "bottom",
+        "role": "out"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-1cb-c63",
+    "type": "mcb",
+    "brand": "Shelly",
+    "model": "Pro 1CB C63",
+    "orderNo": "FG3800238073978",
+    "poles": 1,
+    "curve": "C",
+    "width": 2,
+    "rating": 63,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
+    "note": "Device model SPCB-01VENEU; orderNo is the shop SKU (EAN 3800238073978). N is a flying lead (through wire), not a screw terminal; 1/L and N supply the device.",
+    "terminals": [
+      {
+        "id": "1/L",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "LAN",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "2",
+        "side": "bottom",
+        "role": "out"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-2cb-c10",
+    "type": "mcb",
+    "brand": "Shelly",
+    "model": "Pro 2CB C10",
+    "orderNo": "FG3800238073985",
+    "poles": 2,
+    "curve": "C",
+    "width": 3,
+    "rating": 10,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
+    "note": "Device model SPCB-02VENEU; orderNo is the shop SKU (EAN 3800238073985). 1/L and 3/N supply the device; 3/N-4 is the switched neutral pole.",
+    "terminals": [
+      {
+        "id": "1/L",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "3/N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "LAN",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "2",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "4",
+        "side": "bottom",
+        "role": "out",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-2cb-c16",
+    "type": "mcb",
+    "brand": "Shelly",
+    "model": "Pro 2CB C16",
+    "orderNo": "FG3800238073992",
+    "poles": 2,
+    "curve": "C",
+    "width": 3,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
+    "note": "Device model SPCB-02VENEU; orderNo is the shop SKU (EAN 3800238073992). 1/L and 3/N supply the device; 3/N-4 is the switched neutral pole.",
+    "terminals": [
+      {
+        "id": "1/L",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "3/N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "LAN",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "2",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "4",
+        "side": "bottom",
+        "role": "out",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-2cb-c32",
+    "type": "mcb",
+    "brand": "Shelly",
+    "model": "Pro 2CB C32",
+    "orderNo": "FG3800238074012",
+    "poles": 2,
+    "curve": "C",
+    "width": 3,
+    "rating": 32,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
+    "note": "Device model SPCB-02VENEU; orderNo is the shop SKU (EAN 3800238074012). 1/L and 3/N supply the device; 3/N-4 is the switched neutral pole.",
+    "terminals": [
+      {
+        "id": "1/L",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "3/N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "LAN",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "2",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "4",
+        "side": "bottom",
+        "role": "out",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-2cb-c63",
+    "type": "mcb",
+    "brand": "Shelly",
+    "model": "Pro 2CB C63",
+    "orderNo": "FG3800238074036",
+    "poles": 2,
+    "curve": "C",
+    "width": 3,
+    "rating": 63,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
+    "note": "Device model SPCB-02VENEU; orderNo is the shop SKU (EAN 3800238074036). 1/L and 3/N supply the device; 3/N-4 is the switched neutral pole.",
+    "terminals": [
+      {
+        "id": "1/L",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "3/N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "LAN",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "2",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "4",
+        "side": "bottom",
+        "role": "out",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-3cb-c10",
+    "type": "mcb",
+    "brand": "Shelly",
+    "model": "Pro 3CB C10",
+    "orderNo": "FG3800238074043",
+    "poles": 3,
+    "curve": "C",
+    "width": 4,
+    "rating": 10,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
+    "note": "Device model SPCB-03VENEU; orderNo is the shop SKU (EAN 3800238074043). N is a flying lead (through wire), not a screw terminal; 1/L and N supply the device.",
+    "terminals": [
+      {
+        "id": "1/L",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "3",
+        "side": "top",
+        "role": "in",
+        "conductor": "L2"
+      },
+      {
+        "id": "5",
+        "side": "top",
+        "role": "in",
+        "conductor": "L3"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "LAN",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "2",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "4",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "6",
+        "side": "bottom",
+        "role": "out"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-3cb-c16",
+    "type": "mcb",
+    "brand": "Shelly",
+    "model": "Pro 3CB C16",
+    "orderNo": "FG3800238074050",
+    "poles": 3,
+    "curve": "C",
+    "width": 4,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
+    "note": "Device model SPCB-03VENEU; orderNo is the shop SKU (EAN 3800238074050). N is a flying lead (through wire), not a screw terminal; 1/L and N supply the device.",
+    "terminals": [
+      {
+        "id": "1/L",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "3",
+        "side": "top",
+        "role": "in",
+        "conductor": "L2"
+      },
+      {
+        "id": "5",
+        "side": "top",
+        "role": "in",
+        "conductor": "L3"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "LAN",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "2",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "4",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "6",
+        "side": "bottom",
+        "role": "out"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-3cb-c32",
+    "type": "mcb",
+    "brand": "Shelly",
+    "model": "Pro 3CB C32",
+    "orderNo": "FG3800238074074",
+    "poles": 3,
+    "curve": "C",
+    "width": 4,
+    "rating": 32,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
+    "note": "Device model SPCB-03VENEU; orderNo is the shop SKU (EAN 3800238074074). N is a flying lead (through wire), not a screw terminal; 1/L and N supply the device.",
+    "terminals": [
+      {
+        "id": "1/L",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "3",
+        "side": "top",
+        "role": "in",
+        "conductor": "L2"
+      },
+      {
+        "id": "5",
+        "side": "top",
+        "role": "in",
+        "conductor": "L3"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "LAN",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "2",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "4",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "6",
+        "side": "bottom",
+        "role": "out"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-3cb-c63",
+    "type": "mcb",
+    "brand": "Shelly",
+    "model": "Pro 3CB C63",
+    "orderNo": "FG3800238074098",
+    "poles": 3,
+    "curve": "C",
+    "width": 4,
+    "rating": 63,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
+    "note": "Device model SPCB-03VENEU; orderNo is the shop SKU (EAN 3800238074098). N is a flying lead (through wire), not a screw terminal; 1/L and N supply the device.",
+    "terminals": [
+      {
+        "id": "1/L",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "3",
+        "side": "top",
+        "role": "in",
+        "conductor": "L2"
+      },
+      {
+        "id": "5",
+        "side": "top",
+        "role": "in",
+        "conductor": "L3"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "LAN",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "2",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "4",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "6",
+        "side": "bottom",
+        "role": "out"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-4cb-c10",
+    "type": "mcb",
+    "brand": "Shelly",
+    "model": "Pro 4CB C10",
+    "orderNo": "FG3800238074104",
+    "poles": 4,
+    "curve": "C",
+    "width": 5,
+    "rating": 10,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
+    "note": "Device model SPCB-04VENEU; orderNo is the shop SKU (EAN 3800238074104). 1/L and 7/N supply the device; 7/N-8 is the switched neutral pole.",
+    "terminals": [
+      {
+        "id": "1/L",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "3",
+        "side": "top",
+        "role": "in",
+        "conductor": "L2"
+      },
+      {
+        "id": "5",
+        "side": "top",
+        "role": "in",
+        "conductor": "L3"
+      },
+      {
+        "id": "7/N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "LAN",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "2",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "4",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "6",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "8",
+        "side": "bottom",
+        "role": "out",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-4cb-c16",
+    "type": "mcb",
+    "brand": "Shelly",
+    "model": "Pro 4CB C16",
+    "orderNo": "FG3800238074111",
+    "poles": 4,
+    "curve": "C",
+    "width": 5,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
+    "note": "Device model SPCB-04VENEU; orderNo is the shop SKU (EAN 3800238074111). 1/L and 7/N supply the device; 7/N-8 is the switched neutral pole.",
+    "terminals": [
+      {
+        "id": "1/L",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "3",
+        "side": "top",
+        "role": "in",
+        "conductor": "L2"
+      },
+      {
+        "id": "5",
+        "side": "top",
+        "role": "in",
+        "conductor": "L3"
+      },
+      {
+        "id": "7/N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "LAN",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "2",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "4",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "6",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "8",
+        "side": "bottom",
+        "role": "out",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-4cb-c32",
+    "type": "mcb",
+    "brand": "Shelly",
+    "model": "Pro 4CB C32",
+    "orderNo": "FG3800238074135",
+    "poles": 4,
+    "curve": "C",
+    "width": 5,
+    "rating": 32,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
+    "note": "Device model SPCB-04VENEU; orderNo is the shop SKU (EAN 3800238074135). 1/L and 7/N supply the device; 7/N-8 is the switched neutral pole.",
+    "terminals": [
+      {
+        "id": "1/L",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "3",
+        "side": "top",
+        "role": "in",
+        "conductor": "L2"
+      },
+      {
+        "id": "5",
+        "side": "top",
+        "role": "in",
+        "conductor": "L3"
+      },
+      {
+        "id": "7/N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "LAN",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "2",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "4",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "6",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "8",
+        "side": "bottom",
+        "role": "out",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pro-4cb-c63",
+    "type": "mcb",
+    "brand": "Shelly",
+    "model": "Pro 4CB C63",
+    "orderNo": "FG3800238074159",
+    "poles": 4,
+    "curve": "C",
+    "width": 5,
+    "rating": 63,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
+    "note": "Device model SPCB-04VENEU; orderNo is the shop SKU (EAN 3800238074159). 1/L and 7/N supply the device; 7/N-8 is the switched neutral pole.",
+    "terminals": [
+      {
+        "id": "1/L",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "3",
+        "side": "top",
+        "role": "in",
+        "conductor": "L2"
+      },
+      {
+        "id": "5",
+        "side": "top",
+        "role": "in",
+        "conductor": "L3"
+      },
+      {
+        "id": "7/N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "LAN",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "2",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "4",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "6",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "8",
+        "side": "bottom",
+        "role": "out",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-1-gen4",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "1 Gen4",
+    "orderNo": "S4SW-001X16EU",
+    "poles": 1,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-1-gen4",
+    "note": "42 x 37 x 16 mm (W x H x D). Potential-free relay (O/I); 12V terminal for 12 V DC supply; DC 24-48 V via L/N. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "SW",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "12V",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-1pm-gen4",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "1PM Gen4",
+    "orderNo": "S4SW-001P16EU",
+    "poles": 1,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-1pm-gen4",
+    "note": "42 x 37 x 16 mm (W x H x D). 3 bridged L (DC minus) and 2 bridged N (DC plus) terminals; 24-30 V DC capable. Suffix .2/.3 marks internally bridged duplicate terminals. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "SW",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L.2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L.3",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "N.2",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-2pm-gen4",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "2PM Gen4",
+    "orderNo": "S4SW-002P16EU",
+    "poles": 2,
+    "rating": 10,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-2pm-gen4",
+    "note": "42 x 37 x 16 mm (W x H x D). Switch or cover/shutter mode; 10 A per channel, 16 A total. Suffix .2/.3 marks internally bridged duplicate terminals. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "O1",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L.2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "O2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "S1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "S2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-1l-gen4",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "1L Gen4",
+    "orderNo": "S4SW-0A1X1EUL",
+    "poles": 1,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-1l-gen4",
+    "note": "42.2 x 41.2 x 16 mm (W x H x D). No neutral needed; max. 200 W; Sx is the common for switch inputs S1/S2. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "S2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "S1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "Sx",
+        "side": "top",
+        "role": "bus"
+      }
+    ]
+  },
+  {
+    "id": "shelly-2l-gen4",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "2L Gen4",
+    "orderNo": "S4SW-0A2X4EUL",
+    "poles": 2,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-2l-gen4",
+    "note": "42.2 x 41.2 x 16 mm (W x H x D). No neutral needed; max. 200 W on O1, 700 W on O2; Sx is the common for S1/S2. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "O2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "S2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "O1",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "S1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "Sx",
+        "side": "top",
+        "role": "bus"
+      }
+    ]
+  },
+  {
+    "id": "shelly-i4-gen4",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "i4 Gen4",
+    "orderNo": "S4SN-0A24X",
+    "poles": 4,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-i4-gen4",
+    "note": "42 x 37 x 15 mm (W x H x D). Four switch/button inputs, no outputs. Suffix .2/.3 marks internally bridged duplicate terminals. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "SW4",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "SW3",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "SW2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "SW1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L.2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-dimmer-gen4",
+    "type": "dimmer",
+    "brand": "Shelly",
+    "model": "Dimmer Gen4",
+    "orderNo": "S4DM-0A101WWL",
+    "poles": 1,
+    "rating": 0.85,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-dimmer-gen4",
+    "note": "43.5 x 38.5 x 17 mm (W x H x D). Trailing/leading edge dimmer, max. 200 W / 0.85 A; works without N (bypass). Suffix .2/.3 marks internally bridged duplicate terminals. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L.2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "O.2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "S2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "S1",
+        "side": "top",
+        "role": "bus"
+      }
+    ]
+  },
+  {
+    "id": "shelly-dimmer-0-1-10v-pm-gen4",
+    "type": "dimmer",
+    "brand": "Shelly",
+    "model": "Dimmer 0/1-10V PM Gen4",
+    "orderNo": "S4DM-0010WW",
+    "poles": 1,
+    "rating": 13,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-dimmer-0-1-10v-pm-gen4",
+    "note": "43.5 x 38.5 x 17 mm (W x H x D). 0/1-10 V control output (+/-, SELV) plus 13 A relay O for the driver supply. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "-",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "+",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "S2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "S1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-em-gen4",
+    "type": "meter",
+    "brand": "Shelly",
+    "model": "EM Gen4",
+    "orderNo": "S4EM-002CXCEU",
+    "poles": 1,
+    "rating": 2,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-em-gen4",
+    "note": "42 x 37 x 16 mm (W x H x D). Two CT sockets IA/IB (clamps sold separately); O/I is a 2 A contactor-control relay. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "IB",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "IA",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-1-mini-gen4",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "1 Mini Gen4",
+    "orderNo": "S4SW-001X8EU",
+    "poles": 1,
+    "rating": 8,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-1-mini-gen4",
+    "note": "34 x 29 x 16 mm (W x H x D). Potential-free relay (O/I), 8 A at 240 V AC. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "SW",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-1pm-mini-gen4",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "1PM Mini Gen4",
+    "orderNo": "S4SW-001P8EU",
+    "poles": 1,
+    "rating": 8,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-1pm-mini-gen4",
+    "note": "34 x 29 x 16 mm (W x H x D). 8 A relay with power metering. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "SW",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-em-mini-gen4",
+    "type": "meter",
+    "brand": "Shelly",
+    "model": "EM Mini Gen4",
+    "orderNo": "S4EM-001PXCEU16",
+    "poles": 1,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-em-mini-gen4",
+    "note": "34 x 29 x 16 mm (W x H x D). Pass-through metering up to 16 A, no relay; both O terminals bridged internally. Suffix .2/.3 marks internally bridged duplicate terminals. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "O.2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-1-gen3",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "1 Gen3",
+    "orderNo": "S3SW-001X16EU",
+    "poles": 1,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-1-gen3",
+    "note": "42 x 37 x 16 mm (W x H x D). Potential-free relay (O/I); 12V terminal for 12 V DC supply; DC 24-48 V via L/N. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "SW",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "12V",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-1pm-gen3",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "1PM Gen3",
+    "orderNo": "S3SW-001P16EU",
+    "poles": 1,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-1pm-gen3",
+    "note": "42 x 37 x 16 mm (W x H x D). 3 bridged L (DC minus) and 2 bridged N (DC plus) terminals; 24-30 V DC capable. Suffix .2/.3 marks internally bridged duplicate terminals. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "SW",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L.2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L.3",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "N.2",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-2pm-gen3",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "2PM Gen3",
+    "orderNo": "S3SW-002P16EU",
+    "poles": 2,
+    "rating": 10,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-2pm-gen3",
+    "note": "42 x 37 x 16 mm (W x H x D). Switch or cover/shutter mode; 10 A per channel, 16 A total. Suffix .2/.3 marks internally bridged duplicate terminals. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "O1",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L.2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "O2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "S1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "S2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-shutter-gen3",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Shutter",
+    "orderNo": "S3SH-0A2P4EU",
+    "poles": 2,
+    "rating": 4,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-shutter",
+    "note": "42 x 37 x 16 mm (W x H x D). Dedicated cover/shutter controller, 4 A inductive motor load; same terminal layout as 2PM Gen3. Suffix .2/.3 marks internally bridged duplicate terminals. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "O1",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L.2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "O2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "S1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "S2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-1l-gen3",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "1L Gen3",
+    "orderNo": "S3SW-0A1X1EUL",
+    "poles": 1,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-1l-gen3",
+    "note": "42 x 37 x 16 mm (W x H x D). No neutral needed; max. 200 W; Sx is the common for switch inputs S1/S2. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "S2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "S1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "Sx",
+        "side": "top",
+        "role": "bus"
+      }
+    ]
+  },
+  {
+    "id": "shelly-2l-gen3",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "2L Gen3",
+    "orderNo": "S3SW-0A2X4EUL",
+    "poles": 2,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-2l-gen3",
+    "note": "42 x 37 x 16 mm (W x H x D). No neutral needed; max. 200 W on O1, 700 W on O2; Sx is the common for S1/S2. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "O2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "S2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "O1",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "S1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "Sx",
+        "side": "top",
+        "role": "bus"
+      }
+    ]
+  },
+  {
+    "id": "shelly-i4-gen3",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "i4 Gen3",
+    "orderNo": "S3SN-0024X",
+    "poles": 4,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-i4-gen3",
+    "note": "42 x 37 x 16 mm (W x H x D). Four switch/button inputs, no outputs. Suffix .2/.3 marks internally bridged duplicate terminals. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "SW4",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "SW3",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "SW2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "SW1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L.2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-dimmer-gen3",
+    "type": "dimmer",
+    "brand": "Shelly",
+    "model": "Dimmer Gen3",
+    "orderNo": "S3DM-0A101WWL",
+    "poles": 1,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-dimmer-gen3",
+    "note": "42.5 x 38 x 16.5 mm (W x H x D). Trailing/leading edge dimmer, max. 200 W; works without N (bypass). Suffix .2/.3 marks internally bridged duplicate terminals. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L.2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "O.2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "S2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "S1",
+        "side": "top",
+        "role": "bus"
+      }
+    ]
+  },
+  {
+    "id": "shelly-dimmer-0-1-10v-pm-gen3",
+    "type": "dimmer",
+    "brand": "Shelly",
+    "model": "Dimmer 0/1-10V PM Gen3",
+    "orderNo": "S3DM-0010WW",
+    "poles": 1,
+    "rating": 13,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-dimmer-0-1-10v-pm-gen3",
+    "note": "43.5 x 38.5 x 17 mm (W x H x D). 0/1-10 V control output (+/-, SELV) plus 13 A relay O for the driver supply. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "-",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "+",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "S2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "S1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-dali-dimmer-gen3",
+    "type": "dimmer",
+    "brand": "Shelly",
+    "model": "DALI Dimmer Gen3",
+    "orderNo": "S3DM-0A1WW",
+    "poles": 1,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-dali-dimmer-gen3-1",
+    "note": "Manufacturer lists HxWxD 42 x 37 x 17 mm. DALI bus master for up to 5 control gears (DA+/DA-); housing marks inputs SW1/SW2, wiring diagram calls them S1/S2. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "DA+",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "DA-",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "SW1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "SW2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-em-gen3",
+    "type": "meter",
+    "brand": "Shelly",
+    "model": "EM Gen3",
+    "orderNo": "S3EM-002CXCEU",
+    "poles": 1,
+    "rating": 2,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-em-gen3",
+    "note": "42 x 37 x 16 mm (W x H x D). Two CT sockets IA/IB (clamps sold separately); O/I is a 2 A contactor-control relay. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "IB",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "IA",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-1-mini-gen3",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "1 Mini Gen3",
+    "orderNo": "S3SW-001X8EU",
+    "poles": 1,
+    "rating": 8,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-1-mini-gen3",
+    "note": "34 x 29 x 16 mm (W x H x D). Potential-free relay (O/I), 8 A at 240 V AC. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "SW",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-1pm-mini-gen3",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "1PM Mini Gen3",
+    "orderNo": "S3SW-001P8EU",
+    "poles": 1,
+    "rating": 8,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-1pm-mini-gen3",
+    "note": "34 x 29 x 16 mm (W x H x D). 8 A relay with power metering. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "SW",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-pm-mini-gen3",
+    "type": "meter",
+    "brand": "Shelly",
+    "model": "PM Mini Gen3",
+    "orderNo": "S3PM-001PCEU16",
+    "poles": 1,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pm-mini-gen3",
+    "note": "34 x 29 x 16 mm (W x H x D). Pass-through metering up to 16 A, no relay; both O terminals bridged internally. Suffix .2/.3 marks internally bridged duplicate terminals. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "O.2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-plus-1",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Plus 1",
+    "orderNo": "SNSW-001X16EU",
+    "poles": 1,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-plus-1",
+    "note": "42 x 37 x 16 mm (W x H x D). Potential-free relay (O/I); 12V terminal for 12 V DC supply; DC 24-48 V via L/N. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "SW",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "12V",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-plus-1pm",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Plus 1PM",
+    "orderNo": "SNSW-001P16EU",
+    "poles": 1,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-plus-1pm",
+    "note": "42 x 37 x 16 mm (W x H x D). 3 bridged L (DC minus) and 2 bridged N (DC plus) terminals; 24-30 V DC capable. Suffix .2/.3 marks internally bridged duplicate terminals. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "SW",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L.2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L.3",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "N.2",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-plus-2pm",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Plus 2PM",
+    "orderNo": "SNSW-002P16EU",
+    "poles": 2,
+    "rating": 10,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-plus-2pm",
+    "note": "42 x 37 x 16 mm (W x H x D). Switch or cover/shutter mode; 10 A per channel, 16 A total; N is the first terminal (differs from 2PM Gen3/Gen4). Suffix .2/.3 marks internally bridged duplicate terminals. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "O1",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L.2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "O2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "S1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "S2",
+        "side": "top",
+        "role": "bus"
+      }
+    ]
+  },
+  {
+    "id": "shelly-plus-i4",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Plus i4",
+    "orderNo": "SNSN-0024X",
+    "poles": 4,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-plus-i4",
+    "note": "42 x 37 x 16 mm (W x H x D). Four switch/button inputs, no outputs. Suffix .2/.3 marks internally bridged duplicate terminals. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "SW4",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "SW3",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "SW2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "SW1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L.2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-plus-i4dc",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Plus i4DC",
+    "orderNo": "SNSN-0D24X",
+    "poles": 4,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-plus-i4dc",
+    "note": "42 x 37 x 16 mm (W x H x D). Four inputs, 5-24 V DC supply on + and ⊥. Suffix .2/.3 marks internally bridged duplicate terminals. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "SW4",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "SW3",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "SW2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "SW1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "⊥",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "⊥.2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "+",
+        "side": "top",
+        "role": "in"
+      }
+    ]
+  },
+  {
+    "id": "shelly-plus-0-10v-dimmer",
+    "type": "dimmer",
+    "brand": "Shelly",
+    "model": "Plus 0-10V Dimmer",
+    "orderNo": "SNDM-00100WW",
+    "poles": 1,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-plus-0-10v-dimmer",
+    "note": "Manufacturer lists HxWxD 42 x 37 x 17 mm. 0-10 V control output only (+/-, SELV, max. 35 mA), no relay. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "+",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "-",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "S1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "S2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-plus-rgbw-pm",
+    "type": "dimmer",
+    "brand": "Shelly",
+    "model": "Plus RGBW PM",
+    "orderNo": "SNDC-0D4P10WW",
+    "poles": 4,
+    "rating": 4,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-plus-rgbw-pm",
+    "note": "Manufacturer lists HxWxD 42 x 37 x 12 mm (inch value implies 17 mm depth). 12/24 V DC LED controller; outputs O1-O4 are also marked R, G, B, W; 4 A per channel, 10 A total. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "O4",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "O3",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "O2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "O1",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I4",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "I3",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "I2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "I1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "⊥",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "+",
+        "side": "top",
+        "role": "in"
+      }
+    ]
+  },
+  {
+    "id": "shelly-plus-uni",
+    "type": "other",
+    "brand": "Shelly",
+    "model": "Plus Uni",
+    "orderNo": "SNSN-0043X",
+    "poles": 2,
+    "rating": 0.3,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-plus-uni",
+    "note": "Bare PCB 40 x 21 x 7 mm (L x W x H) with wire leads, no screw terminals: 10-wire harness on one end, two potential-free solid-state outputs (2 wires each, max. 30 V / 300 mA) on the other end.",
+    "terminals": [
+      {
+        "id": "VAC1",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "VAC2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "ANALOG IN",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "SENSOR VCC",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "DATA",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "+5 VDC",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "GND",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "COUNT IN",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "IN1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "IN2",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "OUT1",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "OUT1.2",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "OUT2",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "OUT2.2",
+        "side": "bottom",
+        "role": "out"
+      }
+    ]
+  },
+  {
+    "id": "shelly-plus-1-mini",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Plus 1 Mini",
+    "orderNo": "SNSW-001X8EU",
+    "poles": 1,
+    "rating": 8,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-plus-1-mini",
+    "note": "35 x 29 x 16 mm (W x H x D). Potential-free relay (O/I), 8 A at 240 V AC. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "SW",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-plus-1pm-mini",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Plus 1PM Mini",
+    "orderNo": "SNSW-001P8EU",
+    "poles": 1,
+    "rating": 8,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-plus-1pm-mini",
+    "note": "35 x 29 x 16 mm (W x H x D). 8 A relay with power metering. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "SW",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-plus-pm-mini",
+    "type": "meter",
+    "brand": "Shelly",
+    "model": "Plus PM Mini",
+    "orderNo": "SNPM-001PCEU16",
+    "poles": 1,
+    "rating": 16,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-plus-pm-mini",
+    "note": "35 x 29 x 16 mm (W x H x D). Pass-through metering up to 16 A, no relay; both O terminals bridged internally. Suffix .2/.3 marks internally bridged duplicate terminals. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "O.2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-plus-1-ul",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Plus 1 UL",
+    "orderNo": "SNSW-001X15UL",
+    "poles": 1,
+    "rating": 15,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-plus-1-ul",
+    "note": "42 x 37 x 16 mm (W x H x D). North American (UL) variant; potential-free relay (O/I); 12V terminal for 12 V DC supply. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "I",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "SW",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "12V",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-plus-1pm-ul",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Plus 1PM UL",
+    "orderNo": "SNSW-001P15UL",
+    "poles": 1,
+    "rating": 15,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-plus-1pm-ul",
+    "note": "42 x 37 x 16 mm (W x H x D). North American (UL) variant; 3 bridged L and 2 bridged N terminals. Suffix .2/.3 marks internally bridged duplicate terminals. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "O",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "SW",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L.2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L.3",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "N.2",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "shelly-plus-2pm-ul",
+    "type": "actuator",
+    "brand": "Shelly",
+    "model": "Plus 2PM UL",
+    "orderNo": "SNSW-002P15UL",
+    "poles": 2,
+    "rating": 8,
+    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-plus-2pm-ul",
+    "note": "42 x 37 x 16 mm (W x H x D). North American (UL) variant, 120 V AC; 8 A per channel, 16 A total. Suffix .2/.3 marks internally bridged duplicate terminals. All terminals on one edge.",
+    "terminals": [
+      {
+        "id": "N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "O1",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "L",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "L.2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "O2",
+        "side": "top",
+        "role": "out"
+      },
+      {
+        "id": "S1",
+        "side": "top",
+        "role": "bus"
+      },
+      {
+        "id": "S2",
+        "side": "top",
+        "role": "bus"
+      }
+    ]
+  }
+]

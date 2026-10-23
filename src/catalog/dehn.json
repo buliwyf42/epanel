@@ -1,0 +1,50 @@
+[
+  {
+    "id": "dehn-dsh-tns-255",
+    "type": "spd",
+    "brand": "DEHN",
+    "model": "DEHNshield DSH TNS 255",
+    "orderNo": "941 400",
+    "poles": 4,
+    "datasheet": "https://media.voltimum.com/assets/catalogue/de/dehn/9/4/941400_de-de.pdf",
+    "note": "No remote signalling contact.",
+    "terminals": [
+      {
+        "id": "L1",
+        "side": "top",
+        "role": "bus",
+        "conductor": "L1"
+      },
+      {
+        "id": "L2",
+        "side": "top",
+        "role": "bus",
+        "conductor": "L2"
+      },
+      {
+        "id": "L3",
+        "side": "top",
+        "role": "bus",
+        "conductor": "L3"
+      },
+      {
+        "id": "N",
+        "side": "top",
+        "role": "bus",
+        "conductor": "N"
+      },
+      {
+        "id": "⏚",
+        "side": "bottom",
+        "role": "bus",
+        "conductor": "PE"
+      },
+      {
+        "id": "PE",
+        "side": "bottom",
+        "role": "bus",
+        "conductor": "PE"
+      }
+    ]
+  }
+]

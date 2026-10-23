@@ -1,0 +1,13 @@
+[
+  {
+    "id": "pollmann-hlak-25-1-4-m2",
+    "type": "distribution-block",
+    "brand": "Pollmann",
+    "model": "HLAK 25 1/4 M2",
+    "poles": 1,
+    "width": 1.5,
+    "rating": 130,
+    "datasheet": "https://www.zajadacz.de/documents/assets_736165a7-98e2-476b-a12f-96b4e4ae6689_7c97dde9-2997-4743-aef4-9a416e145543.pdf",
+    "note": "2 main clamps 1.5–25 mm² and 4 branch clamps 1.5–16 mm², two screws each. The maker names no clamps."
+  }
+]

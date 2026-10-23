@@ -1,0 +1,47 @@
+[
+  {
+    "id": "eti-etimat-p10-b16-3p",
+    "type": "mcb",
+    "brand": "ETI",
+    "model": "ETIMAT P10 3p B16",
+    "orderNo": "271630108",
+    "poles": 3,
+    "width": 3,
+    "rating": 16,
+    "curve": "B",
+    "datasheet": "https://storage-api-pim.etigroup.eu/product_db/levels/7678/en-GB/TD/7678_TD.pdf",
+    "note": "Supply from top or bottom.",
+    "terminals": [
+      {
+        "id": "1",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "3",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "5",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "2",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "4",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "6",
+        "side": "bottom",
+        "role": "out"
+      }
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { applyCatalog, CATALOG, catalogEntry } from '../catalog'
+import { applyCatalog, CATALOG, catalogEntry, catalogGroups } from '../catalog'
 import { DEVICE_TYPES } from '../model'
 import { Device, Terminal } from '../schema'
 
@@ -29,6 +29,13 @@ describe('device catalog', () => {
       expect(new Set(ids).size, e.id).toBe(ids.length)
     }
     expect(new Set(CATALOG.map((e) => e.id)).size).toBe(CATALOG.length)
+  })
+
+  it('loads every maker file and groups a type by maker', () => {
+    expect(new Set(CATALOG.map((e) => e.brand))).toEqual(new Set(['ABB', 'DEHN', 'Doepke', 'ETI', 'Fronius', 'Pollmann', 'Shelly']))
+    const mcb = catalogGroups('mcb')
+    expect(mcb.map((g) => g.brand)).toEqual(['ABB', 'Doepke', 'ETI', 'Shelly'])
+    expect(mcb.find((g) => g.brand === 'Shelly')!.entries.slice(0, 2).map((e) => e.model)).toEqual(['Pro 1CB C10', 'Pro 1CB C16'])
   })
 
   it('copies the maker data and keeps the links of terminals with the same id', () => {

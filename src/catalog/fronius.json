@@ -1,0 +1,75 @@
+[
+  {
+    "id": "fronius-smart-meter-ts-65a-3",
+    "type": "meter",
+    "brand": "Fronius",
+    "model": "Smart Meter TS 65A-3",
+    "poles": 4,
+    "datasheet": "https://manuals.fronius.com/html/4204260349/de.html",
+    "note": "1–3 grid side, 4–6 load or source side (which side is top is not printed). 7 terminates the Modbus when bridged to 9; 8 D+, 9 D−, 10 GND.",
+    "terminals": [
+      {
+        "id": "N",
+        "side": "top",
+        "role": "bus",
+        "conductor": "N"
+      },
+      {
+        "id": "1",
+        "side": "top",
+        "role": "in",
+        "conductor": "L1"
+      },
+      {
+        "id": "2",
+        "side": "top",
+        "role": "in",
+        "conductor": "L2"
+      },
+      {
+        "id": "3",
+        "side": "top",
+        "role": "in",
+        "conductor": "L3"
+      },
+      {
+        "id": "4",
+        "side": "bottom",
+        "role": "out",
+        "conductor": "L1"
+      },
+      {
+        "id": "5",
+        "side": "bottom",
+        "role": "out",
+        "conductor": "L2"
+      },
+      {
+        "id": "6",
+        "side": "bottom",
+        "role": "out",
+        "conductor": "L3"
+      },
+      {
+        "id": "7",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "8",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "9",
+        "side": "bottom",
+        "role": "bus"
+      },
+      {
+        "id": "10",
+        "side": "bottom",
+        "role": "bus"
+      }
+    ]
+  }
+]

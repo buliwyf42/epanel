@@ -5,7 +5,7 @@ import { CalendarClock, Plus, Trash2, X } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 import { BLOCK_COLORS, DEVICE_TYPES, SMART_TYPES, type Device } from '@/domain/model'
 import { findItem, renameDevice } from '@/editor/ops'
@@ -19,7 +19,7 @@ import MarkdownTextarea from './MarkdownTextarea.vue'
 import NumberInput from './NumberInput.vue'
 import SmartForm from './SmartForm.vue'
 import TerminalsForm from './TerminalsForm.vue'
-import { applyCatalog, catalogEntry, catalogFor } from '@/domain/catalog'
+import { applyCatalog, catalogEntry, catalogGroups } from '@/domain/catalog'
 import { buildTerminalIndex, effectiveUpstream, feedGroups } from '@/domain/terminals'
 import { POSITION_OFF } from '@/domain/model'
 
@@ -28,7 +28,7 @@ const { d } = useDraft()
 // resolved from the draft instead of passed in, so the form edits the store directly
 const device = computed(() => d.value.devices.find((x) => x.id === props.id)!)
 // picking a model copies its data; "generic" only forgets which entry the values came from
-const models = computed(() => catalogFor(device.value.type))
+const models = computed(() => catalogGroups(device.value.type))
 function pickModel(v: unknown) {
   const e = catalogEntry(v as string)
   if (e) applyCatalog(device.value, e)
@@ -118,7 +118,10 @@ function circuit() {
             <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="__">{{ t('editor.panel.catalogGeneric') }}</SelectItem>
-              <SelectItem v-for="m in models" :key="m.id" :value="m.id">{{ m.brand }} {{ m.model }}</SelectItem>
+              <SelectGroup v-for="g in models" :key="g.brand">
+                <SelectLabel>{{ g.brand }}</SelectLabel>
+                <SelectItem v-for="m in g.entries" :key="m.id" :value="m.id">{{ m.model }}</SelectItem>
+              </SelectGroup>
             </SelectContent>
           </Select>
         </FormRow>

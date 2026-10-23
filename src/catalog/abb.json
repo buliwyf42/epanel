@@ -1,0 +1,141 @@
+[
+  {
+    "id": "abb-s201-b16",
+    "type": "mcb",
+    "brand": "ABB",
+    "model": "S201-B16",
+    "orderNo": "2CDS251001R0165",
+    "poles": 1,
+    "width": 1,
+    "rating": 16,
+    "curve": "B",
+    "datasheet": "https://docs.rs-online.com/8e46/A700000012100882.pdf",
+    "note": "Supply from either side. The terminals carry no printed numbers."
+  },
+  {
+    "id": "abb-f204-a-40-0.03",
+    "type": "rcd",
+    "brand": "ABB",
+    "model": "F204 A-40/0,03",
+    "orderNo": "2CSF204101R1400",
+    "poles": 4,
+    "width": 4,
+    "rating": 40,
+    "leakage": 30,
+    "rcdClass": "A",
+    "datasheet": "https://docs.rs-online.com/7bed/A700000008275826.pdf",
+    "note": "Supply from either side, neutral on the right.",
+    "terminals": [
+      {
+        "id": "1/2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "3/4",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "5/6",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "7/8/N",
+        "side": "top",
+        "role": "in",
+        "conductor": "N"
+      },
+      {
+        "id": "2/1",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "4/3",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "6/5",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "8/7/N",
+        "side": "bottom",
+        "role": "out",
+        "conductor": "N"
+      }
+    ]
+  },
+  {
+    "id": "abb-f204-a-40-0.3",
+    "type": "rcd",
+    "brand": "ABB",
+    "model": "F204 A-40/0,3",
+    "orderNo": "2CSF204101R3400",
+    "poles": 4,
+    "width": 4,
+    "rating": 40,
+    "leakage": 300,
+    "rcdClass": "A",
+    "datasheet": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK107991A6127&LanguageCode=en&DocumentPartId=&Action=Launch",
+    "note": "Terminal marks as on the F200 series. Neutral position not confirmed for this variant.",
+    "terminals": [
+      {
+        "id": "1/2",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "3/4",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "5/6",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "7/8/N",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "2/1",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "4/3",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "6/5",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "8/7/N",
+        "side": "bottom",
+        "role": "out"
+      }
+    ]
+  },
+  {
+    "id": "abb-ot40f4c",
+    "type": "ats",
+    "brand": "ABB",
+    "model": "OT40F4C",
+    "orderNo": "1SCA104934R1001",
+    "poles": 4,
+    "width": 5.5,
+    "rating": 40,
+    "datasheet": "https://search.abb.com/library/Download.aspx?DocumentID=1SCC301054M0006&LanguageCode=en&DocumentPartId=&Action=Launch",
+    "note": "Manual I–0–II. Switch I on the left, switch II on the right; the load is a bridge across the upper or lower terminals of both (OZXA32). No terminal numbers in ABB's documents."
+  }
+]

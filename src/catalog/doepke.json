@@ -1,0 +1,47 @@
+[
+  {
+    "id": "doepke-dls6h-c25-3",
+    "type": "mcb",
+    "brand": "Doepke",
+    "model": "DLS 6h C25-3",
+    "orderNo": "09914295",
+    "poles": 3,
+    "width": 3,
+    "rating": 25,
+    "curve": "C",
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09914295_dbl_de.pdf",
+    "note": "Supply from either side.",
+    "terminals": [
+      {
+        "id": "1",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "3",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "5",
+        "side": "top",
+        "role": "in"
+      },
+      {
+        "id": "2",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "4",
+        "side": "bottom",
+        "role": "out"
+      },
+      {
+        "id": "6",
+        "side": "bottom",
+        "role": "out"
+      }
+    ]
+  }
+]
