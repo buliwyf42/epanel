@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
-import { Plus, Trash2 } from '@lucide/vue'
+import { Plus, Trash2, X } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import type { Comb, Row } from '@/domain/model'
+import { linksOf, setLinks, type Comb, type Row } from '@/domain/model'
 import { orientUnderCombs } from '@/domain/combs'
 import { refKey } from '@/domain/terminals'
 import { useDraft } from '@/composables/useDraft'
@@ -36,9 +36,13 @@ watch(
   () => orientUnderCombs(d.value),
 )
 
-function setFeed(c: Comb, v: unknown) {
-  if (v === '__') delete c.feed
-  else c.feed = v as string
+// a three-phase comb takes one feed per phase, so the feed is a list like a terminal's links
+const feedOf = (c: Comb) => linksOf({ to: c.feed })
+function writeFeed(c: Comb, links: string[]) {
+  const t: { to?: string | string[] } = {}
+  setLinks(t, links)
+  if (t.to === undefined) delete c.feed
+  else c.feed = t.to
 }
 </script>
 
@@ -85,13 +89,22 @@ function setFeed(c: Comb, v: unknown) {
             </Select>
           </FormRow>
           <FormRow :label="t('editor.combs.feed')" class="sm:col-span-2">
-            <Select :model-value="typeof c.feed === 'string' ? c.feed : '__'" @update:model-value="(v) => setFeed(c, v)">
-              <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="__">{{ t('editor.terminals.none') }}</SelectItem>
-                <SelectItem v-for="o in feeds" :key="o.value" :value="o.value">{{ o.label }}</SelectItem>
-              </SelectContent>
-            </Select>
+            <div class="space-y-1.5">
+              <div v-for="(l, li) in feedOf(c)" :key="l" class="flex gap-1.5">
+                <Select :model-value="l" @update:model-value="(v) => writeFeed(c, feedOf(c).map((x, j) => (j === li ? (v as string) : x)))">
+                  <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
+                  <SelectContent><SelectItem v-for="o in feeds" :key="o.value" :value="o.value">{{ o.label }}</SelectItem></SelectContent>
+                </Select>
+                <Button variant="ghost" size="icon" class="shrink-0" :aria-label="t('common.delete')" @click="writeFeed(c, feedOf(c).filter((_, j) => j !== li))"><X /></Button>
+              </div>
+              <Select :model-value="'__'" @update:model-value="(v) => v !== '__' && writeFeed(c, [...feedOf(c), v as string])">
+                <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="__">{{ feedOf(c).length ? t('editor.terminals.addLink') : t('editor.terminals.none') }}</SelectItem>
+                  <SelectItem v-for="o in feeds.filter((x) => !feedOf(c).includes(x.value))" :key="o.value" :value="o.value">{{ o.label }}</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </FormRow>
           <FormRow :label="t('device.field.model')">
             <div class="flex gap-1.5">
