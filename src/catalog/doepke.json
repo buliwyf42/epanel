@@ -1,47 +1,4577 @@
 [
   {
-    "id": "doepke-dls6h-c25-3",
+    "id": "doepke-dls-6h",
     "type": "mcb",
     "brand": "Doepke",
-    "model": "DLS 6h C25-3",
-    "orderNo": "09914295",
-    "poles": 3,
-    "width": 3,
-    "rating": 25,
-    "curve": "C",
+    "model": "DLS 6h",
+    "breaking": 6,
     "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09914295_dbl_de.pdf",
-    "note": "Supply from either side.",
-    "terminals": [
-      {
-        "id": "1",
-        "side": "top",
-        "role": "in"
+    "note": "Poles include 1+N and 3+N (N switched, not protected, N on the right); orderNos keys use these literally. Type names zero-pad some ratings (B06-1, C06-3) but not others (B6-1+N). 3+N is 4 TE (drawing 70.8 mm; datasheet text says 53.1 mm, a datasheet error). 4-pole only B10/B16/B20 and C16-C32. Clamps: Lift (Zugbügel) clamps both sides; top: 0.5-25 mm² solid / 1-16 mm² fine-stranded, bottom: 0.5-35 mm² solid / 1-25 mm² fine-stranded; max 2 conductors of same type per clamp; busbar max 3 mm (pin or fork); 2-2.5 Nm",
+    "series": {
+      "poles": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32
+      ],
+      "widthByPoles": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4
       },
-      {
-        "id": "3",
-        "side": "top",
-        "role": "in"
+      "widthPerPole": 1,
+      "terminalsByPoles": {
+        "1": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ],
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ],
+        "3": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ],
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "7",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "8",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
       },
-      {
-        "id": "5",
-        "side": "top",
-        "role": "in"
+      "orderNos": {
+        "1-B-10": "09914021",
+        "1-B-13": "09914022",
+        "1-B-16": "09914023",
+        "1-B-20": "09914024",
+        "1-B-25": "09914025",
+        "1-B-32": "09914026",
+        "1-B-6": "09914019",
+        "1-C-10": "09914201",
+        "1-C-13": "09914202",
+        "1-C-16": "09914203",
+        "1-C-20": "09914204",
+        "1-C-25": "09914205",
+        "1-C-32": "09914206",
+        "1-C-6": "09914199",
+        "2-B-10": "09914081",
+        "2-B-13": "09914082",
+        "2-B-16": "09914083",
+        "2-B-20": "09914084",
+        "2-B-25": "09914085",
+        "2-B-32": "09914086",
+        "2-B-6": "09914079",
+        "2-C-10": "09914261",
+        "2-C-13": "09914262",
+        "2-C-16": "09914263",
+        "2-C-20": "09914264",
+        "2-C-25": "09914265",
+        "2-C-32": "09914266",
+        "2-C-6": "09914259",
+        "3-B-10": "09914111",
+        "3-B-13": "09914112",
+        "3-B-16": "09914113",
+        "3-B-20": "09914114",
+        "3-B-25": "09914115",
+        "3-B-32": "09914116",
+        "3-B-6": "09914109",
+        "3-C-10": "09914291",
+        "3-C-13": "09914292",
+        "3-C-16": "09914293",
+        "3-C-20": "09914294",
+        "3-C-25": "09914295",
+        "3-C-32": "09914296",
+        "3-C-6": "09914289",
+        "4-B-10": "09914171",
+        "4-B-16": "09914173",
+        "4-B-20": "09914174",
+        "4-C-16": "09914353",
+        "4-C-20": "09914354",
+        "4-C-25": "09914355",
+        "4-C-32": "09914356"
       },
-      {
-        "id": "2",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "4",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "6",
-        "side": "bottom",
-        "role": "out"
+      "models": {
+        "1-B-10": "DLS 6h B10-1",
+        "1-B-13": "DLS 6h B13-1",
+        "1-B-16": "DLS 6h B16-1",
+        "1-B-20": "DLS 6h B20-1",
+        "1-B-25": "DLS 6h B25-1",
+        "1-B-32": "DLS 6h B32-1",
+        "1-B-6": "DLS 6h B06-1",
+        "1-C-10": "DLS 6h C10-1",
+        "1-C-13": "DLS 6h C13-1",
+        "1-C-16": "DLS 6h C16-1",
+        "1-C-20": "DLS 6h C20-1",
+        "1-C-25": "DLS 6h C25-1",
+        "1-C-32": "DLS 6h C32-1",
+        "1-C-6": "DLS 6h C06-1",
+        "2-B-10": "DLS 6h B10-2",
+        "2-B-13": "DLS 6h B13-2",
+        "2-B-16": "DLS 6h B16-2",
+        "2-B-20": "DLS 6h B20-2",
+        "2-B-25": "DLS 6h B25-2",
+        "2-B-32": "DLS 6h B32-2",
+        "2-B-6": "DLS 6h B6-2",
+        "2-C-10": "DLS 6h C10-2",
+        "2-C-13": "DLS 6h C13-2",
+        "2-C-16": "DLS 6h C16-2",
+        "2-C-20": "DLS 6h C20-2",
+        "2-C-25": "DLS 6h C25-2",
+        "2-C-32": "DLS 6h C32-2",
+        "2-C-6": "DLS 6h C6-2",
+        "3-B-10": "DLS 6h B10-3",
+        "3-B-13": "DLS 6h B13-3",
+        "3-B-16": "DLS 6h B16-3",
+        "3-B-20": "DLS 6h B20-3",
+        "3-B-25": "DLS 6h B25-3",
+        "3-B-32": "DLS 6h B32-3",
+        "3-B-6": "DLS 6h B06-3",
+        "3-C-10": "DLS 6h C10-3",
+        "3-C-13": "DLS 6h C13-3",
+        "3-C-16": "DLS 6h C16-3",
+        "3-C-20": "DLS 6h C20-3",
+        "3-C-25": "DLS 6h C25-3",
+        "3-C-32": "DLS 6h C32-3",
+        "3-C-6": "DLS 6h C06-3",
+        "4-B-10": "DLS 6h B10-4",
+        "4-B-16": "DLS 6h B16-4",
+        "4-B-20": "DLS 6h B20-4",
+        "4-C-16": "DLS 6h C16-4",
+        "4-C-20": "DLS 6h C20-4",
+        "4-C-25": "DLS 6h C25-4",
+        "4-C-32": "DLS 6h C32-4"
       }
-    ]
+    }
+  },
+  {
+    "id": "doepke-dls-6h-n",
+    "type": "mcb",
+    "brand": "Doepke",
+    "model": "DLS 6h (+N)",
+    "breaking": 6,
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09914295_dbl_de.pdf",
+    "note": "Poles include 1+N and 3+N (N switched, not protected, N on the right); orderNos keys use these literally. Type names zero-pad some ratings (B06-1, C06-3) but not others (B6-1+N). 3+N is 4 TE (drawing 70.8 mm; datasheet text says 53.1 mm, a datasheet error). 4-pole only B10/B16/B20 and C16-C32. Clamps: Lift (Zugbügel) clamps both sides; top: 0.5-25 mm² solid / 1-16 mm² fine-stranded, bottom: 0.5-35 mm² solid / 1-25 mm² fine-stranded; max 2 conductors of same type per clamp; busbar max 3 mm (pin or fork); 2-2.5 Nm",
+    "series": {
+      "poles": [
+        2,
+        4
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32
+      ],
+      "widthByPoles": {
+        "2": 2,
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3(N)",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4(N)",
+            "side": "bottom",
+            "role": "out",
+            "conductor": "N",
+            "clamps": 2
+          }
+        ],
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "7(N)",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "8(N)",
+            "side": "bottom",
+            "role": "out",
+            "conductor": "N",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "2-B-10": "09914051",
+        "2-B-13": "09914052",
+        "2-B-16": "09914053",
+        "2-B-20": "09914054",
+        "2-B-25": "09914055",
+        "2-B-32": "09914056",
+        "2-B-6": "09914049",
+        "2-C-10": "09914231",
+        "2-C-13": "09914232",
+        "2-C-16": "09914233",
+        "2-C-20": "09914234",
+        "2-C-25": "09914235",
+        "2-C-32": "09914236",
+        "2-C-6": "09914229",
+        "4-B-10": "09914141",
+        "4-B-13": "09914142",
+        "4-B-16": "09914143",
+        "4-B-20": "09914144",
+        "4-B-25": "09914145",
+        "4-B-32": "09914146",
+        "4-B-6": "09914139",
+        "4-C-10": "09914321",
+        "4-C-13": "09914322",
+        "4-C-16": "09914323",
+        "4-C-20": "09914324",
+        "4-C-25": "09914325",
+        "4-C-32": "09914326",
+        "4-C-6": "09914319"
+      },
+      "models": {
+        "2-B-10": "DLS 6h B10-1+N",
+        "2-B-13": "DLS 6h B13-1+N",
+        "2-B-16": "DLS 6h B16-1+N",
+        "2-B-20": "DLS 6h B20-1+N",
+        "2-B-25": "DLS 6h B25-1+N",
+        "2-B-32": "DLS 6h B32-1+N",
+        "2-B-6": "DLS 6h B6-1+N",
+        "2-C-10": "DLS 6h C10-1+N",
+        "2-C-13": "DLS 6h C13-1+N",
+        "2-C-16": "DLS 6h C16-1+N",
+        "2-C-20": "DLS 6h C20-1+N",
+        "2-C-25": "DLS 6h C25-1+N",
+        "2-C-32": "DLS 6h C32-1+N",
+        "2-C-6": "DLS 6h C6-1+N",
+        "4-B-10": "DLS 6h B10-3+N",
+        "4-B-13": "DLS 6h B13-3+N",
+        "4-B-16": "DLS 6h B16-3+N",
+        "4-B-20": "DLS 6h B20-3+N",
+        "4-B-25": "DLS 6h B25-3+N",
+        "4-B-32": "DLS 6h B32-3+N",
+        "4-B-6": "DLS 6h B6-3+N",
+        "4-C-10": "DLS 6h C10-3+N",
+        "4-C-13": "DLS 6h C13-3+N",
+        "4-C-16": "DLS 6h C16-3+N",
+        "4-C-20": "DLS 6h C20-3+N",
+        "4-C-25": "DLS 6h C25-3+N",
+        "4-C-32": "DLS 6h C32-3+N",
+        "4-C-6": "DLS 6h C6-3+N"
+      }
+    }
+  },
+  {
+    "id": "doepke-dls-6hsl",
+    "type": "mcb",
+    "brand": "Doepke",
+    "model": "DLS 6hsl",
+    "breaking": 6,
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09917023_dbl_de.pdf",
+    "note": "Screwless top clamps only take 1-4 mm² conductors, so busbar feeding is only possible at the bottom clamp although the datasheet states supply side 'beliebig'. Clamps: Top: screwless spring (push-in) clamp, 1-4 mm² solid, max 2 conductors; bottom: lift clamp 0.5-35 mm² solid / 1-25 mm² fine-stranded, busbar max 3 mm",
+    "series": {
+      "poles": [
+        1,
+        3
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20
+      ],
+      "widthByPoles": {
+        "1": 1,
+        "3": 3
+      },
+      "widthPerPole": 1,
+      "terminalsByPoles": {
+        "1": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ],
+        "3": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "1-B-10": "09917021",
+        "1-B-13": "09917022",
+        "1-B-16": "09917023",
+        "1-B-20": "09917024",
+        "1-B-6": "09917019",
+        "1-C-10": "09917201",
+        "1-C-13": "09917202",
+        "1-C-16": "09917203",
+        "1-C-20": "09917204",
+        "1-C-6": "09917199",
+        "3-B-10": "09917111",
+        "3-B-13": "09917112",
+        "3-B-16": "09917113",
+        "3-B-20": "09917114",
+        "3-B-6": "09917109",
+        "3-C-10": "09917291",
+        "3-C-13": "09917292",
+        "3-C-16": "09917293",
+        "3-C-20": "09917294",
+        "3-C-6": "09917289"
+      },
+      "models": {
+        "1-B-10": "DLS 6hsl B10-1",
+        "1-B-13": "DLS 6hsl B13-1",
+        "1-B-16": "DLS 6hsl B16-1",
+        "1-B-20": "DLS 6hsl B20-1",
+        "1-B-6": "DLS 6hsl B6-1",
+        "1-C-10": "DLS 6hsl C10-1",
+        "1-C-13": "DLS 6hsl C13-1",
+        "1-C-16": "DLS 6hsl C16-1",
+        "1-C-20": "DLS 6hsl C20-1",
+        "1-C-6": "DLS 6hsl C6-1",
+        "3-B-10": "DLS 6hsl B10-3",
+        "3-B-13": "DLS 6hsl B13-3",
+        "3-B-16": "DLS 6hsl B16-3",
+        "3-B-20": "DLS 6hsl B20-3",
+        "3-B-6": "DLS 6hsl B6-3",
+        "3-C-10": "DLS 6hsl C10-3",
+        "3-C-13": "DLS 6hsl C13-3",
+        "3-C-16": "DLS 6hsl C16-3",
+        "3-C-20": "DLS 6hsl C20-3",
+        "3-C-6": "DLS 6hsl C6-3"
+      }
+    }
+  },
+  {
+    "id": "doepke-dls-6i",
+    "type": "mcb",
+    "brand": "Doepke",
+    "model": "DLS 6i",
+    "breaking": 10,
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09916023_dbl_de.pdf",
+    "note": "10 kA industrial version of DLS 6 with same housing and clamps as DLS 6h; catalogue filtered to B/C 6-63 A (Doepke also lists 0.3-4 A, D, K and Z). Terminal labels taken from the identical DLS 6h drawings; 2- and 3-pole widths assumed 2/3 TE (1 TE per pole) but not read from a DLS 6i sheet. Clamps: Lift (Zugbügel) clamps both sides; top: 0.5-25 mm² solid / 1-16 mm² fine-stranded, bottom: 0.5-35 mm² solid / 1-25 mm² fine-stranded; max 2 conductors of same type per clamp; busbar max 3 mm (pin or fork); 2-2.5 Nm",
+    "series": {
+      "poles": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32,
+        40,
+        50,
+        63
+      ],
+      "widthByPoles": {
+        "1": 1,
+        "4": 4
+      },
+      "widthPerPole": 1,
+      "terminalsByPoles": {
+        "1": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ],
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ],
+        "3": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ],
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "7",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "8",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "1-B-10": "09916021",
+        "1-B-13": "09916022",
+        "1-B-16": "09916023",
+        "1-B-20": "09916024",
+        "1-B-25": "09916025",
+        "1-B-32": "09916026",
+        "1-B-40": "09916027",
+        "1-B-50": "09916028",
+        "1-B-6": "09916019",
+        "1-B-63": "09916029",
+        "1-C-10": "09916201",
+        "1-C-13": "09916202",
+        "1-C-16": "09916203",
+        "1-C-20": "09916204",
+        "1-C-25": "09916205",
+        "1-C-32": "09916206",
+        "1-C-40": "09916207",
+        "1-C-50": "09916208",
+        "1-C-6": "09916199",
+        "1-C-63": "09916209",
+        "2-B-10": "09916081",
+        "2-B-13": "09916082",
+        "2-B-16": "09916083",
+        "2-B-20": "09916084",
+        "2-B-25": "09916085",
+        "2-B-32": "09916086",
+        "2-B-40": "09916087",
+        "2-B-50": "09916088",
+        "2-B-6": "09916079",
+        "2-B-63": "09916089",
+        "2-C-10": "09916261",
+        "2-C-13": "09916262",
+        "2-C-16": "09916263",
+        "2-C-20": "09916264",
+        "2-C-25": "09916265",
+        "2-C-32": "09916266",
+        "2-C-40": "09916267",
+        "2-C-50": "09916268",
+        "2-C-6": "09916259",
+        "2-C-63": "09916269",
+        "3-B-10": "09916111",
+        "3-B-13": "09916112",
+        "3-B-16": "09916113",
+        "3-B-20": "09916114",
+        "3-B-25": "09916115",
+        "3-B-32": "09916116",
+        "3-B-40": "09916117",
+        "3-B-50": "09916118",
+        "3-B-6": "09916109",
+        "3-B-63": "09916119",
+        "3-C-10": "09916291",
+        "3-C-13": "09916292",
+        "3-C-16": "09916293",
+        "3-C-20": "09916294",
+        "3-C-25": "09916295",
+        "3-C-32": "09916296",
+        "3-C-40": "09916297",
+        "3-C-50": "09916298",
+        "3-C-6": "09916289",
+        "3-C-63": "09916299",
+        "4-B-10": "09916171",
+        "4-B-13": "09916172",
+        "4-B-16": "09916173",
+        "4-B-20": "09916174",
+        "4-B-25": "09916175",
+        "4-B-32": "09916176",
+        "4-B-40": "09916177",
+        "4-B-50": "09916178",
+        "4-B-6": "09916169",
+        "4-B-63": "09916179",
+        "4-C-10": "09916351",
+        "4-C-13": "09916352",
+        "4-C-16": "09916353",
+        "4-C-20": "09916354",
+        "4-C-25": "09916355",
+        "4-C-32": "09916356",
+        "4-C-40": "09916357",
+        "4-C-50": "09916358",
+        "4-C-6": "09916349",
+        "4-C-63": "09916359"
+      },
+      "models": {
+        "1-B-10": "DLS 6i B10-1",
+        "1-B-13": "DLS 6i B13-1",
+        "1-B-16": "DLS 6i B16-1",
+        "1-B-20": "DLS 6i B20-1",
+        "1-B-25": "DLS 6i B25-1",
+        "1-B-32": "DLS 6i B32-1",
+        "1-B-40": "DLS 6i B40-1",
+        "1-B-50": "DLS 6i B50-1",
+        "1-B-6": "DLS 6i B06-1",
+        "1-B-63": "DLS 6i B63-1",
+        "1-C-10": "DLS 6i C10-1",
+        "1-C-13": "DLS 6i C13-1",
+        "1-C-16": "DLS 6i C16-1",
+        "1-C-20": "DLS 6i C20-1",
+        "1-C-25": "DLS 6i C25-1",
+        "1-C-32": "DLS 6i C32-1",
+        "1-C-40": "DLS 6i C40-1",
+        "1-C-50": "DLS 6i C50-1",
+        "1-C-6": "DLS 6i C06-1",
+        "1-C-63": "DLS 6i C63-1",
+        "2-B-10": "DLS 6i B10-2",
+        "2-B-13": "DLS 6i B13-2",
+        "2-B-16": "DLS 6i B16-2",
+        "2-B-20": "DLS 6i B20-2",
+        "2-B-25": "DLS 6i B25-2",
+        "2-B-32": "DLS 6i B32-2",
+        "2-B-40": "DLS 6i B40-2",
+        "2-B-50": "DLS 6i B50-2",
+        "2-B-6": "DLS 6i B06-2",
+        "2-B-63": "DLS 6i B63-2",
+        "2-C-10": "DLS 6i C10-2",
+        "2-C-13": "DLS 6i C13-2",
+        "2-C-16": "DLS 6i C16-2",
+        "2-C-20": "DLS 6i C20-2",
+        "2-C-25": "DLS 6i C25-2",
+        "2-C-32": "DLS 6i C32-2",
+        "2-C-40": "DLS 6i C40-2",
+        "2-C-50": "DLS 6i C50-2",
+        "2-C-6": "DLS 6i C06-2",
+        "2-C-63": "DLS 6i C63-2",
+        "3-B-10": "DLS 6i B10-3",
+        "3-B-13": "DLS 6i B13-3",
+        "3-B-16": "DLS 6i B16-3",
+        "3-B-20": "DLS 6i B20-3",
+        "3-B-25": "DLS 6i B25-3",
+        "3-B-32": "DLS 6i B32-3",
+        "3-B-40": "DLS 6i B40-3",
+        "3-B-50": "DLS 6i B50-3",
+        "3-B-6": "DLS 6i B06-3",
+        "3-B-63": "DLS 6i B63-3",
+        "3-C-10": "DLS 6i C10-3",
+        "3-C-13": "DLS 6i C13-3",
+        "3-C-16": "DLS 6i C16-3",
+        "3-C-20": "DLS 6i C20-3",
+        "3-C-25": "DLS 6i C25-3",
+        "3-C-32": "DLS 6i C32-3",
+        "3-C-40": "DLS 6i C40-3",
+        "3-C-50": "DLS 6i C50-3",
+        "3-C-6": "DLS 6i C06-3",
+        "3-C-63": "DLS 6i C63-3",
+        "4-B-10": "DLS 6i B10-4",
+        "4-B-13": "DLS 6i B13-4",
+        "4-B-16": "DLS 6i B16-4",
+        "4-B-20": "DLS 6i B20-4",
+        "4-B-25": "DLS 6i B25-4",
+        "4-B-32": "DLS 6i B32-4",
+        "4-B-40": "DLS 6i B40-4",
+        "4-B-50": "DLS 6i B50-4",
+        "4-B-6": "DLS 6i B06-4",
+        "4-B-63": "DLS 6i B63-4",
+        "4-C-10": "DLS 6i C10-4",
+        "4-C-13": "DLS 6i C13-4",
+        "4-C-16": "DLS 6i C16-4",
+        "4-C-20": "DLS 6i C20-4",
+        "4-C-25": "DLS 6i C25-4",
+        "4-C-32": "DLS 6i C32-4",
+        "4-C-40": "DLS 6i C40-4",
+        "4-C-50": "DLS 6i C50-4",
+        "4-C-6": "DLS 6i C06-4",
+        "4-C-63": "DLS 6i C63-4"
+      }
+    }
+  },
+  {
+    "id": "doepke-dls-6i-n",
+    "type": "mcb",
+    "brand": "Doepke",
+    "model": "DLS 6i (+N)",
+    "breaking": 10,
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09916023_dbl_de.pdf",
+    "note": "10 kA industrial version of DLS 6 with same housing and clamps as DLS 6h; catalogue filtered to B/C 6-63 A (Doepke also lists 0.3-4 A, D, K and Z). Terminal labels taken from the identical DLS 6h drawings; 2- and 3-pole widths assumed 2/3 TE (1 TE per pole) but not read from a DLS 6i sheet. Clamps: Lift (Zugbügel) clamps both sides; top: 0.5-25 mm² solid / 1-16 mm² fine-stranded, bottom: 0.5-35 mm² solid / 1-25 mm² fine-stranded; max 2 conductors of same type per clamp; busbar max 3 mm (pin or fork); 2-2.5 Nm",
+    "series": {
+      "poles": [
+        2,
+        4
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32,
+        40,
+        50,
+        63
+      ],
+      "widthByPoles": {
+        "2": 2,
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3(N)",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4(N)",
+            "side": "bottom",
+            "role": "out",
+            "conductor": "N",
+            "clamps": 2
+          }
+        ],
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "7(N)",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "8(N)",
+            "side": "bottom",
+            "role": "out",
+            "conductor": "N",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "2-B-10": "09916051",
+        "2-B-13": "09916052",
+        "2-B-16": "09916053",
+        "2-B-20": "09916054",
+        "2-B-25": "09916055",
+        "2-B-32": "09916056",
+        "2-B-40": "09916057",
+        "2-B-50": "09916058",
+        "2-B-6": "09916049",
+        "2-B-63": "09916059",
+        "2-C-10": "09916231",
+        "2-C-13": "09916232",
+        "2-C-16": "09916233",
+        "2-C-20": "09916234",
+        "2-C-25": "09916235",
+        "2-C-32": "09916236",
+        "2-C-40": "09916237",
+        "2-C-50": "09916238",
+        "2-C-6": "09916229",
+        "2-C-63": "09916239",
+        "4-B-10": "09916141",
+        "4-B-13": "09916142",
+        "4-B-16": "09916143",
+        "4-B-20": "09916144",
+        "4-B-25": "09916145",
+        "4-B-32": "09916146",
+        "4-B-40": "09916147",
+        "4-B-50": "09916148",
+        "4-B-6": "09916139",
+        "4-B-63": "09916149",
+        "4-C-10": "09916321",
+        "4-C-13": "09916322",
+        "4-C-16": "09916323",
+        "4-C-20": "09916324",
+        "4-C-25": "09916325",
+        "4-C-32": "09916326",
+        "4-C-40": "09916327",
+        "4-C-50": "09916328",
+        "4-C-6": "09916319",
+        "4-C-63": "09916329"
+      },
+      "models": {
+        "2-B-10": "DLS 6i B10-1+N",
+        "2-B-13": "DLS 6i B13-1+N",
+        "2-B-16": "DLS 6i B16-1+N",
+        "2-B-20": "DLS 6i B20-1+N",
+        "2-B-25": "DLS 6i B25-1+N",
+        "2-B-32": "DLS 6i B32-1+N",
+        "2-B-40": "DLS 6i B40-1+N",
+        "2-B-50": "DLS 6i B50-1+N",
+        "2-B-6": "DLS 6i B06-1+N",
+        "2-B-63": "DLS 6i B63-1+N",
+        "2-C-10": "DLS 6i C10-1+N",
+        "2-C-13": "DLS 6i C13-1+N",
+        "2-C-16": "DLS 6i C16-1+N",
+        "2-C-20": "DLS 6i C20-1+N",
+        "2-C-25": "DLS 6i C25-1+N",
+        "2-C-32": "DLS 6i C32-1+N",
+        "2-C-40": "DLS 6i C40-1+N",
+        "2-C-50": "DLS 6i C50-1+N",
+        "2-C-6": "DLS 6i C06-1+N",
+        "2-C-63": "DLS 6i C63-1+N",
+        "4-B-10": "DLS 6i B10-3+N",
+        "4-B-13": "DLS 6i B13-3+N",
+        "4-B-16": "DLS 6i B16-3+N",
+        "4-B-20": "DLS 6i B20-3+N",
+        "4-B-25": "DLS 6i B25-3+N",
+        "4-B-32": "DLS 6i B32-3+N",
+        "4-B-40": "DLS 6i B40-3+N",
+        "4-B-50": "DLS 6i B50-3+N",
+        "4-B-6": "DLS 6i B06-3+N",
+        "4-B-63": "DLS 6i B63-3+N",
+        "4-C-10": "DLS 6i C10-3+N",
+        "4-C-13": "DLS 6i C13-3+N",
+        "4-C-16": "DLS 6i C16-3+N",
+        "4-C-20": "DLS 6i C20-3+N",
+        "4-C-25": "DLS 6i C25-3+N",
+        "4-C-32": "DLS 6i C32-3+N",
+        "4-C-40": "DLS 6i C40-3+N",
+        "4-C-50": "DLS 6i C50-3+N",
+        "4-C-6": "DLS 6i C06-3+N",
+        "4-C-63": "DLS 6i C63-3+N"
+      }
+    }
+  },
+  {
+    "id": "doepke-els-3",
+    "type": "mcb",
+    "brand": "Doepke",
+    "model": "ELS 3",
+    "breaking": 6,
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09915024_dbl_de.pdf",
+    "note": "Compact 1+N MCB in a single 1 TE module (phase and neutral side by side, N on the right); ratings below 6 A exist only in C. Clamps: Screw clamps top and bottom, 1-10 mm² solid or stranded, 1.2-1.5 Nm",
+    "series": {
+      "poles": [
+        2
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        2,
+        4,
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32,
+        40
+      ],
+      "widthByPoles": {
+        "2": 1
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3(N)",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4(N)",
+            "side": "bottom",
+            "role": "out",
+            "conductor": "N"
+          }
+        ]
+      },
+      "orderNos": {
+        "2-B-10": "09915022",
+        "2-B-13": "09915023",
+        "2-B-16": "09915024",
+        "2-B-20": "09915025",
+        "2-B-25": "09915026",
+        "2-B-32": "09915027",
+        "2-B-40": "09915028",
+        "2-B-6": "09915021",
+        "2-C-10": "09915032",
+        "2-C-13": "09915033",
+        "2-C-16": "09915034",
+        "2-C-2": "09915029",
+        "2-C-20": "09915035",
+        "2-C-25": "09915036",
+        "2-C-32": "09915037",
+        "2-C-4": "09915030",
+        "2-C-40": "09915038",
+        "2-C-6": "09915031"
+      },
+      "models": {
+        "2-B-10": "ELS 3 B10/1+N",
+        "2-B-13": "ELS 3 B13/1+N",
+        "2-B-16": "ELS 3 B16/1+N",
+        "2-B-20": "ELS 3 B20/1+N",
+        "2-B-25": "ELS 3 B25/1+N",
+        "2-B-32": "ELS 3 B32/1+N",
+        "2-B-40": "ELS 3 B40/1+N",
+        "2-B-6": "ELS 3 B06/1+N",
+        "2-C-10": "ELS 3 C10/1+N",
+        "2-C-13": "ELS 3 C13/1+N",
+        "2-C-16": "ELS 3 C16/1+N",
+        "2-C-2": "ELS 3 C02/1+N",
+        "2-C-20": "ELS 3 C20/1+N",
+        "2-C-25": "ELS 3 C25/1+N",
+        "2-C-32": "ELS 3 C32/1+N",
+        "2-C-4": "ELS 3 C04/1+N",
+        "2-C-40": "ELS 3 C40/1+N",
+        "2-C-6": "ELS 3 C06/1+N"
+      }
+    }
+  },
+  {
+    "id": "doepke-dfs-2-a-f",
+    "type": "rcd",
+    "brand": "Doepke",
+    "model": "DFS 2 (A/F)",
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09134601_dbl_de.pdf",
+    "note": "2-pole RCCB, 2 TE, N may be wired to either pole (datasheet: N position 'beliebig'). Class 'A KV' = type A short-time delayed. In modelPattern {rating} is zero-padded to 3 digits (040) and {leakage} is written in ampere (0,03 / 0,30); orderNos keys use A and mA (4-40-30-A). Clamps: Twin-level (Doppelstock) screw clamps top and bottom: 1 conductor 1.5-50 mm², 2 conductors 1.5-16 mm² (solid or fine-stranded); 2.5-3 Nm",
+    "series": {
+      "poles": [
+        2
+      ],
+      "ratings": [
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "A",
+        "F"
+      ],
+      "widthByPoles": {
+        "2": 2
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "2-25-300-A": "09126601",
+        "2-25-300-F": "09126020",
+        "2-25-30-A": "09124601",
+        "2-25-30-F": "09124020",
+        "2-40-300-A": "09136601",
+        "2-40-300-F": "09136020",
+        "2-40-30-A": "09134601",
+        "2-40-30-F": "09134020",
+        "2-63-300-A": "09146601",
+        "2-63-300-F": "09146020",
+        "2-63-30-A": "09144601",
+        "2-63-30-F": "09144020"
+      },
+      "models": {
+        "2-25-300-A": "DFS 2 025-2/0,30-A",
+        "2-25-300-F": "DFS 2 025-2/0,30-F",
+        "2-25-30-A": "DFS 2 025-2/0,03-A",
+        "2-25-30-F": "DFS 2 025-2/0,03-F",
+        "2-40-300-A": "DFS 2 040-2/0,30-A",
+        "2-40-300-F": "DFS 2 040-2/0,30-F",
+        "2-40-30-A": "DFS 2 040-2/0,03-A",
+        "2-40-30-F": "DFS 2 040-2/0,03-F",
+        "2-63-300-A": "DFS 2 063-2/0,30-A",
+        "2-63-300-F": "DFS 2 063-2/0,30-F",
+        "2-63-30-A": "DFS 2 063-2/0,03-A",
+        "2-63-30-F": "DFS 2 063-2/0,03-F"
+      }
+    }
+  },
+  {
+    "id": "doepke-dfs-2-a-f-a-kv",
+    "type": "rcd",
+    "brand": "Doepke",
+    "model": "DFS 2 (A/F) – A KV",
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09134601_dbl_de.pdf",
+    "note": "2-pole RCCB, 2 TE, N may be wired to either pole (datasheet: N position 'beliebig'). Class 'A KV' = type A short-time delayed. In modelPattern {rating} is zero-padded to 3 digits (040) and {leakage} is written in ampere (0,03 / 0,30); orderNos keys use A and mA (4-40-30-A). Clamps: Twin-level (Doppelstock) screw clamps top and bottom: 1 conductor 1.5-50 mm², 2 conductors 1.5-16 mm² (solid or fine-stranded); 2.5-3 Nm",
+    "series": {
+      "poles": [
+        2
+      ],
+      "ratings": [
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "A"
+      ],
+      "widthByPoles": {
+        "2": 2
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "2-25-300-A": "09126609",
+        "2-25-30-A": "09124609",
+        "2-40-300-A": "09136609",
+        "2-40-30-A": "09134609",
+        "2-63-300-A": "09146609",
+        "2-63-30-A": "09144609"
+      },
+      "models": {
+        "2-25-300-A": "DFS 2 025-2/0,30-A KV",
+        "2-25-30-A": "DFS 2 025-2/0,03-A KV",
+        "2-40-300-A": "DFS 2 040-2/0,30-A KV",
+        "2-40-30-A": "DFS 2 040-2/0,03-A KV",
+        "2-63-300-A": "DFS 2 063-2/0,30-A KV",
+        "2-63-30-A": "DFS 2 063-2/0,03-A KV"
+      }
+    }
+  },
+  {
+    "id": "doepke-dfs-2-b-b",
+    "type": "rcd",
+    "brand": "Doepke",
+    "model": "DFS 2 B – B+",
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09134598_dbl_de.pdf",
+    "note": "Type B 2-pole RCCB, 2 TE; feed preferably from the top (datasheet 'Einspeisung vorzugsweise von oben'). SK = with 30 mA fire-protection characteristic, NK = standard; B+ = up to 20 kHz. In modelPattern {rating} is zero-padded to 3 digits (040) and {leakage} is written in ampere (0,03 / 0,30); orderNos keys use A and mA (4-40-30-A). Clamps: Twin-level (Doppelstock) screw clamps top and bottom: 1 conductor 1.5-50 mm², 2 conductors 1.5-16 mm² (solid or fine-stranded); 2.5-3 Nm",
+    "series": {
+      "poles": [
+        2
+      ],
+      "ratings": [
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "B"
+      ],
+      "widthByPoles": {
+        "2": 2
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "2-25-300-B": "09126596",
+        "2-25-30-B": "09124596",
+        "2-40-300-B": "09136596",
+        "2-40-30-B": "09134596",
+        "2-63-300-B": "09146596",
+        "2-63-30-B": "09144596"
+      },
+      "models": {
+        "2-25-300-B": "DFS 2 025-2/0,30-B+",
+        "2-25-30-B": "DFS 2 025-2/0,03-B+",
+        "2-40-300-B": "DFS 2 040-2/0,30-B+",
+        "2-40-30-B": "DFS 2 040-2/0,03-B+",
+        "2-63-300-B": "DFS 2 063-2/0,30-B+",
+        "2-63-30-B": "DFS 2 063-2/0,03-B+"
+      }
+    }
+  },
+  {
+    "id": "doepke-dfs-2-b-b-nk",
+    "type": "rcd",
+    "brand": "Doepke",
+    "model": "DFS 2 B – B NK",
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09134598_dbl_de.pdf",
+    "note": "Type B 2-pole RCCB, 2 TE; feed preferably from the top (datasheet 'Einspeisung vorzugsweise von oben'). SK = with 30 mA fire-protection characteristic, NK = standard; B+ = up to 20 kHz. In modelPattern {rating} is zero-padded to 3 digits (040) and {leakage} is written in ampere (0,03 / 0,30); orderNos keys use A and mA (4-40-30-A). Clamps: Twin-level (Doppelstock) screw clamps top and bottom: 1 conductor 1.5-50 mm², 2 conductors 1.5-16 mm² (solid or fine-stranded); 2.5-3 Nm",
+    "series": {
+      "poles": [
+        2
+      ],
+      "ratings": [
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "B"
+      ],
+      "widthByPoles": {
+        "2": 2
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "2-25-300-B": "09126595",
+        "2-25-30-B": "09124595",
+        "2-40-300-B": "09136595",
+        "2-40-30-B": "09134595",
+        "2-63-300-B": "09146595",
+        "2-63-30-B": "09144595"
+      },
+      "models": {
+        "2-25-300-B": "DFS 2 025-2/0,30-B NK",
+        "2-25-30-B": "DFS 2 025-2/0,03-B NK",
+        "2-40-300-B": "DFS 2 040-2/0,30-B NK",
+        "2-40-30-B": "DFS 2 040-2/0,03-B NK",
+        "2-63-300-B": "DFS 2 063-2/0,30-B NK",
+        "2-63-30-B": "DFS 2 063-2/0,03-B NK"
+      }
+    }
+  },
+  {
+    "id": "doepke-dfs-2-b-b-sk",
+    "type": "rcd",
+    "brand": "Doepke",
+    "model": "DFS 2 B – B SK",
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09134598_dbl_de.pdf",
+    "note": "Type B 2-pole RCCB, 2 TE; feed preferably from the top (datasheet 'Einspeisung vorzugsweise von oben'). SK = with 30 mA fire-protection characteristic, NK = standard; B+ = up to 20 kHz. In modelPattern {rating} is zero-padded to 3 digits (040) and {leakage} is written in ampere (0,03 / 0,30); orderNos keys use A and mA (4-40-30-A). Clamps: Twin-level (Doppelstock) screw clamps top and bottom: 1 conductor 1.5-50 mm², 2 conductors 1.5-16 mm² (solid or fine-stranded); 2.5-3 Nm",
+    "series": {
+      "poles": [
+        2
+      ],
+      "ratings": [
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "B"
+      ],
+      "widthByPoles": {
+        "2": 2
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "2-25-300-B": "09126598",
+        "2-25-30-B": "09124598",
+        "2-40-300-B": "09136598",
+        "2-40-30-B": "09134598",
+        "2-63-300-B": "09146598",
+        "2-63-30-B": "09144598"
+      },
+      "models": {
+        "2-25-300-B": "DFS 2 025-2/0,30-B SK",
+        "2-25-30-B": "DFS 2 025-2/0,03-B SK",
+        "2-40-300-B": "DFS 2 040-2/0,30-B SK",
+        "2-40-30-B": "DFS 2 040-2/0,03-B SK",
+        "2-63-300-B": "DFS 2 063-2/0,30-B SK",
+        "2-63-30-B": "DFS 2 063-2/0,03-B SK"
+      }
+    }
+  },
+  {
+    "id": "doepke-dfs-4-a-f",
+    "type": "rcd",
+    "brand": "Doepke",
+    "model": "DFS 4 (A/F)",
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09134901_dbl_de.pdf",
+    "note": "Standard Doepke 4-pole RCCB has the neutral on the LEFT (top N,3,5,7 / bottom N,4,6,8); variants with N on the right are a separate series (suffix R). In modelPattern {rating} is zero-padded to 3 digits (040) and {leakage} is written in ampere (0,03 / 0,30); orderNos keys use A and mA (4-40-30-A). Clamps: Twin-level (Doppelstock) screw clamps top and bottom: 1 conductor 1.5-50 mm², 2 conductors 1.5-16 mm² (solid or fine-stranded); 2.5-3 Nm",
+    "series": {
+      "poles": [
+        4
+      ],
+      "ratings": [
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "A",
+        "F"
+      ],
+      "widthByPoles": {
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "7",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "8",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "4-25-300-A": "09126901",
+        "4-25-300-F": "09126820",
+        "4-25-30-A": "09124901",
+        "4-25-30-F": "09124820",
+        "4-40-300-A": "09136901",
+        "4-40-300-F": "09136820",
+        "4-40-30-A": "09134901",
+        "4-40-30-F": "09134820",
+        "4-63-300-A": "09146901",
+        "4-63-300-F": "09146820",
+        "4-63-30-A": "09144901",
+        "4-63-30-F": "09144820"
+      },
+      "models": {
+        "4-25-300-A": "DFS 4 025-4/0,30-A",
+        "4-25-300-F": "DFS 4 025-4/0,30-F",
+        "4-25-30-A": "DFS 4 025-4/0,03-A",
+        "4-25-30-F": "DFS 4 025-4/0,03-F",
+        "4-40-300-A": "DFS 4 040-4/0,30-A",
+        "4-40-300-F": "DFS 4 040-4/0,30-F",
+        "4-40-30-A": "DFS 4 040-4/0,03-A",
+        "4-40-30-F": "DFS 4 040-4/0,03-F",
+        "4-63-300-A": "DFS 4 063-4/0,30-A",
+        "4-63-300-F": "DFS 4 063-4/0,30-F",
+        "4-63-30-A": "DFS 4 063-4/0,03-A",
+        "4-63-30-F": "DFS 4 063-4/0,03-F"
+      }
+    }
+  },
+  {
+    "id": "doepke-dfs-4-a-f-a-kv",
+    "type": "rcd",
+    "brand": "Doepke",
+    "model": "DFS 4 (A/F) – A KV",
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09134901_dbl_de.pdf",
+    "note": "Standard Doepke 4-pole RCCB has the neutral on the LEFT (top N,3,5,7 / bottom N,4,6,8); variants with N on the right are a separate series (suffix R). In modelPattern {rating} is zero-padded to 3 digits (040) and {leakage} is written in ampere (0,03 / 0,30); orderNos keys use A and mA (4-40-30-A). Clamps: Twin-level (Doppelstock) screw clamps top and bottom: 1 conductor 1.5-50 mm², 2 conductors 1.5-16 mm² (solid or fine-stranded); 2.5-3 Nm",
+    "series": {
+      "poles": [
+        4
+      ],
+      "ratings": [
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "A"
+      ],
+      "widthByPoles": {
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "7",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "8",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "4-25-300-A": "09126909",
+        "4-25-30-A": "09124909",
+        "4-40-300-A": "09136909",
+        "4-40-30-A": "09134909",
+        "4-63-300-A": "09146909",
+        "4-63-30-A": "09144909"
+      },
+      "models": {
+        "4-25-300-A": "DFS 4 025-4/0,30-A KV",
+        "4-25-30-A": "DFS 4 025-4/0,03-A KV",
+        "4-40-300-A": "DFS 4 040-4/0,30-A KV",
+        "4-40-30-A": "DFS 4 040-4/0,03-A KV",
+        "4-63-300-A": "DFS 4 063-4/0,30-A KV",
+        "4-63-30-A": "DFS 4 063-4/0,03-A KV"
+      }
+    }
+  },
+  {
+    "id": "doepke-dfs-4-r-a-f",
+    "type": "rcd",
+    "brand": "Doepke",
+    "model": "DFS 4 R (A/F)",
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09134911_dbl_de.pdf",
+    "note": "N-right variant of DFS 4 (type suffix ' R'): top 1,3,5,N / bottom 2,4,6,N. In modelPattern {rating} is zero-padded to 3 digits (040) and {leakage} is written in ampere (0,03 / 0,30); orderNos keys use A and mA (4-40-30-A). Clamps: Twin-level (Doppelstock) screw clamps top and bottom: 1 conductor 1.5-50 mm², 2 conductors 1.5-16 mm² (solid or fine-stranded); 2.5-3 Nm",
+    "series": {
+      "poles": [
+        4
+      ],
+      "ratings": [
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "A",
+        "F"
+      ],
+      "widthByPoles": {
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "4-25-300-A": "09126911",
+        "4-25-30-A": "09124911",
+        "4-25-30-F": "09124821",
+        "4-40-300-A": "09136911",
+        "4-40-300-F": "09136821",
+        "4-40-30-A": "09134911",
+        "4-40-30-F": "09134821",
+        "4-63-300-A": "09146911",
+        "4-63-300-F": "09146822",
+        "4-63-30-A": "09144911",
+        "4-63-30-F": "09144821"
+      },
+      "models": {
+        "4-25-300-A": "DFS 4 025-4/0,30-A R",
+        "4-25-30-A": "DFS 4 025-4/0,03-A R",
+        "4-25-30-F": "DFS 4 025-4/0,03-F R",
+        "4-40-300-A": "DFS 4 040-4/0,30-A R",
+        "4-40-300-F": "DFS 4 040-4/0,30-F R",
+        "4-40-30-A": "DFS 4 040-4/0,03-A R",
+        "4-40-30-F": "DFS 4 040-4/0,03-F R",
+        "4-63-300-A": "DFS 4 063-4/0,30-A R",
+        "4-63-300-F": "DFS 4 063-4/0,30-F R",
+        "4-63-30-A": "DFS 4 063-4/0,03-A R",
+        "4-63-30-F": "DFS 4 063-4/0,03-F R"
+      }
+    }
+  },
+  {
+    "id": "doepke-dfs-4-r-a-f-a-kv",
+    "type": "rcd",
+    "brand": "Doepke",
+    "model": "DFS 4 R (A/F) – A KV",
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09134911_dbl_de.pdf",
+    "note": "N-right variant of DFS 4 (type suffix ' R'): top 1,3,5,N / bottom 2,4,6,N. In modelPattern {rating} is zero-padded to 3 digits (040) and {leakage} is written in ampere (0,03 / 0,30); orderNos keys use A and mA (4-40-30-A). Clamps: Twin-level (Doppelstock) screw clamps top and bottom: 1 conductor 1.5-50 mm², 2 conductors 1.5-16 mm² (solid or fine-stranded); 2.5-3 Nm",
+    "series": {
+      "poles": [
+        4
+      ],
+      "ratings": [
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "A"
+      ],
+      "widthByPoles": {
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "4-25-30-A": "09124919",
+        "4-40-300-A": "09136919",
+        "4-40-30-A": "09134919",
+        "4-63-300-A": "09146919",
+        "4-63-30-A": "09144919"
+      },
+      "models": {
+        "4-25-30-A": "DFS 4 025-4/0,03-A KV R",
+        "4-40-300-A": "DFS 4 040-4/0,30-A KV R",
+        "4-40-30-A": "DFS 4 040-4/0,03-A KV R",
+        "4-63-300-A": "DFS 4 063-4/0,30-A KV R",
+        "4-63-30-A": "DFS 4 063-4/0,03-A KV R"
+      }
+    }
+  },
+  {
+    "id": "doepke-dfs-4-b-b",
+    "type": "rcd",
+    "brand": "Doepke",
+    "model": "DFS 4 B – B+",
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09134998_dbl_de.pdf",
+    "note": "Type B 4-pole RCCB, 4 TE, N on the LEFT, feed preferably from the top. In modelPattern {rating} is zero-padded to 3 digits (040) and {leakage} is written in ampere (0,03 / 0,30); orderNos keys use A and mA (4-40-30-A). Clamps: Twin-level (Doppelstock) screw clamps top and bottom: 1 conductor 1.5-50 mm², 2 conductors 1.5-16 mm² (solid or fine-stranded); 2.5-3 Nm",
+    "series": {
+      "poles": [
+        4
+      ],
+      "ratings": [
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "B"
+      ],
+      "widthByPoles": {
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "7",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "8",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "4-25-300-B": "09126895",
+        "4-25-30-B": "09124895",
+        "4-40-300-B": "09136895",
+        "4-40-30-B": "09134895",
+        "4-63-300-B": "09146895",
+        "4-63-30-B": "09144895"
+      },
+      "models": {
+        "4-25-300-B": "DFS 4 025-4/0,30-B+",
+        "4-25-30-B": "DFS 4 025-4/0,03-B+",
+        "4-40-300-B": "DFS 4 040-4/0,30-B+",
+        "4-40-30-B": "DFS 4 040-4/0,03-B+",
+        "4-63-300-B": "DFS 4 063-4/0,30-B+",
+        "4-63-30-B": "DFS 4 063-4/0,03-B+"
+      }
+    }
+  },
+  {
+    "id": "doepke-dfs-4-b-b-nk",
+    "type": "rcd",
+    "brand": "Doepke",
+    "model": "DFS 4 B – B NK",
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09134998_dbl_de.pdf",
+    "note": "Type B 4-pole RCCB, 4 TE, N on the LEFT, feed preferably from the top. In modelPattern {rating} is zero-padded to 3 digits (040) and {leakage} is written in ampere (0,03 / 0,30); orderNos keys use A and mA (4-40-30-A). Clamps: Twin-level (Doppelstock) screw clamps top and bottom: 1 conductor 1.5-50 mm², 2 conductors 1.5-16 mm² (solid or fine-stranded); 2.5-3 Nm",
+    "series": {
+      "poles": [
+        4
+      ],
+      "ratings": [
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "B"
+      ],
+      "widthByPoles": {
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "7",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "8",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "4-25-300-B": "09126995",
+        "4-25-30-B": "09124995",
+        "4-40-300-B": "09136995",
+        "4-40-30-B": "09134995",
+        "4-63-300-B": "09146995",
+        "4-63-30-B": "09144995"
+      },
+      "models": {
+        "4-25-300-B": "DFS 4 025-4/0,30-B NK",
+        "4-25-30-B": "DFS 4 025-4/0,03-B NK",
+        "4-40-300-B": "DFS 4 040-4/0,30-B NK",
+        "4-40-30-B": "DFS 4 040-4/0,03-B NK",
+        "4-63-300-B": "DFS 4 063-4/0,30-B NK",
+        "4-63-30-B": "DFS 4 063-4/0,03-B NK"
+      }
+    }
+  },
+  {
+    "id": "doepke-dfs-4-b-b-sk",
+    "type": "rcd",
+    "brand": "Doepke",
+    "model": "DFS 4 B – B SK",
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09134998_dbl_de.pdf",
+    "note": "Type B 4-pole RCCB, 4 TE, N on the LEFT, feed preferably from the top. In modelPattern {rating} is zero-padded to 3 digits (040) and {leakage} is written in ampere (0,03 / 0,30); orderNos keys use A and mA (4-40-30-A). Clamps: Twin-level (Doppelstock) screw clamps top and bottom: 1 conductor 1.5-50 mm², 2 conductors 1.5-16 mm² (solid or fine-stranded); 2.5-3 Nm",
+    "series": {
+      "poles": [
+        4
+      ],
+      "ratings": [
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "B"
+      ],
+      "widthByPoles": {
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "7",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "8",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "4-25-300-B": "09126998",
+        "4-25-30-B": "09124998",
+        "4-40-300-B": "09136998",
+        "4-40-30-B": "09134998",
+        "4-63-300-B": "09146998",
+        "4-63-30-B": "09144998"
+      },
+      "models": {
+        "4-25-300-B": "DFS 4 025-4/0,30-B SK",
+        "4-25-30-B": "DFS 4 025-4/0,03-B SK",
+        "4-40-300-B": "DFS 4 040-4/0,30-B SK",
+        "4-40-30-B": "DFS 4 040-4/0,03-B SK",
+        "4-63-300-B": "DFS 4 063-4/0,30-B SK",
+        "4-63-30-B": "DFS 4 063-4/0,03-B SK"
+      }
+    }
+  },
+  {
+    "id": "doepke-dfs-4-b-r-b",
+    "type": "rcd",
+    "brand": "Doepke",
+    "model": "DFS 4 B R – B+",
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09134988_dbl_de.pdf",
+    "note": "N-right variant of DFS 4 B (suffix ' R'); terminal labels assumed as on DFS 4 A R drawing (1,3,5,N / 2,4,6,N), N position confirmed in datasheet text. In modelPattern {rating} is zero-padded to 3 digits (040) and {leakage} is written in ampere (0,03 / 0,30); orderNos keys use A and mA (4-40-30-A). Clamps: Twin-level (Doppelstock) screw clamps top and bottom: 1 conductor 1.5-50 mm², 2 conductors 1.5-16 mm² (solid or fine-stranded); 2.5-3 Nm",
+    "series": {
+      "poles": [
+        4
+      ],
+      "ratings": [
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "B"
+      ],
+      "widthByPoles": {
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "4-25-300-B": "09126896",
+        "4-25-30-B": "09124896",
+        "4-40-300-B": "09136896",
+        "4-40-30-B": "09134896",
+        "4-63-300-B": "09146896",
+        "4-63-30-B": "09144896"
+      },
+      "models": {
+        "4-25-300-B": "DFS 4 025-4/0,30-B+ R",
+        "4-25-30-B": "DFS 4 025-4/0,03-B+ R",
+        "4-40-300-B": "DFS 4 040-4/0,30-B+ R",
+        "4-40-30-B": "DFS 4 040-4/0,03-B+ R",
+        "4-63-300-B": "DFS 4 063-4/0,30-B+ R",
+        "4-63-30-B": "DFS 4 063-4/0,03-B+ R"
+      }
+    }
+  },
+  {
+    "id": "doepke-dfs-4-b-r-b-nk",
+    "type": "rcd",
+    "brand": "Doepke",
+    "model": "DFS 4 B R – B NK",
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09134988_dbl_de.pdf",
+    "note": "N-right variant of DFS 4 B (suffix ' R'); terminal labels assumed as on DFS 4 A R drawing (1,3,5,N / 2,4,6,N), N position confirmed in datasheet text. In modelPattern {rating} is zero-padded to 3 digits (040) and {leakage} is written in ampere (0,03 / 0,30); orderNos keys use A and mA (4-40-30-A). Clamps: Twin-level (Doppelstock) screw clamps top and bottom: 1 conductor 1.5-50 mm², 2 conductors 1.5-16 mm² (solid or fine-stranded); 2.5-3 Nm",
+    "series": {
+      "poles": [
+        4
+      ],
+      "ratings": [
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "B"
+      ],
+      "widthByPoles": {
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "4-25-30-B": "09124985",
+        "4-40-300-B": "09136985",
+        "4-40-30-B": "09134985",
+        "4-63-300-B": "09146985",
+        "4-63-30-B": "09144985"
+      },
+      "models": {
+        "4-25-30-B": "DFS 4 025-4/0,03-B NK R",
+        "4-40-300-B": "DFS 4 040-4/0,30-B NK R",
+        "4-40-30-B": "DFS 4 040-4/0,03-B NK R",
+        "4-63-300-B": "DFS 4 063-4/0,30-B NK R",
+        "4-63-30-B": "DFS 4 063-4/0,03-B NK R"
+      }
+    }
+  },
+  {
+    "id": "doepke-dfs-4-b-r-b-sk",
+    "type": "rcd",
+    "brand": "Doepke",
+    "model": "DFS 4 B R – B SK",
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09134988_dbl_de.pdf",
+    "note": "N-right variant of DFS 4 B (suffix ' R'); terminal labels assumed as on DFS 4 A R drawing (1,3,5,N / 2,4,6,N), N position confirmed in datasheet text. In modelPattern {rating} is zero-padded to 3 digits (040) and {leakage} is written in ampere (0,03 / 0,30); orderNos keys use A and mA (4-40-30-A). Clamps: Twin-level (Doppelstock) screw clamps top and bottom: 1 conductor 1.5-50 mm², 2 conductors 1.5-16 mm² (solid or fine-stranded); 2.5-3 Nm",
+    "series": {
+      "poles": [
+        4
+      ],
+      "ratings": [
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "B"
+      ],
+      "widthByPoles": {
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "4-25-300-B": "09126988",
+        "4-25-30-B": "09124988",
+        "4-40-300-B": "09136988",
+        "4-40-30-B": "09134988",
+        "4-63-300-B": "09146988",
+        "4-63-30-B": "09144988"
+      },
+      "models": {
+        "4-25-300-B": "DFS 4 025-4/0,30-B SK R",
+        "4-25-30-B": "DFS 4 025-4/0,03-B SK R",
+        "4-40-300-B": "DFS 4 040-4/0,30-B SK R",
+        "4-40-30-B": "DFS 4 040-4/0,03-B SK R",
+        "4-63-300-B": "DFS 4 063-4/0,30-B SK R",
+        "4-63-30-B": "DFS 4 063-4/0,03-B SK R"
+      }
+    }
+  },
+  {
+    "id": "doepke-drcbo-2",
+    "type": "rcbo",
+    "brand": "Doepke",
+    "model": "DRCBO 2",
+    "breaking": 10,
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09934104_dbl_de.pdf",
+    "note": "2-pole RCBO (both poles overcurrent-protected), 2 TE, N position 'beliebig'. {rating} zero-padded to 2 digits (C06), {leakage} in ampere (0,03). Clamps: Lift screw clamps top and bottom, 1-25 mm² solid / 1-16 mm² fine-stranded, max 2 conductors, busbar 0.8-2 mm; 2-2.4 Nm",
+    "series": {
+      "poles": [
+        2
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        15,
+        16,
+        20,
+        25,
+        32,
+        40
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "A"
+      ],
+      "widthByPoles": {
+        "2": 2
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "2-B-10-300-A": "09934112",
+        "2-B-10-30-A": "09934102",
+        "2-B-13-300-A": "09934113",
+        "2-B-13-30-A": "09934103",
+        "2-B-15-300-A": "09934192",
+        "2-B-15-30-A": "09934190",
+        "2-B-16-300-A": "09934114",
+        "2-B-16-30-A": "09934104",
+        "2-B-20-300-A": "09934115",
+        "2-B-20-30-A": "09934105",
+        "2-B-25-300-A": "09934116",
+        "2-B-25-30-A": "09934106",
+        "2-B-32-300-A": "09934117",
+        "2-B-32-30-A": "09934107",
+        "2-B-40-300-A": "09934118",
+        "2-B-40-30-A": "09934108",
+        "2-C-10-300-A": "09934132",
+        "2-C-10-30-A": "09934122",
+        "2-C-13-300-A": "09934133",
+        "2-C-13-30-A": "09934123",
+        "2-C-15-300-A": "09934195",
+        "2-C-15-30-A": "09934193",
+        "2-C-16-300-A": "09934134",
+        "2-C-16-30-A": "09934124",
+        "2-C-20-300-A": "09934135",
+        "2-C-20-30-A": "09934125",
+        "2-C-25-300-A": "09934136",
+        "2-C-25-30-A": "09934126",
+        "2-C-32-300-A": "09934137",
+        "2-C-32-30-A": "09934127",
+        "2-C-40-300-A": "09934138",
+        "2-C-40-30-A": "09934128",
+        "2-C-6-300-A": "09934131",
+        "2-C-6-30-A": "09934121"
+      },
+      "models": {
+        "2-B-10-300-A": "DRCBO 2 B10/0,30/2-A",
+        "2-B-10-30-A": "DRCBO 2 B10/0,03/2-A",
+        "2-B-13-300-A": "DRCBO 2 B13/0,30/2-A",
+        "2-B-13-30-A": "DRCBO 2 B13/0,03/2-A",
+        "2-B-15-300-A": "DRCBO 2 B15/0,30/2-A",
+        "2-B-15-30-A": "DRCBO 2 B15/0,03/2-A",
+        "2-B-16-300-A": "DRCBO 2 B16/0,30/2-A",
+        "2-B-16-30-A": "DRCBO 2 B16/0,03/2-A",
+        "2-B-20-300-A": "DRCBO 2 B20/0,30/2-A",
+        "2-B-20-30-A": "DRCBO 2 B20/0,03/2-A",
+        "2-B-25-300-A": "DRCBO 2 B25/0,30/2-A",
+        "2-B-25-30-A": "DRCBO 2 B25/0,03/2-A",
+        "2-B-32-300-A": "DRCBO 2 B32/0,30/2-A",
+        "2-B-32-30-A": "DRCBO 2 B32/0,03/2-A",
+        "2-B-40-300-A": "DRCBO 2 B40/0,30/2-A",
+        "2-B-40-30-A": "DRCBO 2 B40/0,03/2-A",
+        "2-C-10-300-A": "DRCBO 2 C10/0,30/2-A",
+        "2-C-10-30-A": "DRCBO 2 C10/0,03/2-A",
+        "2-C-13-300-A": "DRCBO 2 C13/0,30/2-A",
+        "2-C-13-30-A": "DRCBO 2 C13/0,03/2-A",
+        "2-C-15-300-A": "DRCBO 2 C15/0,30/2-A",
+        "2-C-15-30-A": "DRCBO 2 C15/0,03/2-A",
+        "2-C-16-300-A": "DRCBO 2 C16/0,30/2-A",
+        "2-C-16-30-A": "DRCBO 2 C16/0,03/2-A",
+        "2-C-20-300-A": "DRCBO 2 C20/0,30/2-A",
+        "2-C-20-30-A": "DRCBO 2 C20/0,03/2-A",
+        "2-C-25-300-A": "DRCBO 2 C25/0,30/2-A",
+        "2-C-25-30-A": "DRCBO 2 C25/0,03/2-A",
+        "2-C-32-300-A": "DRCBO 2 C32/0,30/2-A",
+        "2-C-32-30-A": "DRCBO 2 C32/0,03/2-A",
+        "2-C-40-300-A": "DRCBO 2 C40/0,30/2-A",
+        "2-C-40-30-A": "DRCBO 2 C40/0,03/2-A",
+        "2-C-6-300-A": "DRCBO 2 C06/0,30/2-A",
+        "2-C-6-30-A": "DRCBO 2 C06/0,03/2-A"
+      }
+    }
+  },
+  {
+    "id": "doepke-drcbo-2-a-kv",
+    "type": "rcbo",
+    "brand": "Doepke",
+    "model": "DRCBO 2 – A KV",
+    "breaking": 10,
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09934104_dbl_de.pdf",
+    "note": "2-pole RCBO (both poles overcurrent-protected), 2 TE, N position 'beliebig'. {rating} zero-padded to 2 digits (C06), {leakage} in ampere (0,03). Clamps: Lift screw clamps top and bottom, 1-25 mm² solid / 1-16 mm² fine-stranded, max 2 conductors, busbar 0.8-2 mm; 2-2.4 Nm",
+    "series": {
+      "poles": [
+        2
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32,
+        40
+      ],
+      "leakages": [
+        30
+      ],
+      "rcdClasses": [
+        "A"
+      ],
+      "widthByPoles": {
+        "2": 2
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "2-B-10-30-A": "09934402",
+        "2-B-13-30-A": "09934403",
+        "2-B-16-30-A": "09934404",
+        "2-B-20-30-A": "09934405",
+        "2-B-25-30-A": "09934406",
+        "2-B-32-30-A": "09934407",
+        "2-B-40-30-A": "09934408",
+        "2-C-10-30-A": "09934422",
+        "2-C-13-30-A": "09934423",
+        "2-C-16-30-A": "09934424",
+        "2-C-20-30-A": "09934425",
+        "2-C-25-30-A": "09934426",
+        "2-C-32-30-A": "09934427",
+        "2-C-40-30-A": "09934428",
+        "2-C-6-30-A": "09934421"
+      },
+      "models": {
+        "2-B-10-30-A": "DRCBO 2 B10/0,03/2-A KV",
+        "2-B-13-30-A": "DRCBO 2 B13/0,03/2-A KV",
+        "2-B-16-30-A": "DRCBO 2 B16/0,03/2-A KV",
+        "2-B-20-30-A": "DRCBO 2 B20/0,03/2-A KV",
+        "2-B-25-30-A": "DRCBO 2 B25/0,03/2-A KV",
+        "2-B-32-30-A": "DRCBO 2 B32/0,03/2-A KV",
+        "2-B-40-30-A": "DRCBO 2 B40/0,03/2-A KV",
+        "2-C-10-30-A": "DRCBO 2 C10/0,03/2-A KV",
+        "2-C-13-30-A": "DRCBO 2 C13/0,03/2-A KV",
+        "2-C-16-30-A": "DRCBO 2 C16/0,03/2-A KV",
+        "2-C-20-30-A": "DRCBO 2 C20/0,03/2-A KV",
+        "2-C-25-30-A": "DRCBO 2 C25/0,03/2-A KV",
+        "2-C-32-30-A": "DRCBO 2 C32/0,03/2-A KV",
+        "2-C-40-30-A": "DRCBO 2 C40/0,03/2-A KV",
+        "2-C-6-30-A": "DRCBO 2 C06/0,03/2-A KV"
+      }
+    }
+  },
+  {
+    "id": "doepke-drcbo-3",
+    "type": "rcbo",
+    "brand": "Doepke",
+    "model": "DRCBO 3",
+    "breaking": 10,
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09932104_dbl_de.pdf",
+    "note": "1+N RCBO in 2 TE, neutral on the right. {rating} zero-padded to 2 digits, {leakage} in ampere. Clamps: Lift screw clamps top and bottom, 1-25 mm² solid / 1-16 mm² fine-stranded, max 2 conductors; 2-2.4 Nm",
+    "series": {
+      "poles": [
+        2
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        2,
+        4,
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32,
+        40
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "A",
+        "F"
+      ],
+      "widthByPoles": {
+        "2": 2
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "2-B-10-300-A": "09932112",
+        "2-B-10-30-A": "09932102",
+        "2-B-13-300-F": "09932313",
+        "2-B-13-30-A": "09932103",
+        "2-B-13-30-F": "09932303",
+        "2-B-16-300-A": "09932114",
+        "2-B-16-300-F": "09932314",
+        "2-B-16-30-A": "09932104",
+        "2-B-16-30-F": "09932304",
+        "2-B-20-300-A": "09932115",
+        "2-B-20-300-F": "09932315",
+        "2-B-20-30-A": "09932105",
+        "2-B-20-30-F": "09932305",
+        "2-B-25-300-A": "09932116",
+        "2-B-25-300-F": "09932316",
+        "2-B-25-30-A": "09932106",
+        "2-B-25-30-F": "09932306",
+        "2-B-2-300-A": "09932119",
+        "2-B-32-300-A": "09932117",
+        "2-B-32-300-F": "09932317",
+        "2-B-32-30-A": "09932107",
+        "2-B-32-30-F": "09932307",
+        "2-B-40-300-A": "09932118",
+        "2-B-40-300-F": "09932318",
+        "2-B-40-30-A": "09932108",
+        "2-B-40-30-F": "09932308",
+        "2-B-4-300-A": "09932110",
+        "2-B-6-300-A": "09932111",
+        "2-B-6-30-A": "09932101",
+        "2-C-10-300-A": "09932132",
+        "2-C-10-30-A": "09932122",
+        "2-C-13-300-A": "09932133",
+        "2-C-13-300-F": "09932333",
+        "2-C-13-30-A": "09932123",
+        "2-C-13-30-F": "09932323",
+        "2-C-16-300-A": "09932134",
+        "2-C-16-300-F": "09932334",
+        "2-C-16-30-A": "09932124",
+        "2-C-16-30-F": "09932324",
+        "2-C-20-300-A": "09932135",
+        "2-C-20-300-F": "09932335",
+        "2-C-20-30-A": "09932125",
+        "2-C-20-30-F": "09932325",
+        "2-C-25-300-A": "09932136",
+        "2-C-25-300-F": "09932336",
+        "2-C-25-30-A": "09932126",
+        "2-C-25-30-F": "09932326",
+        "2-C-2-300-A": "09932139",
+        "2-C-2-30-A": "09932129",
+        "2-C-32-300-A": "09932137",
+        "2-C-32-300-F": "09932337",
+        "2-C-32-30-A": "09932127",
+        "2-C-32-30-F": "09932327",
+        "2-C-40-300-A": "09932138",
+        "2-C-40-300-F": "09932338",
+        "2-C-40-30-A": "09932128",
+        "2-C-40-30-F": "09932328",
+        "2-C-4-300-A": "09932130",
+        "2-C-4-30-A": "09932120",
+        "2-C-6-300-A": "09932131",
+        "2-C-6-30-A": "09932121"
+      },
+      "models": {
+        "2-B-10-300-A": "DRCBO 3 B10/0,30/1N-A",
+        "2-B-10-30-A": "DRCBO 3 B10/0,03/1N-A",
+        "2-B-13-300-F": "DRCBO 3 B13/0,30/1N-F",
+        "2-B-13-30-A": "DRCBO 3 B13/0,03/1N-A",
+        "2-B-13-30-F": "DRCBO 3 B13/0,03/1N-F",
+        "2-B-16-300-A": "DRCBO 3 B16/0,30/1N-A",
+        "2-B-16-300-F": "DRCBO 3 B16/0,30/1N-F",
+        "2-B-16-30-A": "DRCBO 3 B16/0,03/1N-A",
+        "2-B-16-30-F": "DRCBO 3 B16/0,03/1N-F",
+        "2-B-20-300-A": "DRCBO 3 B20/0,30/1N-A",
+        "2-B-20-300-F": "DRCBO 3 B20/0,30/1N-F",
+        "2-B-20-30-A": "DRCBO 3 B20/0,03/1N-A",
+        "2-B-20-30-F": "DRCBO 3 B20/0,03/1N-F",
+        "2-B-25-300-A": "DRCBO 3 B25/0,30/1N-A",
+        "2-B-25-300-F": "DRCBO 3 B25/0,30/1N-F",
+        "2-B-25-30-A": "DRCBO 3 B25/0,03/1N-A",
+        "2-B-25-30-F": "DRCBO 3 B25/0,03/1N-F",
+        "2-B-2-300-A": "DRCBO 3 B02/0,30/1N-A",
+        "2-B-32-300-A": "DRCBO 3 B32/0,30/1N-A",
+        "2-B-32-300-F": "DRCBO 3 B32/0,30/1N-F",
+        "2-B-32-30-A": "DRCBO 3 B32/0,03/1N-A",
+        "2-B-32-30-F": "DRCBO 3 B32/0,03/1N-F",
+        "2-B-40-300-A": "DRCBO 3 B40/0,30/1N-A",
+        "2-B-40-300-F": "DRCBO 3 B40/0,30/1N-F",
+        "2-B-40-30-A": "DRCBO 3 B40/0,03/1N-A",
+        "2-B-40-30-F": "DRCBO 3 B40/0,03/1N-F",
+        "2-B-4-300-A": "DRCBO 3 B04/0,30/1N-A",
+        "2-B-6-300-A": "DRCBO 3 B06/0,30/1N-A",
+        "2-B-6-30-A": "DRCBO 3 B06/0,03/1N-A",
+        "2-C-10-300-A": "DRCBO 3 C10/0,30/1N-A",
+        "2-C-10-30-A": "DRCBO 3 C10/0,03/1N-A",
+        "2-C-13-300-A": "DRCBO 3 C13/0,30/1N-A",
+        "2-C-13-300-F": "DRCBO 3 C13/0,30/1N-F",
+        "2-C-13-30-A": "DRCBO 3 C13/0,03/1N-A",
+        "2-C-13-30-F": "DRCBO 3 C13/0,03/1N-F",
+        "2-C-16-300-A": "DRCBO 3 C16/0,30/1N-A",
+        "2-C-16-300-F": "DRCBO 3 C16/0,30/1N-F",
+        "2-C-16-30-A": "DRCBO 3 C16/0,03/1N-A",
+        "2-C-16-30-F": "DRCBO 3 C16/0,03/1N-F",
+        "2-C-20-300-A": "DRCBO 3 C20/0,30/1N-A",
+        "2-C-20-300-F": "DRCBO 3 C20/0,30/1N-F",
+        "2-C-20-30-A": "DRCBO 3 C20/0,03/1N-A",
+        "2-C-20-30-F": "DRCBO 3 C20/0,03/1N-F",
+        "2-C-25-300-A": "DRCBO 3 C25/0,30/1N-A",
+        "2-C-25-300-F": "DRCBO 3 C25/0,30/1N-F",
+        "2-C-25-30-A": "DRCBO 3 C25/0,03/1N-A",
+        "2-C-25-30-F": "DRCBO 3 C25/0,03/1N-F",
+        "2-C-2-300-A": "DRCBO 3 C02/0,30/1N-A",
+        "2-C-2-30-A": "DRCBO 3 C02/0,03/1N-A",
+        "2-C-32-300-A": "DRCBO 3 C32/0,30/1N-A",
+        "2-C-32-300-F": "DRCBO 3 C32/0,30/1N-F",
+        "2-C-32-30-A": "DRCBO 3 C32/0,03/1N-A",
+        "2-C-32-30-F": "DRCBO 3 C32/0,03/1N-F",
+        "2-C-40-300-A": "DRCBO 3 C40/0,30/1N-A",
+        "2-C-40-300-F": "DRCBO 3 C40/0,30/1N-F",
+        "2-C-40-30-A": "DRCBO 3 C40/0,03/1N-A",
+        "2-C-40-30-F": "DRCBO 3 C40/0,03/1N-F",
+        "2-C-4-300-A": "DRCBO 3 C04/0,30/1N-A",
+        "2-C-4-30-A": "DRCBO 3 C04/0,03/1N-A",
+        "2-C-6-300-A": "DRCBO 3 C06/0,30/1N-A",
+        "2-C-6-30-A": "DRCBO 3 C06/0,03/1N-A"
+      }
+    }
+  },
+  {
+    "id": "doepke-drcbo-3-a-kv",
+    "type": "rcbo",
+    "brand": "Doepke",
+    "model": "DRCBO 3 – A KV",
+    "breaking": 10,
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09932104_dbl_de.pdf",
+    "note": "1+N RCBO in 2 TE, neutral on the right. {rating} zero-padded to 2 digits, {leakage} in ampere. Clamps: Lift screw clamps top and bottom, 1-25 mm² solid / 1-16 mm² fine-stranded, max 2 conductors; 2-2.4 Nm",
+    "series": {
+      "poles": [
+        2
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        16,
+        25,
+        32,
+        40
+      ],
+      "leakages": [
+        30
+      ],
+      "rcdClasses": [
+        "A"
+      ],
+      "widthByPoles": {
+        "2": 2
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "2-B-16-30-A": "09932404",
+        "2-B-25-30-A": "09932406",
+        "2-B-32-30-A": "09932407",
+        "2-B-40-30-A": "09932408",
+        "2-C-16-30-A": "09932424",
+        "2-C-25-30-A": "09932426",
+        "2-C-32-30-A": "09932427",
+        "2-C-40-30-A": "09932428"
+      },
+      "models": {
+        "2-B-16-30-A": "DRCBO 3 B16/0,03/1N-A KV",
+        "2-B-25-30-A": "DRCBO 3 B25/0,03/1N-A KV",
+        "2-B-32-30-A": "DRCBO 3 B32/0,03/1N-A KV",
+        "2-B-40-30-A": "DRCBO 3 B40/0,03/1N-A KV",
+        "2-C-16-30-A": "DRCBO 3 C16/0,03/1N-A KV",
+        "2-C-25-30-A": "DRCBO 3 C25/0,03/1N-A KV",
+        "2-C-32-30-A": "DRCBO 3 C32/0,03/1N-A KV",
+        "2-C-40-30-A": "DRCBO 3 C40/0,03/1N-A KV"
+      }
+    }
+  },
+  {
+    "id": "doepke-rcbo-2",
+    "type": "rcbo",
+    "brand": "Doepke",
+    "model": "RCBO 2",
+    "breaking": 6,
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09957304_dbl_de.pdf",
+    "note": "Mains-voltage-independent 2-pole type A RCBO, 6 kA, 2 TE, neutral on the right (terminal 3/4). Clamps: Lift screw clamps top and bottom, 1.5-25 mm², max 2 conductors",
+    "series": {
+      "poles": [
+        2
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        15,
+        16,
+        20,
+        25,
+        32
+      ],
+      "leakages": [
+        30
+      ],
+      "rcdClasses": [
+        "A"
+      ],
+      "widthByPoles": {
+        "2": 2
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "2-B-10-30-A": "09957302",
+        "2-B-13-30-A": "09957303",
+        "2-B-15-30-A": "09957300",
+        "2-B-16-30-A": "09957304",
+        "2-B-20-30-A": "09957305",
+        "2-B-25-30-A": "09957306",
+        "2-B-32-30-A": "09957307",
+        "2-B-6-30-A": "09957301",
+        "2-C-10-30-A": "09957322",
+        "2-C-13-30-A": "09957323",
+        "2-C-15-30-A": "09957320",
+        "2-C-16-30-A": "09957324",
+        "2-C-20-30-A": "09957325",
+        "2-C-25-30-A": "09957326",
+        "2-C-32-30-A": "09957327",
+        "2-C-6-30-A": "09957321"
+      },
+      "models": {
+        "2-B-10-30-A": "RCBO 2 B10/0,03/2-A",
+        "2-B-13-30-A": "RCBO 2 B13/0,03/2-A",
+        "2-B-15-30-A": "RCBO 2 B15/0,03/2-A",
+        "2-B-16-30-A": "RCBO 2 B16/0,03/2-A",
+        "2-B-20-30-A": "RCBO 2 B20/0,03/2-A",
+        "2-B-25-30-A": "RCBO 2 B25/0,03/2-A",
+        "2-B-32-30-A": "RCBO 2 B32/0,03/2-A",
+        "2-B-6-30-A": "RCBO 2 B06/0,03/2-A",
+        "2-C-10-30-A": "RCBO 2 C10/0,03/2-A",
+        "2-C-13-30-A": "RCBO 2 C13/0,03/2-A",
+        "2-C-15-30-A": "RCBO 2 C15/0,03/2-A",
+        "2-C-16-30-A": "RCBO 2 C16/0,03/2-A",
+        "2-C-20-30-A": "RCBO 2 C20/0,03/2-A",
+        "2-C-25-30-A": "RCBO 2 C25/0,03/2-A",
+        "2-C-32-30-A": "RCBO 2 C32/0,03/2-A",
+        "2-C-6-30-A": "RCBO 2 C06/0,03/2-A"
+      }
+    }
+  },
+  {
+    "id": "doepke-drcbo-4-1n-b-b",
+    "type": "rcbo",
+    "brand": "Doepke",
+    "model": "DRCBO 4 1N B – B+",
+    "breaking": 6,
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09949104_dbl_de.pdf",
+    "note": "Type B 1+N RCBO, 2.5 TE (44 mm), supply side top, neutral on the right; needs DRCBO 4-specific busbars. Clamps: Lift screw clamps top and bottom: 1 conductor 1-35 mm² solid / 1-25 mm² fine-stranded, 2 conductors 1-10 mm²; max 3 Nm",
+    "series": {
+      "poles": [
+        2
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "B"
+      ],
+      "widthByPoles": {
+        "2": 2.5
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "2-B-10-300-B": "09949312",
+        "2-B-10-30-B": "09949302",
+        "2-B-13-300-B": "09949313",
+        "2-B-13-30-B": "09949303",
+        "2-B-16-300-B": "09949314",
+        "2-B-16-30-B": "09949304",
+        "2-B-20-300-B": "09949315",
+        "2-B-20-30-B": "09949305",
+        "2-B-25-300-B": "09949316",
+        "2-B-25-30-B": "09949306",
+        "2-B-32-300-B": "09949317",
+        "2-B-32-30-B": "09949307",
+        "2-B-6-300-B": "09949311",
+        "2-B-6-30-B": "09949301",
+        "2-C-10-300-B": "09949332",
+        "2-C-10-30-B": "09949322",
+        "2-C-13-300-B": "09949333",
+        "2-C-13-30-B": "09949323",
+        "2-C-16-300-B": "09949334",
+        "2-C-16-30-B": "09949324",
+        "2-C-20-300-B": "09949335",
+        "2-C-20-30-B": "09949325",
+        "2-C-25-300-B": "09949336",
+        "2-C-25-30-B": "09949326",
+        "2-C-32-300-B": "09949337",
+        "2-C-32-30-B": "09949327",
+        "2-C-6-300-B": "09949331",
+        "2-C-6-30-B": "09949321"
+      },
+      "models": {
+        "2-B-10-300-B": "DRCBO 4 B10/0,30/1N-B+",
+        "2-B-10-30-B": "DRCBO 4 B10/0,03/1N-B+",
+        "2-B-13-300-B": "DRCBO 4 B13/0,30/1N-B+",
+        "2-B-13-30-B": "DRCBO 4 B13/0,03/1N-B+",
+        "2-B-16-300-B": "DRCBO 4 B16/0,30/1N-B+",
+        "2-B-16-30-B": "DRCBO 4 B16/0,03/1N-B+",
+        "2-B-20-300-B": "DRCBO 4 B20/0,30/1N-B+",
+        "2-B-20-30-B": "DRCBO 4 B20/0,03/1N-B+",
+        "2-B-25-300-B": "DRCBO 4 B25/0,30/1N-B+",
+        "2-B-25-30-B": "DRCBO 4 B25/0,03/1N-B+",
+        "2-B-32-300-B": "DRCBO 4 B32/0,30/1N-B+",
+        "2-B-32-30-B": "DRCBO 4 B32/0,03/1N-B+",
+        "2-B-6-300-B": "DRCBO 4 B06/0,30/1N-B+",
+        "2-B-6-30-B": "DRCBO 4 B06/0,03/1N-B+",
+        "2-C-10-300-B": "DRCBO 4 C10/0,30/1N-B+",
+        "2-C-10-30-B": "DRCBO 4 C10/0,03/1N-B+",
+        "2-C-13-300-B": "DRCBO 4 C13/0,30/1N-B+",
+        "2-C-13-30-B": "DRCBO 4 C13/0,03/1N-B+",
+        "2-C-16-300-B": "DRCBO 4 C16/0,30/1N-B+",
+        "2-C-16-30-B": "DRCBO 4 C16/0,03/1N-B+",
+        "2-C-20-300-B": "DRCBO 4 C20/0,30/1N-B+",
+        "2-C-20-30-B": "DRCBO 4 C20/0,03/1N-B+",
+        "2-C-25-300-B": "DRCBO 4 C25/0,30/1N-B+",
+        "2-C-25-30-B": "DRCBO 4 C25/0,03/1N-B+",
+        "2-C-32-300-B": "DRCBO 4 C32/0,30/1N-B+",
+        "2-C-32-30-B": "DRCBO 4 C32/0,03/1N-B+",
+        "2-C-6-300-B": "DRCBO 4 C06/0,30/1N-B+",
+        "2-C-6-30-B": "DRCBO 4 C06/0,03/1N-B+"
+      }
+    }
+  },
+  {
+    "id": "doepke-drcbo-4-1n-b-b-nk",
+    "type": "rcbo",
+    "brand": "Doepke",
+    "model": "DRCBO 4 1N B – B NK",
+    "breaking": 6,
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09949104_dbl_de.pdf",
+    "note": "Type B 1+N RCBO, 2.5 TE (44 mm), supply side top, neutral on the right; needs DRCBO 4-specific busbars. Clamps: Lift screw clamps top and bottom: 1 conductor 1-35 mm² solid / 1-25 mm² fine-stranded, 2 conductors 1-10 mm²; max 3 Nm",
+    "series": {
+      "poles": [
+        2
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "B"
+      ],
+      "widthByPoles": {
+        "2": 2.5
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "2-B-10-300-B": "09949212",
+        "2-B-10-30-B": "09949202",
+        "2-B-13-300-B": "09949213",
+        "2-B-13-30-B": "09949203",
+        "2-B-16-300-B": "09949214",
+        "2-B-16-30-B": "09949204",
+        "2-B-20-300-B": "09949215",
+        "2-B-20-30-B": "09949205",
+        "2-B-25-300-B": "09949216",
+        "2-B-25-30-B": "09949206",
+        "2-B-32-300-B": "09949217",
+        "2-B-32-30-B": "09949207",
+        "2-B-6-300-B": "09949211",
+        "2-B-6-30-B": "09949201",
+        "2-C-10-300-B": "09949232",
+        "2-C-10-30-B": "09949222",
+        "2-C-13-300-B": "09949233",
+        "2-C-13-30-B": "09949223",
+        "2-C-16-300-B": "09949234",
+        "2-C-16-30-B": "09949224",
+        "2-C-20-300-B": "09949235",
+        "2-C-20-30-B": "09949225",
+        "2-C-25-300-B": "09949236",
+        "2-C-25-30-B": "09949226",
+        "2-C-32-300-B": "09949237",
+        "2-C-32-30-B": "09949227",
+        "2-C-6-300-B": "09949231",
+        "2-C-6-30-B": "09949221"
+      },
+      "models": {
+        "2-B-10-300-B": "DRCBO 4 B10/0,30/1N-B NK",
+        "2-B-10-30-B": "DRCBO 4 B10/0,03/1N-B NK",
+        "2-B-13-300-B": "DRCBO 4 B13/0,30/1N-B NK",
+        "2-B-13-30-B": "DRCBO 4 B13/0,03/1N-B NK",
+        "2-B-16-300-B": "DRCBO 4 B16/0,30/1N-B NK",
+        "2-B-16-30-B": "DRCBO 4 B16/0,03/1N-B NK",
+        "2-B-20-300-B": "DRCBO 4 B20/0,30/1N-B NK",
+        "2-B-20-30-B": "DRCBO 4 B20/0,03/1N-B NK",
+        "2-B-25-300-B": "DRCBO 4 B25/0,30/1N-B NK",
+        "2-B-25-30-B": "DRCBO 4 B25/0,03/1N-B NK",
+        "2-B-32-300-B": "DRCBO 4 B32/0,30/1N-B NK",
+        "2-B-32-30-B": "DRCBO 4 B32/0,03/1N-B NK",
+        "2-B-6-300-B": "DRCBO 4 B06/0,30/1N-B NK",
+        "2-B-6-30-B": "DRCBO 4 B06/0,03/1N-B NK",
+        "2-C-10-300-B": "DRCBO 4 C10/0,30/1N-B NK",
+        "2-C-10-30-B": "DRCBO 4 C10/0,03/1N-B NK",
+        "2-C-13-300-B": "DRCBO 4 C13/0,30/1N-B NK",
+        "2-C-13-30-B": "DRCBO 4 C13/0,03/1N-B NK",
+        "2-C-16-300-B": "DRCBO 4 C16/0,30/1N-B NK",
+        "2-C-16-30-B": "DRCBO 4 C16/0,03/1N-B NK",
+        "2-C-20-300-B": "DRCBO 4 C20/0,30/1N-B NK",
+        "2-C-20-30-B": "DRCBO 4 C20/0,03/1N-B NK",
+        "2-C-25-300-B": "DRCBO 4 C25/0,30/1N-B NK",
+        "2-C-25-30-B": "DRCBO 4 C25/0,03/1N-B NK",
+        "2-C-32-300-B": "DRCBO 4 C32/0,30/1N-B NK",
+        "2-C-32-30-B": "DRCBO 4 C32/0,03/1N-B NK",
+        "2-C-6-300-B": "DRCBO 4 C06/0,30/1N-B NK",
+        "2-C-6-30-B": "DRCBO 4 C06/0,03/1N-B NK"
+      }
+    }
+  },
+  {
+    "id": "doepke-drcbo-4-1n-b-b-sk",
+    "type": "rcbo",
+    "brand": "Doepke",
+    "model": "DRCBO 4 1N B – B SK",
+    "breaking": 6,
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09949104_dbl_de.pdf",
+    "note": "Type B 1+N RCBO, 2.5 TE (44 mm), supply side top, neutral on the right; needs DRCBO 4-specific busbars. Clamps: Lift screw clamps top and bottom: 1 conductor 1-35 mm² solid / 1-25 mm² fine-stranded, 2 conductors 1-10 mm²; max 3 Nm",
+    "series": {
+      "poles": [
+        2
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "B"
+      ],
+      "widthByPoles": {
+        "2": 2.5
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "2-B-10-300-B": "09949112",
+        "2-B-10-30-B": "09949102",
+        "2-B-13-300-B": "09949113",
+        "2-B-13-30-B": "09949103",
+        "2-B-16-300-B": "09949114",
+        "2-B-16-30-B": "09949104",
+        "2-B-20-300-B": "09949115",
+        "2-B-20-30-B": "09949105",
+        "2-B-25-300-B": "09949116",
+        "2-B-25-30-B": "09949106",
+        "2-B-32-300-B": "09949117",
+        "2-B-32-30-B": "09949107",
+        "2-B-6-300-B": "09949111",
+        "2-B-6-30-B": "09949101",
+        "2-C-10-300-B": "09949132",
+        "2-C-10-30-B": "09949122",
+        "2-C-13-300-B": "09949133",
+        "2-C-13-30-B": "09949123",
+        "2-C-16-300-B": "09949134",
+        "2-C-16-30-B": "09949124",
+        "2-C-20-300-B": "09949135",
+        "2-C-20-30-B": "09949125",
+        "2-C-25-300-B": "09949136",
+        "2-C-25-30-B": "09949126",
+        "2-C-32-300-B": "09949137",
+        "2-C-32-30-B": "09949127",
+        "2-C-6-300-B": "09949131",
+        "2-C-6-30-B": "09949121"
+      },
+      "models": {
+        "2-B-10-300-B": "DRCBO 4 B10/0,30/1N-B SK",
+        "2-B-10-30-B": "DRCBO 4 B10/0,03/1N-B SK",
+        "2-B-13-300-B": "DRCBO 4 B13/0,30/1N-B SK",
+        "2-B-13-30-B": "DRCBO 4 B13/0,03/1N-B SK",
+        "2-B-16-300-B": "DRCBO 4 B16/0,30/1N-B SK",
+        "2-B-16-30-B": "DRCBO 4 B16/0,03/1N-B SK",
+        "2-B-20-300-B": "DRCBO 4 B20/0,30/1N-B SK",
+        "2-B-20-30-B": "DRCBO 4 B20/0,03/1N-B SK",
+        "2-B-25-300-B": "DRCBO 4 B25/0,30/1N-B SK",
+        "2-B-25-30-B": "DRCBO 4 B25/0,03/1N-B SK",
+        "2-B-32-300-B": "DRCBO 4 B32/0,30/1N-B SK",
+        "2-B-32-30-B": "DRCBO 4 B32/0,03/1N-B SK",
+        "2-B-6-300-B": "DRCBO 4 B06/0,30/1N-B SK",
+        "2-B-6-30-B": "DRCBO 4 B06/0,03/1N-B SK",
+        "2-C-10-300-B": "DRCBO 4 C10/0,30/1N-B SK",
+        "2-C-10-30-B": "DRCBO 4 C10/0,03/1N-B SK",
+        "2-C-13-300-B": "DRCBO 4 C13/0,30/1N-B SK",
+        "2-C-13-30-B": "DRCBO 4 C13/0,03/1N-B SK",
+        "2-C-16-300-B": "DRCBO 4 C16/0,30/1N-B SK",
+        "2-C-16-30-B": "DRCBO 4 C16/0,03/1N-B SK",
+        "2-C-20-300-B": "DRCBO 4 C20/0,30/1N-B SK",
+        "2-C-20-30-B": "DRCBO 4 C20/0,03/1N-B SK",
+        "2-C-25-300-B": "DRCBO 4 C25/0,30/1N-B SK",
+        "2-C-25-30-B": "DRCBO 4 C25/0,03/1N-B SK",
+        "2-C-32-300-B": "DRCBO 4 C32/0,30/1N-B SK",
+        "2-C-32-30-B": "DRCBO 4 C32/0,03/1N-B SK",
+        "2-C-6-300-B": "DRCBO 4 C06/0,30/1N-B SK",
+        "2-C-6-30-B": "DRCBO 4 C06/0,03/1N-B SK"
+      }
+    }
+  },
+  {
+    "id": "doepke-drcbo-4-3n-a-f",
+    "type": "rcbo",
+    "brand": "Doepke",
+    "model": "DRCBO 4 3N A/F",
+    "breaking": 6,
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09945104_dbl_de.pdf",
+    "note": "3+N RCBO type A/F, 4 TE (70 mm), neutral on the right. Clamps: Lift screw clamps top and bottom: 1 conductor 1-35 mm² solid / 1-25 mm² fine-stranded, 2 conductors 1-10 mm²; max 3 Nm",
+    "series": {
+      "poles": [
+        4
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32,
+        40
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "A",
+        "F"
+      ],
+      "widthByPoles": {
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "4-B-10-300-A": "09945112",
+        "4-B-10-30-A": "09945102",
+        "4-B-10-30-F": "09948602",
+        "4-B-13-300-A": "09945113",
+        "4-B-13-30-A": "09945103",
+        "4-B-16-300-A": "09945114",
+        "4-B-16-30-A": "09945104",
+        "4-B-16-30-F": "09948604",
+        "4-B-20-300-A": "09945115",
+        "4-B-20-30-A": "09945105",
+        "4-B-20-30-F": "09948605",
+        "4-B-25-300-A": "09945116",
+        "4-B-25-30-A": "09945106",
+        "4-B-25-30-F": "09948606",
+        "4-B-32-300-A": "09945117",
+        "4-B-32-30-A": "09945107",
+        "4-B-32-30-F": "09948607",
+        "4-B-40-300-A": "09945118",
+        "4-B-40-30-A": "09945108",
+        "4-B-6-300-A": "09945111",
+        "4-B-6-30-A": "09945101",
+        "4-B-6-30-F": "09948601",
+        "4-C-10-300-A": "09945132",
+        "4-C-10-30-A": "09945122",
+        "4-C-10-30-F": "09948622",
+        "4-C-13-300-A": "09945133",
+        "4-C-13-30-A": "09945123",
+        "4-C-16-300-A": "09945134",
+        "4-C-16-30-A": "09945124",
+        "4-C-16-30-F": "09948624",
+        "4-C-20-300-A": "09945135",
+        "4-C-20-30-A": "09945125",
+        "4-C-20-30-F": "09948625",
+        "4-C-25-300-A": "09945136",
+        "4-C-25-30-A": "09945126",
+        "4-C-25-30-F": "09948626",
+        "4-C-32-300-A": "09945137",
+        "4-C-32-30-A": "09945127",
+        "4-C-32-30-F": "09948627",
+        "4-C-40-300-A": "09945138",
+        "4-C-40-30-A": "09945128",
+        "4-C-6-300-A": "09945131",
+        "4-C-6-30-A": "09945121",
+        "4-C-6-30-F": "09948621"
+      },
+      "models": {
+        "4-B-10-300-A": "DRCBO 4 B10/0,30/3N-A",
+        "4-B-10-30-A": "DRCBO 4 B10/0,03/3N-A",
+        "4-B-10-30-F": "DRCBO 4 B10/0,03/3N-F",
+        "4-B-13-300-A": "DRCBO 4 B13/0,30/3N-A",
+        "4-B-13-30-A": "DRCBO 4 B13/0,03/3N-A",
+        "4-B-16-300-A": "DRCBO 4 B16/0,30/3N-A",
+        "4-B-16-30-A": "DRCBO 4 B16/0,03/3N-A",
+        "4-B-16-30-F": "DRCBO 4 B16/0,03/3N-F",
+        "4-B-20-300-A": "DRCBO 4 B20/0,30/3N-A",
+        "4-B-20-30-A": "DRCBO 4 B20/0,03/3N-A",
+        "4-B-20-30-F": "DRCBO 4 B20/0,03/3N-F",
+        "4-B-25-300-A": "DRCBO 4 B25/0,30/3N-A",
+        "4-B-25-30-A": "DRCBO 4 B25/0,03/3N-A",
+        "4-B-25-30-F": "DRCBO 4 B25/0,03/3N-F",
+        "4-B-32-300-A": "DRCBO 4 B32/0,30/3N-A",
+        "4-B-32-30-A": "DRCBO 4 B32/0,03/3N-A",
+        "4-B-32-30-F": "DRCBO 4 B32/0,03/3N-F",
+        "4-B-40-300-A": "DRCBO 4 B40/0,30/3N-A",
+        "4-B-40-30-A": "DRCBO 4 B40/0,03/3N-A",
+        "4-B-6-300-A": "DRCBO 4 B06/0,30/3N-A",
+        "4-B-6-30-A": "DRCBO 4 B06/0,03/3N-A",
+        "4-B-6-30-F": "DRCBO 4 B06/0,03/3N-F",
+        "4-C-10-300-A": "DRCBO 4 C10/0,30/3N-A",
+        "4-C-10-30-A": "DRCBO 4 C10/0,03/3N-A",
+        "4-C-10-30-F": "DRCBO 4 C10/0,03/3N-F",
+        "4-C-13-300-A": "DRCBO 4 C13/0,30/3N-A",
+        "4-C-13-30-A": "DRCBO 4 C13/0,03/3N-A",
+        "4-C-16-300-A": "DRCBO 4 C16/0,30/3N-A",
+        "4-C-16-30-A": "DRCBO 4 C16/0,03/3N-A",
+        "4-C-16-30-F": "DRCBO 4 C16/0,03/3N-F",
+        "4-C-20-300-A": "DRCBO 4 C20/0,30/3N-A",
+        "4-C-20-30-A": "DRCBO 4 C20/0,03/3N-A",
+        "4-C-20-30-F": "DRCBO 4 C20/0,03/3N-F",
+        "4-C-25-300-A": "DRCBO 4 C25/0,30/3N-A",
+        "4-C-25-30-A": "DRCBO 4 C25/0,03/3N-A",
+        "4-C-25-30-F": "DRCBO 4 C25/0,03/3N-F",
+        "4-C-32-300-A": "DRCBO 4 C32/0,30/3N-A",
+        "4-C-32-30-A": "DRCBO 4 C32/0,03/3N-A",
+        "4-C-32-30-F": "DRCBO 4 C32/0,03/3N-F",
+        "4-C-40-300-A": "DRCBO 4 C40/0,30/3N-A",
+        "4-C-40-30-A": "DRCBO 4 C40/0,03/3N-A",
+        "4-C-6-300-A": "DRCBO 4 C06/0,30/3N-A",
+        "4-C-6-30-A": "DRCBO 4 C06/0,03/3N-A",
+        "4-C-6-30-F": "DRCBO 4 C06/0,03/3N-F"
+      }
+    }
+  },
+  {
+    "id": "doepke-drcbo-4-3n-b-b",
+    "type": "rcbo",
+    "brand": "Doepke",
+    "model": "DRCBO 4 3N B – B+",
+    "breaking": 6,
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09948104_dbl_de.pdf",
+    "note": "Type B 3+N RCBO, 4.5 TE (80 mm), supply side top, neutral on the right; needs DRCBO 4-specific busbars. Clamps: Lift screw clamps top and bottom: 1 conductor 1-35 mm² solid / 1-25 mm² fine-stranded, 2 conductors 1-10 mm²; max 3 Nm",
+    "series": {
+      "poles": [
+        4
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "B"
+      ],
+      "widthByPoles": {
+        "4": 4.5
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "4-B-10-300-B": "09948312",
+        "4-B-10-30-B": "09948302",
+        "4-B-13-300-B": "09948313",
+        "4-B-13-30-B": "09948303",
+        "4-B-16-300-B": "09948314",
+        "4-B-16-30-B": "09948304",
+        "4-B-20-300-B": "09948315",
+        "4-B-20-30-B": "09948305",
+        "4-B-25-300-B": "09948316",
+        "4-B-25-30-B": "09948306",
+        "4-B-32-300-B": "09948317",
+        "4-B-32-30-B": "09948307",
+        "4-B-6-300-B": "09948311",
+        "4-B-6-30-B": "09948301",
+        "4-C-10-300-B": "09948332",
+        "4-C-10-30-B": "09948322",
+        "4-C-13-300-B": "09948333",
+        "4-C-13-30-B": "09948323",
+        "4-C-16-300-B": "09948334",
+        "4-C-16-30-B": "09948324",
+        "4-C-20-300-B": "09948335",
+        "4-C-20-30-B": "09948325",
+        "4-C-25-300-B": "09948336",
+        "4-C-25-30-B": "09948326",
+        "4-C-32-300-B": "09948337",
+        "4-C-32-30-B": "09948327",
+        "4-C-6-300-B": "09948331",
+        "4-C-6-30-B": "09948321"
+      },
+      "models": {
+        "4-B-10-300-B": "DRCBO 4 B10/0,30/3N-B+",
+        "4-B-10-30-B": "DRCBO 4 B10/0,03/3N-B+",
+        "4-B-13-300-B": "DRCBO 4 B13/0,30/3N-B+",
+        "4-B-13-30-B": "DRCBO 4 B13/0,03/3N-B+",
+        "4-B-16-300-B": "DRCBO 4 B16/0,30/3N-B+",
+        "4-B-16-30-B": "DRCBO 4 B16/0,03/3N-B+",
+        "4-B-20-300-B": "DRCBO 4 B20/0,30/3N-B+",
+        "4-B-20-30-B": "DRCBO 4 B20/0,03/3N-B+",
+        "4-B-25-300-B": "DRCBO 4 B25/0,30/3N-B+",
+        "4-B-25-30-B": "DRCBO 4 B25/0,03/3N-B+",
+        "4-B-32-300-B": "DRCBO 4 B32/0,30/3N-B+",
+        "4-B-32-30-B": "DRCBO 4 B32/0,03/3N-B+",
+        "4-B-6-300-B": "DRCBO 4 B06/0,30/3N-B+",
+        "4-B-6-30-B": "DRCBO 4 B06/0,03/3N-B+",
+        "4-C-10-300-B": "DRCBO 4 C10/0,30/3N-B+",
+        "4-C-10-30-B": "DRCBO 4 C10/0,03/3N-B+",
+        "4-C-13-300-B": "DRCBO 4 C13/0,30/3N-B+",
+        "4-C-13-30-B": "DRCBO 4 C13/0,03/3N-B+",
+        "4-C-16-300-B": "DRCBO 4 C16/0,30/3N-B+",
+        "4-C-16-30-B": "DRCBO 4 C16/0,03/3N-B+",
+        "4-C-20-300-B": "DRCBO 4 C20/0,30/3N-B+",
+        "4-C-20-30-B": "DRCBO 4 C20/0,03/3N-B+",
+        "4-C-25-300-B": "DRCBO 4 C25/0,30/3N-B+",
+        "4-C-25-30-B": "DRCBO 4 C25/0,03/3N-B+",
+        "4-C-32-300-B": "DRCBO 4 C32/0,30/3N-B+",
+        "4-C-32-30-B": "DRCBO 4 C32/0,03/3N-B+",
+        "4-C-6-300-B": "DRCBO 4 C06/0,30/3N-B+",
+        "4-C-6-30-B": "DRCBO 4 C06/0,03/3N-B+"
+      }
+    }
+  },
+  {
+    "id": "doepke-drcbo-4-3n-b-b-nk",
+    "type": "rcbo",
+    "brand": "Doepke",
+    "model": "DRCBO 4 3N B – B NK",
+    "breaking": 6,
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09948104_dbl_de.pdf",
+    "note": "Type B 3+N RCBO, 4.5 TE (80 mm), supply side top, neutral on the right; needs DRCBO 4-specific busbars. Clamps: Lift screw clamps top and bottom: 1 conductor 1-35 mm² solid / 1-25 mm² fine-stranded, 2 conductors 1-10 mm²; max 3 Nm",
+    "series": {
+      "poles": [
+        4
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "B"
+      ],
+      "widthByPoles": {
+        "4": 4.5
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "4-B-10-300-B": "09948212",
+        "4-B-10-30-B": "09948202",
+        "4-B-13-300-B": "09948213",
+        "4-B-13-30-B": "09948203",
+        "4-B-16-300-B": "09948214",
+        "4-B-16-30-B": "09948204",
+        "4-B-20-300-B": "09948215",
+        "4-B-20-30-B": "09948205",
+        "4-B-25-300-B": "09948216",
+        "4-B-25-30-B": "09948206",
+        "4-B-32-300-B": "09948217",
+        "4-B-32-30-B": "09948207",
+        "4-B-6-300-B": "09948211",
+        "4-B-6-30-B": "09948201",
+        "4-C-10-300-B": "09948232",
+        "4-C-10-30-B": "09948222",
+        "4-C-13-300-B": "09948233",
+        "4-C-13-30-B": "09948223",
+        "4-C-16-300-B": "09948234",
+        "4-C-16-30-B": "09948224",
+        "4-C-20-300-B": "09948235",
+        "4-C-20-30-B": "09948225",
+        "4-C-25-300-B": "09948236",
+        "4-C-25-30-B": "09948226",
+        "4-C-32-300-B": "09948237",
+        "4-C-32-30-B": "09948227",
+        "4-C-6-300-B": "09948231",
+        "4-C-6-30-B": "09948221"
+      },
+      "models": {
+        "4-B-10-300-B": "DRCBO 4 B10/0,30/3N-B NK",
+        "4-B-10-30-B": "DRCBO 4 B10/0,03/3N-B NK",
+        "4-B-13-300-B": "DRCBO 4 B13/0,30/3N-B NK",
+        "4-B-13-30-B": "DRCBO 4 B13/0,03/3N-B NK",
+        "4-B-16-300-B": "DRCBO 4 B16/0,30/3N-B NK",
+        "4-B-16-30-B": "DRCBO 4 B16/0,03/3N-B NK",
+        "4-B-20-300-B": "DRCBO 4 B20/0,30/3N-B NK",
+        "4-B-20-30-B": "DRCBO 4 B20/0,03/3N-B NK",
+        "4-B-25-300-B": "DRCBO 4 B25/0,30/3N-B NK",
+        "4-B-25-30-B": "DRCBO 4 B25/0,03/3N-B NK",
+        "4-B-32-300-B": "DRCBO 4 B32/0,30/3N-B NK",
+        "4-B-32-30-B": "DRCBO 4 B32/0,03/3N-B NK",
+        "4-B-6-300-B": "DRCBO 4 B06/0,30/3N-B NK",
+        "4-B-6-30-B": "DRCBO 4 B06/0,03/3N-B NK",
+        "4-C-10-300-B": "DRCBO 4 C10/0,30/3N-B NK",
+        "4-C-10-30-B": "DRCBO 4 C10/0,03/3N-B NK",
+        "4-C-13-300-B": "DRCBO 4 C13/0,30/3N-B NK",
+        "4-C-13-30-B": "DRCBO 4 C13/0,03/3N-B NK",
+        "4-C-16-300-B": "DRCBO 4 C16/0,30/3N-B NK",
+        "4-C-16-30-B": "DRCBO 4 C16/0,03/3N-B NK",
+        "4-C-20-300-B": "DRCBO 4 C20/0,30/3N-B NK",
+        "4-C-20-30-B": "DRCBO 4 C20/0,03/3N-B NK",
+        "4-C-25-300-B": "DRCBO 4 C25/0,30/3N-B NK",
+        "4-C-25-30-B": "DRCBO 4 C25/0,03/3N-B NK",
+        "4-C-32-300-B": "DRCBO 4 C32/0,30/3N-B NK",
+        "4-C-32-30-B": "DRCBO 4 C32/0,03/3N-B NK",
+        "4-C-6-300-B": "DRCBO 4 C06/0,30/3N-B NK",
+        "4-C-6-30-B": "DRCBO 4 C06/0,03/3N-B NK"
+      }
+    }
+  },
+  {
+    "id": "doepke-drcbo-4-3n-b-b-sk",
+    "type": "rcbo",
+    "brand": "Doepke",
+    "model": "DRCBO 4 3N B – B SK",
+    "breaking": 6,
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09948104_dbl_de.pdf",
+    "note": "Type B 3+N RCBO, 4.5 TE (80 mm), supply side top, neutral on the right; needs DRCBO 4-specific busbars. Clamps: Lift screw clamps top and bottom: 1 conductor 1-35 mm² solid / 1-25 mm² fine-stranded, 2 conductors 1-10 mm²; max 3 Nm",
+    "series": {
+      "poles": [
+        4
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32
+      ],
+      "leakages": [
+        30,
+        300
+      ],
+      "rcdClasses": [
+        "B"
+      ],
+      "widthByPoles": {
+        "4": 4.5
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "4-B-10-300-B": "09948112",
+        "4-B-10-30-B": "09948102",
+        "4-B-13-300-B": "09948113",
+        "4-B-13-30-B": "09948103",
+        "4-B-16-300-B": "09948114",
+        "4-B-16-30-B": "09948104",
+        "4-B-20-300-B": "09948115",
+        "4-B-20-30-B": "09948105",
+        "4-B-25-300-B": "09948116",
+        "4-B-25-30-B": "09948106",
+        "4-B-32-300-B": "09948117",
+        "4-B-32-30-B": "09948107",
+        "4-B-6-300-B": "09948111",
+        "4-B-6-30-B": "09948101",
+        "4-C-10-300-B": "09948132",
+        "4-C-10-30-B": "09948122",
+        "4-C-13-300-B": "09948133",
+        "4-C-13-30-B": "09948123",
+        "4-C-16-300-B": "09948134",
+        "4-C-16-30-B": "09948124",
+        "4-C-20-300-B": "09948135",
+        "4-C-20-30-B": "09948125",
+        "4-C-25-300-B": "09948136",
+        "4-C-25-30-B": "09948126",
+        "4-C-32-300-B": "09948137",
+        "4-C-32-30-B": "09948127",
+        "4-C-6-300-B": "09948131",
+        "4-C-6-30-B": "09948121"
+      },
+      "models": {
+        "4-B-10-300-B": "DRCBO 4 B10/0,30/3N-B SK",
+        "4-B-10-30-B": "DRCBO 4 B10/0,03/3N-B SK",
+        "4-B-13-300-B": "DRCBO 4 B13/0,30/3N-B SK",
+        "4-B-13-30-B": "DRCBO 4 B13/0,03/3N-B SK",
+        "4-B-16-300-B": "DRCBO 4 B16/0,30/3N-B SK",
+        "4-B-16-30-B": "DRCBO 4 B16/0,03/3N-B SK",
+        "4-B-20-300-B": "DRCBO 4 B20/0,30/3N-B SK",
+        "4-B-20-30-B": "DRCBO 4 B20/0,03/3N-B SK",
+        "4-B-25-300-B": "DRCBO 4 B25/0,30/3N-B SK",
+        "4-B-25-30-B": "DRCBO 4 B25/0,03/3N-B SK",
+        "4-B-32-300-B": "DRCBO 4 B32/0,30/3N-B SK",
+        "4-B-32-30-B": "DRCBO 4 B32/0,03/3N-B SK",
+        "4-B-6-300-B": "DRCBO 4 B06/0,30/3N-B SK",
+        "4-B-6-30-B": "DRCBO 4 B06/0,03/3N-B SK",
+        "4-C-10-300-B": "DRCBO 4 C10/0,30/3N-B SK",
+        "4-C-10-30-B": "DRCBO 4 C10/0,03/3N-B SK",
+        "4-C-13-300-B": "DRCBO 4 C13/0,30/3N-B SK",
+        "4-C-13-30-B": "DRCBO 4 C13/0,03/3N-B SK",
+        "4-C-16-300-B": "DRCBO 4 C16/0,30/3N-B SK",
+        "4-C-16-30-B": "DRCBO 4 C16/0,03/3N-B SK",
+        "4-C-20-300-B": "DRCBO 4 C20/0,30/3N-B SK",
+        "4-C-20-30-B": "DRCBO 4 C20/0,03/3N-B SK",
+        "4-C-25-300-B": "DRCBO 4 C25/0,30/3N-B SK",
+        "4-C-25-30-B": "DRCBO 4 C25/0,03/3N-B SK",
+        "4-C-32-300-B": "DRCBO 4 C32/0,30/3N-B SK",
+        "4-C-32-30-B": "DRCBO 4 C32/0,03/3N-B SK",
+        "4-C-6-300-B": "DRCBO 4 C06/0,30/3N-B SK",
+        "4-C-6-30-B": "DRCBO 4 C06/0,03/3N-B SK"
+      }
+    }
+  },
+  {
+    "id": "doepke-dhs",
+    "type": "switch",
+    "brand": "Doepke",
+    "model": "DHS",
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09900007_dbl_de.pdf",
+    "note": "Load-break switch in DFS housing (63-125 A), rating zero-padded to 3 digits in the type name (DHS 4-063); 4-pole has N on the left like DFS 4. Variants NA/FANA/NU not included. Clamps: Twin-level screw clamps for cable and busbar: 1 conductor 1.5-50 mm² solid / 1.5-35 mm² fine-stranded, 2 conductors 1.5-16 mm²; 2.5-3 Nm",
+    "series": {
+      "poles": [
+        2,
+        4
+      ],
+      "ratings": [
+        63,
+        80,
+        100,
+        125
+      ],
+      "widthByPoles": {
+        "2": 2,
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ],
+        "4": [
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "7",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "8",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "2-100": "09900001",
+        "2-125": "09900002",
+        "2-63": "09900005",
+        "2-80": "09900006",
+        "4-100": "09900003",
+        "4-125": "09900004",
+        "4-63": "09900007",
+        "4-80": "09900008"
+      },
+      "models": {
+        "2-100": "DHS 2-100",
+        "2-125": "DHS 2-125",
+        "2-63": "DHS 2-063",
+        "2-80": "DHS 2-080",
+        "4-100": "DHS 4-100",
+        "4-125": "DHS 4-125",
+        "4-63": "DHS 4-063",
+        "4-80": "DHS 4-080"
+      }
+    }
+  },
+  {
+    "id": "doepke-dhs-r",
+    "type": "switch",
+    "brand": "Doepke",
+    "model": "DHS R",
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09900014_dbl_de.pdf",
+    "note": "Load-break switch in DFS housing (63-125 A), rating zero-padded to 3 digits in the type name (DHS 4-063); N-right variant, bottom labels inferred from DFS 4 R. Clamps: Twin-level screw clamps for cable and busbar: 1 conductor 1.5-50 mm² solid / 1.5-35 mm² fine-stranded, 2 conductors 1.5-16 mm²; 2.5-3 Nm",
+    "series": {
+      "poles": [
+        4
+      ],
+      "ratings": [
+        63,
+        80,
+        100,
+        125
+      ],
+      "widthByPoles": {
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "4-100": "09900013",
+        "4-125": "09900016",
+        "4-63": "09900014",
+        "4-80": "09900015"
+      },
+      "models": {
+        "4-100": "DHS 4-100 R",
+        "4-125": "DHS 4-125 R",
+        "4-63": "DHS 4-063 R",
+        "4-80": "DHS 4-080 R"
+      }
+    }
+  },
+  {
+    "id": "doepke-rh",
+    "type": "switch",
+    "brand": "Doepke",
+    "model": "RH",
+    "datasheet": "https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09981062_dbl_de.pdf",
+    "note": "Modular main/load-break switch, 1 TE per pole, 12.5 kA rated short-circuit current; rating zero-padded to 3 digits in the type name (RH 063-300). Clamps: Captive lift clamps (twin-level for cable and busbar) top and bottom, 2.5-50 mm², busbar 0.8-2 mm; 2.5-5 Nm",
+    "series": {
+      "poles": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "ratings": [
+        16,
+        20,
+        25,
+        32,
+        40,
+        63,
+        80,
+        100
+      ],
+      "widthByPoles": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4
+      },
+      "widthPerPole": 1,
+      "terminalsByPoles": {
+        "3": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ],
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "7",
+            "side": "top",
+            "role": "in",
+            "clamps": 2
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          },
+          {
+            "id": "8",
+            "side": "bottom",
+            "role": "out",
+            "clamps": 2
+          }
+        ]
+      },
+      "orderNos": {
+        "1-16": "09981052",
+        "1-20": "09981053",
+        "1-32": "09981093",
+        "1-40": "09981056",
+        "1-63": "09981060",
+        "2-100": "09981065",
+        "2-20": "09981087",
+        "2-32": "09981089",
+        "2-40": "09981057",
+        "2-63": "09981061",
+        "3-100": "09981064",
+        "3-20": "09981088",
+        "3-25": "09981054",
+        "3-32": "09981055",
+        "3-40": "09981058",
+        "3-63": "09981062",
+        "3-80": "09981067",
+        "4-100": "09981066",
+        "4-40": "09981059",
+        "4-63": "09981063",
+        "4-80": "09981108"
+      },
+      "models": {
+        "1-16": "RH 016-100",
+        "1-20": "RH 020-100",
+        "1-32": "RH 032-100",
+        "1-40": "RH 040-100",
+        "1-63": "RH 063-100",
+        "2-100": "RH 100-200",
+        "2-20": "RH 020-200",
+        "2-32": "RH 032-200",
+        "2-40": "RH 040-200",
+        "2-63": "RH 063-200",
+        "3-100": "RH 100-300",
+        "3-20": "RH 020-300",
+        "3-25": "RH 025-300",
+        "3-32": "RH 032-300",
+        "3-40": "RH 040-300",
+        "3-63": "RH 063-300",
+        "3-80": "RH 080-300",
+        "4-100": "RH 100-400",
+        "4-40": "RH 040-400",
+        "4-63": "RH 063-400",
+        "4-80": "RH 080-400"
+      }
+    }
   }
 ]

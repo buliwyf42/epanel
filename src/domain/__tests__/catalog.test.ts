@@ -52,9 +52,9 @@ describe('device catalog', () => {
   })
 
   it('loads every maker file and groups a type by maker', () => {
-    expect(new Set(CATALOG.map((e) => e.brand))).toEqual(new Set(['ABB', 'DEHN', 'Doepke', 'ETI', 'Fronius', 'Pollmann', 'Shelly']))
+    expect(new Set(CATALOG.map((e) => e.brand))).toEqual(new Set(['ABB', 'DEHN', 'Doepke', 'ETI', 'Fronius', 'Hager', 'Pollmann', 'Shelly']))
     const mcb = catalogGroups('mcb')
-    expect(mcb.map((g) => g.brand)).toEqual(['ABB', 'Doepke', 'ETI', 'Shelly'])
+    expect(mcb.map((g) => g.brand)).toEqual(['ABB', 'Doepke', 'ETI', 'Hager', 'Shelly'])
     expect(mcb.find((g) => g.brand === 'Shelly')!.entries.map((e) => e.model)).toEqual(['Pro CB'])
   })
 
@@ -81,5 +81,15 @@ describe('device catalog', () => {
     expect(d).toMatchObject({ brand: 'Shelly', model: 'Pro 3CB C10', poles: 3, curve: 'C', rating: 10, width: 4 })
     expect(d.terminals.find((t) => t.id === '2')?.to).toBe('X.1')
     expect(orderNoFor(d, e)).toBe(e.series!.orderNos!['3-C-10'])
+  })
+
+  it('names Doepke and Hager variants as the makers do', () => {
+    const fit = (id: string, v: object) => {
+      const d = Device.parse({ id: 'X', type: 'mcb', ...v })
+      applyCatalog(d, catalogEntry(id)!)
+      return { model: d.model, orderNo: orderNoFor(d, catalogEntry(id)!), width: d.width }
+    }
+    expect(fit('doepke-dls-6h', { poles: 3, curve: 'C', rating: 25 })).toEqual({ model: 'DLS 6h C25-3', orderNo: '09914295', width: 3 })
+    expect(fit('hager-mbn', { poles: 1, curve: 'B', rating: 16 })).toEqual({ model: 'MBN116', orderNo: 'MBN116', width: 1 })
   })
 })

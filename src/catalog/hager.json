@@ -1,0 +1,2779 @@
+[
+  {
+    "id": "hager-mbn",
+    "type": "mcb",
+    "brand": "Hager",
+    "model": "MBN",
+    "breaking": 6,
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_160019730101DE/Document/std.lang.all/MBN116_0101_de-DE.pdf",
+    "note": "6 kA MCB, curve B, 17.5 mm per pole; terminal numbers 1/2, 3/4, 5/6, 7/8 printed on the device symbol. Clamps: Top: screw terminal with one cable entry; bottom: Hager 'biconnect' terminal with two entries (front for cable, rear for busbar), per Hager datasheet (Typ obere Klemme Schraubanschluss / untere biconnect) and top/bottom product views. 1-35 mm2 rigid, 1-25 mm2 flexible, 2.8 Nm, aligned terminals.",
+    "series": {
+      "poles": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "curves": [
+        "B"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32,
+        40,
+        50,
+        63
+      ],
+      "widthPerPole": 1,
+      "terminalsByPoles": {
+        "1": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "3": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "7",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "8",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "1-B-6": "MBN106",
+        "1-B-10": "MBN110",
+        "1-B-13": "MBN113",
+        "1-B-16": "MBN116",
+        "1-B-20": "MBN120",
+        "1-B-25": "MBN125",
+        "1-B-32": "MBN132",
+        "1-B-40": "MBN140",
+        "1-B-50": "MBN150",
+        "1-B-63": "MBN163",
+        "2-B-6": "MBN206",
+        "2-B-10": "MBN210",
+        "2-B-13": "MBN213",
+        "2-B-16": "MBN216",
+        "2-B-20": "MBN220",
+        "2-B-25": "MBN225",
+        "2-B-32": "MBN232",
+        "2-B-40": "MBN240",
+        "2-B-50": "MBN250",
+        "2-B-63": "MBN263",
+        "3-B-6": "MBN306",
+        "3-B-10": "MBN310",
+        "3-B-13": "MBN313",
+        "3-B-16": "MBN316",
+        "3-B-20": "MBN320",
+        "3-B-25": "MBN325",
+        "3-B-32": "MBN332",
+        "3-B-40": "MBN340",
+        "3-B-50": "MBN350",
+        "3-B-63": "MBN363",
+        "4-B-6": "MBN406",
+        "4-B-10": "MBN410",
+        "4-B-16": "MBN416",
+        "4-B-20": "MBN420",
+        "4-B-25": "MBN425",
+        "4-B-32": "MBN432",
+        "4-B-40": "MBN440",
+        "4-B-50": "MBN450",
+        "4-B-63": "MBN463"
+      },
+      "models": {
+        "1-B-6": "MBN106",
+        "1-B-10": "MBN110",
+        "1-B-13": "MBN113",
+        "1-B-16": "MBN116",
+        "1-B-20": "MBN120",
+        "1-B-25": "MBN125",
+        "1-B-32": "MBN132",
+        "1-B-40": "MBN140",
+        "1-B-50": "MBN150",
+        "1-B-63": "MBN163",
+        "2-B-6": "MBN206",
+        "2-B-10": "MBN210",
+        "2-B-13": "MBN213",
+        "2-B-16": "MBN216",
+        "2-B-20": "MBN220",
+        "2-B-25": "MBN225",
+        "2-B-32": "MBN232",
+        "2-B-40": "MBN240",
+        "2-B-50": "MBN250",
+        "2-B-63": "MBN263",
+        "3-B-6": "MBN306",
+        "3-B-10": "MBN310",
+        "3-B-13": "MBN313",
+        "3-B-16": "MBN316",
+        "3-B-20": "MBN320",
+        "3-B-25": "MBN325",
+        "3-B-32": "MBN332",
+        "3-B-40": "MBN340",
+        "3-B-50": "MBN350",
+        "3-B-63": "MBN363",
+        "4-B-6": "MBN406",
+        "4-B-10": "MBN410",
+        "4-B-16": "MBN416",
+        "4-B-20": "MBN420",
+        "4-B-25": "MBN425",
+        "4-B-32": "MBN432",
+        "4-B-40": "MBN440",
+        "4-B-50": "MBN450",
+        "4-B-63": "MBN463"
+      }
+    }
+  },
+  {
+    "id": "hager-mbn-1p-n",
+    "type": "mcb",
+    "brand": "Hager",
+    "model": "MBN 1P+N",
+    "breaking": 6,
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_161087440101DE/Document/std.lang.all/MBN516_0101_de-DE.pdf",
+    "note": "1P+N MCB in 2 modules, switched neutral on the right; Hager circuit symbol numbers the N path 3/N and 4/N, the housing marks it N. Clamps: Top: screw terminal with one cable entry; bottom: Hager 'biconnect' terminal with two entries (front for cable, rear for busbar), per Hager datasheet (Typ obere Klemme Schraubanschluss / untere biconnect) and top/bottom product views. 1-35 mm2 rigid, 1-25 mm2 flexible, 2.8 Nm, aligned terminals.",
+    "series": {
+      "poles": [
+        2
+      ],
+      "curves": [
+        "B"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32,
+        40,
+        50,
+        63
+      ],
+      "widthByPoles": {
+        "2": 2
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "2-B-6": "MBN506",
+        "2-B-10": "MBN510",
+        "2-B-13": "MBN513",
+        "2-B-16": "MBN516",
+        "2-B-20": "MBN520",
+        "2-B-25": "MBN525",
+        "2-B-32": "MBN532",
+        "2-B-40": "MBN540",
+        "2-B-50": "MBN550",
+        "2-B-63": "MBN563"
+      },
+      "models": {
+        "2-B-6": "MBN506",
+        "2-B-10": "MBN510",
+        "2-B-13": "MBN513",
+        "2-B-16": "MBN516",
+        "2-B-20": "MBN520",
+        "2-B-25": "MBN525",
+        "2-B-32": "MBN532",
+        "2-B-40": "MBN540",
+        "2-B-50": "MBN550",
+        "2-B-63": "MBN563"
+      }
+    }
+  },
+  {
+    "id": "hager-mbn-3p-n",
+    "type": "mcb",
+    "brand": "Hager",
+    "model": "MBN 3P+N",
+    "breaking": 6,
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_161154910101DE/Document/std.lang.all/MBN616_0101_de-DE.pdf",
+    "note": "3P+N MCB in 4 modules, switched neutral on the right; Hager circuit symbol numbers the N path 7/N and 8/N, the housing marks it N. Clamps: Top: screw terminal with one cable entry; bottom: Hager 'biconnect' terminal with two entries (front for cable, rear for busbar), per Hager datasheet (Typ obere Klemme Schraubanschluss / untere biconnect) and top/bottom product views. 1-35 mm2 rigid, 1-25 mm2 flexible, 2.8 Nm, aligned terminals.",
+    "series": {
+      "poles": [
+        4
+      ],
+      "curves": [
+        "B"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32,
+        40
+      ],
+      "widthByPoles": {
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "4-B-6": "MBN606",
+        "4-B-10": "MBN610",
+        "4-B-13": "MBN613",
+        "4-B-16": "MBN616",
+        "4-B-20": "MBN620",
+        "4-B-25": "MBN625",
+        "4-B-32": "MBN632",
+        "4-B-40": "MBN640"
+      },
+      "models": {
+        "4-B-6": "MBN606",
+        "4-B-10": "MBN610",
+        "4-B-13": "MBN613",
+        "4-B-16": "MBN616",
+        "4-B-20": "MBN620",
+        "4-B-25": "MBN625",
+        "4-B-32": "MBN632",
+        "4-B-40": "MBN640"
+      }
+    }
+  },
+  {
+    "id": "hager-mcn",
+    "type": "mcb",
+    "brand": "Hager",
+    "model": "MCN",
+    "breaking": 6,
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_158932860101DE/Document/std.lang.all/MCN116_0101_de-DE.pdf",
+    "note": "6 kA MCB, curve C, 17.5 mm per pole; terminal numbers 1/2, 3/4, 5/6, 7/8 printed on the device symbol. Clamps: Top: screw terminal with one cable entry; bottom: Hager 'biconnect' terminal with two entries (front for cable, rear for busbar), per Hager datasheet (Typ obere Klemme Schraubanschluss / untere biconnect) and top/bottom product views. 1-35 mm2 rigid, 1-25 mm2 flexible, 2.8 Nm, aligned terminals.",
+    "series": {
+      "poles": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "curves": [
+        "C"
+      ],
+      "ratings": [
+        2,
+        4,
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32,
+        40,
+        50,
+        63
+      ],
+      "widthPerPole": 1,
+      "terminalsByPoles": {
+        "1": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "3": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "7",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "8",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "1-C-2": "MCN102",
+        "1-C-4": "MCN104",
+        "1-C-6": "MCN106",
+        "1-C-10": "MCN110",
+        "1-C-13": "MCN113",
+        "1-C-16": "MCN116",
+        "1-C-20": "MCN120",
+        "1-C-25": "MCN125",
+        "1-C-32": "MCN132",
+        "1-C-40": "MCN140",
+        "1-C-50": "MCN150",
+        "1-C-63": "MCN163",
+        "2-C-6": "MCN206",
+        "2-C-10": "MCN210",
+        "2-C-13": "MCN213",
+        "2-C-16": "MCN216",
+        "2-C-20": "MCN220",
+        "2-C-25": "MCN225",
+        "2-C-32": "MCN232",
+        "2-C-40": "MCN240",
+        "2-C-50": "MCN250",
+        "2-C-63": "MCN263",
+        "3-C-2": "MCN302",
+        "3-C-4": "MCN304",
+        "3-C-6": "MCN306",
+        "3-C-10": "MCN310",
+        "3-C-13": "MCN313",
+        "3-C-16": "MCN316",
+        "3-C-20": "MCN320",
+        "3-C-25": "MCN325",
+        "3-C-32": "MCN332",
+        "3-C-40": "MCN340",
+        "3-C-50": "MCN350",
+        "3-C-63": "MCN363",
+        "4-C-6": "MCN406",
+        "4-C-10": "MCN410",
+        "4-C-16": "MCN416",
+        "4-C-20": "MCN420",
+        "4-C-25": "MCN425",
+        "4-C-32": "MCN432",
+        "4-C-40": "MCN440",
+        "4-C-50": "MCN450",
+        "4-C-63": "MCN463"
+      },
+      "models": {
+        "1-C-2": "MCN102",
+        "1-C-4": "MCN104",
+        "1-C-6": "MCN106",
+        "1-C-10": "MCN110",
+        "1-C-13": "MCN113",
+        "1-C-16": "MCN116",
+        "1-C-20": "MCN120",
+        "1-C-25": "MCN125",
+        "1-C-32": "MCN132",
+        "1-C-40": "MCN140",
+        "1-C-50": "MCN150",
+        "1-C-63": "MCN163",
+        "2-C-6": "MCN206",
+        "2-C-10": "MCN210",
+        "2-C-13": "MCN213",
+        "2-C-16": "MCN216",
+        "2-C-20": "MCN220",
+        "2-C-25": "MCN225",
+        "2-C-32": "MCN232",
+        "2-C-40": "MCN240",
+        "2-C-50": "MCN250",
+        "2-C-63": "MCN263",
+        "3-C-2": "MCN302",
+        "3-C-4": "MCN304",
+        "3-C-6": "MCN306",
+        "3-C-10": "MCN310",
+        "3-C-13": "MCN313",
+        "3-C-16": "MCN316",
+        "3-C-20": "MCN320",
+        "3-C-25": "MCN325",
+        "3-C-32": "MCN332",
+        "3-C-40": "MCN340",
+        "3-C-50": "MCN350",
+        "3-C-63": "MCN363",
+        "4-C-6": "MCN406",
+        "4-C-10": "MCN410",
+        "4-C-16": "MCN416",
+        "4-C-20": "MCN420",
+        "4-C-25": "MCN425",
+        "4-C-32": "MCN432",
+        "4-C-40": "MCN440",
+        "4-C-50": "MCN450",
+        "4-C-63": "MCN463"
+      }
+    }
+  },
+  {
+    "id": "hager-mcn-1p-n",
+    "type": "mcb",
+    "brand": "Hager",
+    "model": "MCN 1P+N",
+    "breaking": 6,
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_157045110101DE/Document/std.lang.all/MCN516_0101_de-DE.pdf",
+    "note": "1P+N MCB in 2 modules, switched neutral on the right; Hager circuit symbol numbers the N path 3/N and 4/N, the housing marks it N. Clamps: Top: screw terminal with one cable entry; bottom: Hager 'biconnect' terminal with two entries (front for cable, rear for busbar), per Hager datasheet (Typ obere Klemme Schraubanschluss / untere biconnect) and top/bottom product views. 1-35 mm2 rigid, 1-25 mm2 flexible, 2.8 Nm, aligned terminals.",
+    "series": {
+      "poles": [
+        2
+      ],
+      "curves": [
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32,
+        40,
+        50,
+        63
+      ],
+      "widthByPoles": {
+        "2": 2
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "2-C-6": "MCN506",
+        "2-C-10": "MCN510",
+        "2-C-13": "MCN513",
+        "2-C-16": "MCN516",
+        "2-C-20": "MCN520",
+        "2-C-25": "MCN525",
+        "2-C-32": "MCN532",
+        "2-C-40": "MCN540",
+        "2-C-50": "MCN550",
+        "2-C-63": "MCN563"
+      },
+      "models": {
+        "2-C-6": "MCN506",
+        "2-C-10": "MCN510",
+        "2-C-13": "MCN513",
+        "2-C-16": "MCN516",
+        "2-C-20": "MCN520",
+        "2-C-25": "MCN525",
+        "2-C-32": "MCN532",
+        "2-C-40": "MCN540",
+        "2-C-50": "MCN550",
+        "2-C-63": "MCN563"
+      }
+    }
+  },
+  {
+    "id": "hager-mcn-3p-n",
+    "type": "mcb",
+    "brand": "Hager",
+    "model": "MCN 3P+N",
+    "breaking": 6,
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_158932860101DE/Document/std.lang.all/MCN116_0101_de-DE.pdf",
+    "note": "3P+N MCB in 4 modules, switched neutral on the right; Hager circuit symbol numbers the N path 7/N and 8/N, the housing marks it N. Clamps: Top: screw terminal with one cable entry; bottom: Hager 'biconnect' terminal with two entries (front for cable, rear for busbar), per Hager datasheet (Typ obere Klemme Schraubanschluss / untere biconnect) and top/bottom product views. 1-35 mm2 rigid, 1-25 mm2 flexible, 2.8 Nm, aligned terminals.",
+    "series": {
+      "poles": [
+        4
+      ],
+      "curves": [
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32,
+        40
+      ],
+      "widthByPoles": {
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "4-C-6": "MCN606",
+        "4-C-10": "MCN610",
+        "4-C-13": "MCN613",
+        "4-C-16": "MCN616",
+        "4-C-20": "MCN620",
+        "4-C-25": "MCN625",
+        "4-C-32": "MCN632",
+        "4-C-40": "MCN640"
+      },
+      "models": {
+        "4-C-6": "MCN606",
+        "4-C-10": "MCN610",
+        "4-C-13": "MCN613",
+        "4-C-16": "MCN616",
+        "4-C-20": "MCN620",
+        "4-C-25": "MCN625",
+        "4-C-32": "MCN632",
+        "4-C-40": "MCN640"
+      }
+    }
+  },
+  {
+    "id": "hager-nbn",
+    "type": "mcb",
+    "brand": "Hager",
+    "model": "NBN",
+    "breaking": 10,
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_419831830101DE/Document/std.lang.all/NBN116_0101_de-DE.pdf",
+    "note": "10 kA (Icu 15 kA at 400 V per IEC 60947-2) MCB, curve B, 17.5 mm per pole; terminal numbers 1/2, 3/4, 5/6, 7/8 printed on the device symbol. No 1P+N variant listed in the German catalogue for this series. Clamps: Top: screw terminal with one cable entry; bottom: Hager 'biconnect' terminal with two entries (front for cable, rear for busbar), per Hager datasheet (Typ obere Klemme Schraubanschluss / untere biconnect) and top/bottom product views. 1-35 mm2 rigid, 1-25 mm2 flexible, 2.8 Nm, aligned terminals.",
+    "series": {
+      "poles": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "curves": [
+        "B"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32,
+        40,
+        50,
+        63
+      ],
+      "widthPerPole": 1,
+      "terminalsByPoles": {
+        "1": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "3": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "7",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "8",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "1-B-6": "NBN106",
+        "1-B-10": "NBN110",
+        "1-B-13": "NBN113",
+        "1-B-16": "NBN116",
+        "1-B-20": "NBN120",
+        "1-B-25": "NBN125",
+        "1-B-32": "NBN132",
+        "1-B-40": "NBN140",
+        "1-B-50": "NBN150",
+        "1-B-63": "NBN163",
+        "2-B-6": "NBN206",
+        "2-B-10": "NBN210",
+        "2-B-13": "NBN213",
+        "2-B-16": "NBN216",
+        "2-B-20": "NBN220",
+        "2-B-25": "NBN225",
+        "2-B-32": "NBN232",
+        "2-B-40": "NBN240",
+        "2-B-50": "NBN250",
+        "2-B-63": "NBN263",
+        "3-B-6": "NBN306",
+        "3-B-10": "NBN310",
+        "3-B-13": "NBN313",
+        "3-B-16": "NBN316",
+        "3-B-20": "NBN320",
+        "3-B-25": "NBN325",
+        "3-B-32": "NBN332",
+        "3-B-40": "NBN340",
+        "3-B-50": "NBN350",
+        "3-B-63": "NBN363",
+        "4-B-6": "NBN406",
+        "4-B-10": "NBN410",
+        "4-B-13": "NBN413",
+        "4-B-16": "NBN416",
+        "4-B-20": "NBN420",
+        "4-B-32": "NBN432",
+        "4-B-40": "NBN440",
+        "4-B-50": "NBN450",
+        "4-B-63": "NBN463"
+      },
+      "models": {
+        "1-B-6": "NBN106",
+        "1-B-10": "NBN110",
+        "1-B-13": "NBN113",
+        "1-B-16": "NBN116",
+        "1-B-20": "NBN120",
+        "1-B-25": "NBN125",
+        "1-B-32": "NBN132",
+        "1-B-40": "NBN140",
+        "1-B-50": "NBN150",
+        "1-B-63": "NBN163",
+        "2-B-6": "NBN206",
+        "2-B-10": "NBN210",
+        "2-B-13": "NBN213",
+        "2-B-16": "NBN216",
+        "2-B-20": "NBN220",
+        "2-B-25": "NBN225",
+        "2-B-32": "NBN232",
+        "2-B-40": "NBN240",
+        "2-B-50": "NBN250",
+        "2-B-63": "NBN263",
+        "3-B-6": "NBN306",
+        "3-B-10": "NBN310",
+        "3-B-13": "NBN313",
+        "3-B-16": "NBN316",
+        "3-B-20": "NBN320",
+        "3-B-25": "NBN325",
+        "3-B-32": "NBN332",
+        "3-B-40": "NBN340",
+        "3-B-50": "NBN350",
+        "3-B-63": "NBN363",
+        "4-B-6": "NBN406",
+        "4-B-10": "NBN410",
+        "4-B-13": "NBN413",
+        "4-B-16": "NBN416",
+        "4-B-20": "NBN420",
+        "4-B-32": "NBN432",
+        "4-B-40": "NBN440",
+        "4-B-50": "NBN450",
+        "4-B-63": "NBN463"
+      }
+    }
+  },
+  {
+    "id": "hager-nbn-3p-n",
+    "type": "mcb",
+    "brand": "Hager",
+    "model": "NBN 3P+N",
+    "breaking": 10,
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_419821550101DE/Document/std.lang.all/NBN616_0101_de-DE.pdf",
+    "note": "3P+N MCB in 4 modules, switched neutral on the right; Hager circuit symbol numbers the N path 7/N and 8/N, the housing marks it N. Clamps: Top: screw terminal with one cable entry; bottom: Hager 'biconnect' terminal with two entries (front for cable, rear for busbar), per Hager datasheet (Typ obere Klemme Schraubanschluss / untere biconnect) and top/bottom product views. 1-35 mm2 rigid, 1-25 mm2 flexible, 2.8 Nm, aligned terminals.",
+    "series": {
+      "poles": [
+        4
+      ],
+      "curves": [
+        "B"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32,
+        40,
+        50,
+        63
+      ],
+      "widthByPoles": {
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "4-B-6": "NBN606",
+        "4-B-10": "NBN610",
+        "4-B-13": "NBN613",
+        "4-B-16": "NBN616",
+        "4-B-20": "NBN620",
+        "4-B-25": "NBN625",
+        "4-B-32": "NBN632",
+        "4-B-40": "NBN640",
+        "4-B-50": "NBN650",
+        "4-B-63": "NBN663"
+      },
+      "models": {
+        "4-B-6": "NBN606",
+        "4-B-10": "NBN610",
+        "4-B-13": "NBN613",
+        "4-B-16": "NBN616",
+        "4-B-20": "NBN620",
+        "4-B-25": "NBN625",
+        "4-B-32": "NBN632",
+        "4-B-40": "NBN640",
+        "4-B-50": "NBN650",
+        "4-B-63": "NBN663"
+      }
+    }
+  },
+  {
+    "id": "hager-ncn",
+    "type": "mcb",
+    "brand": "Hager",
+    "model": "NCN",
+    "breaking": 10,
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_419810570101DE/Document/std.lang.all/NCN116_0101_de-DE.pdf",
+    "note": "10 kA (Icu 15 kA at 400 V per IEC 60947-2) MCB, curve C, 17.5 mm per pole; terminal numbers 1/2, 3/4, 5/6, 7/8 printed on the device symbol. No 1P+N variant listed in the German catalogue for this series. Clamps: Top: screw terminal with one cable entry; bottom: Hager 'biconnect' terminal with two entries (front for cable, rear for busbar), per Hager datasheet (Typ obere Klemme Schraubanschluss / untere biconnect) and top/bottom product views. 1-35 mm2 rigid, 1-25 mm2 flexible, 2.8 Nm, aligned terminals.",
+    "series": {
+      "poles": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "curves": [
+        "C"
+      ],
+      "ratings": [
+        1,
+        2,
+        4,
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32,
+        40,
+        50,
+        63
+      ],
+      "widthPerPole": 1,
+      "terminalsByPoles": {
+        "1": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "3": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "7",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "8",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "1-C-1": "NCN101",
+        "1-C-2": "NCN102",
+        "1-C-4": "NCN104",
+        "1-C-6": "NCN106",
+        "1-C-10": "NCN110",
+        "1-C-13": "NCN113",
+        "1-C-16": "NCN116",
+        "1-C-20": "NCN120",
+        "1-C-25": "NCN125",
+        "1-C-32": "NCN132",
+        "1-C-40": "NCN140",
+        "1-C-50": "NCN150",
+        "1-C-63": "NCN163",
+        "2-C-2": "NCN202",
+        "2-C-4": "NCN204",
+        "2-C-6": "NCN206",
+        "2-C-10": "NCN210",
+        "2-C-13": "NCN213",
+        "2-C-16": "NCN216",
+        "2-C-20": "NCN220",
+        "2-C-25": "NCN225",
+        "2-C-32": "NCN232",
+        "2-C-40": "NCN240",
+        "2-C-50": "NCN250",
+        "2-C-63": "NCN263",
+        "3-C-2": "NCN302",
+        "3-C-4": "NCN304",
+        "3-C-6": "NCN306",
+        "3-C-10": "NCN310",
+        "3-C-13": "NCN313",
+        "3-C-16": "NCN316",
+        "3-C-20": "NCN320",
+        "3-C-25": "NCN325",
+        "3-C-32": "NCN332",
+        "3-C-40": "NCN340",
+        "3-C-50": "NCN350",
+        "3-C-63": "NCN363",
+        "4-C-2": "NCN402",
+        "4-C-4": "NCN404",
+        "4-C-6": "NCN406",
+        "4-C-10": "NCN410",
+        "4-C-13": "NCN413",
+        "4-C-16": "NCN416",
+        "4-C-20": "NCN420",
+        "4-C-25": "NCN425",
+        "4-C-32": "NCN432",
+        "4-C-40": "NCN440",
+        "4-C-50": "NCN450",
+        "4-C-63": "NCN463"
+      },
+      "models": {
+        "1-C-1": "NCN101",
+        "1-C-2": "NCN102",
+        "1-C-4": "NCN104",
+        "1-C-6": "NCN106",
+        "1-C-10": "NCN110",
+        "1-C-13": "NCN113",
+        "1-C-16": "NCN116",
+        "1-C-20": "NCN120",
+        "1-C-25": "NCN125",
+        "1-C-32": "NCN132",
+        "1-C-40": "NCN140",
+        "1-C-50": "NCN150",
+        "1-C-63": "NCN163",
+        "2-C-2": "NCN202",
+        "2-C-4": "NCN204",
+        "2-C-6": "NCN206",
+        "2-C-10": "NCN210",
+        "2-C-13": "NCN213",
+        "2-C-16": "NCN216",
+        "2-C-20": "NCN220",
+        "2-C-25": "NCN225",
+        "2-C-32": "NCN232",
+        "2-C-40": "NCN240",
+        "2-C-50": "NCN250",
+        "2-C-63": "NCN263",
+        "3-C-2": "NCN302",
+        "3-C-4": "NCN304",
+        "3-C-6": "NCN306",
+        "3-C-10": "NCN310",
+        "3-C-13": "NCN313",
+        "3-C-16": "NCN316",
+        "3-C-20": "NCN320",
+        "3-C-25": "NCN325",
+        "3-C-32": "NCN332",
+        "3-C-40": "NCN340",
+        "3-C-50": "NCN350",
+        "3-C-63": "NCN363",
+        "4-C-2": "NCN402",
+        "4-C-4": "NCN404",
+        "4-C-6": "NCN406",
+        "4-C-10": "NCN410",
+        "4-C-13": "NCN413",
+        "4-C-16": "NCN416",
+        "4-C-20": "NCN420",
+        "4-C-25": "NCN425",
+        "4-C-32": "NCN432",
+        "4-C-40": "NCN440",
+        "4-C-50": "NCN450",
+        "4-C-63": "NCN463"
+      }
+    }
+  },
+  {
+    "id": "hager-ncn-3p-n",
+    "type": "mcb",
+    "brand": "Hager",
+    "model": "NCN 3P+N",
+    "breaking": 10,
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_419830600101DE/Document/std.lang.all/NCN616_0101_de-DE.pdf",
+    "note": "3P+N MCB in 4 modules, switched neutral on the right; Hager circuit symbol numbers the N path 7/N and 8/N, the housing marks it N. Clamps: Top: screw terminal with one cable entry; bottom: Hager 'biconnect' terminal with two entries (front for cable, rear for busbar), per Hager datasheet (Typ obere Klemme Schraubanschluss / untere biconnect) and top/bottom product views. 1-35 mm2 rigid, 1-25 mm2 flexible, 2.8 Nm, aligned terminals.",
+    "series": {
+      "poles": [
+        4
+      ],
+      "curves": [
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32,
+        40,
+        50,
+        63
+      ],
+      "widthByPoles": {
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "4-C-6": "NCN606",
+        "4-C-10": "NCN610",
+        "4-C-13": "NCN613",
+        "4-C-16": "NCN616",
+        "4-C-20": "NCN620",
+        "4-C-25": "NCN625",
+        "4-C-32": "NCN632",
+        "4-C-40": "NCN640",
+        "4-C-50": "NCN650",
+        "4-C-63": "NCN663"
+      },
+      "models": {
+        "4-C-6": "NCN606",
+        "4-C-10": "NCN610",
+        "4-C-13": "NCN613",
+        "4-C-16": "NCN616",
+        "4-C-20": "NCN620",
+        "4-C-25": "NCN625",
+        "4-C-32": "NCN632",
+        "4-C-40": "NCN640",
+        "4-C-50": "NCN650",
+        "4-C-63": "NCN663"
+      }
+    }
+  },
+  {
+    "id": "hager-cda",
+    "type": "rcd",
+    "brand": "Hager",
+    "model": "CDA",
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_158717050101DE/Document/std.lang.all/CDA240D_0101_de-DE.pdf",
+    "note": "RCCB Type A 30 mA, conditional short-circuit current Inc 6 kA (EN 61008-1) given as breakingCapacityKA; 2-pole = 1P+N with N on the right. Special variants CDA440DY and CDA441D omitted. Clamps: Top: screw terminal; bottom: Hager 'biconnect' terminal (cable plus busbar). 1-25 mm2 rigid, 1-16 mm2 flexible, 2.8 Nm (per Hager datasheet).",
+    "series": {
+      "poles": [
+        2,
+        4
+      ],
+      "ratings": [
+        16,
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        30
+      ],
+      "rcdClasses": [
+        "A"
+      ],
+      "widthPerPole": 1,
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "2-16-30-A": "CDA216D",
+        "2-25-30-A": "CDA225D",
+        "2-40-30-A": "CDA240D",
+        "2-63-30-A": "CDA263D",
+        "4-25-30-A": "CDA425D",
+        "4-40-30-A": "CDA440D",
+        "4-63-30-A": "CDA463D"
+      },
+      "models": {
+        "2-16-30-A": "CDA216D",
+        "2-25-30-A": "CDA225D",
+        "2-40-30-A": "CDA240D",
+        "2-63-30-A": "CDA263D",
+        "4-25-30-A": "CDA425D",
+        "4-40-30-A": "CDA440D",
+        "4-63-30-A": "CDA463D"
+      }
+    }
+  },
+  {
+    "id": "hager-cda-10ka",
+    "type": "rcd",
+    "brand": "Hager",
+    "model": "CDA 10kA",
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_416820260101DE/Document/std.lang.all/CDA525D_0101_de-DE.pdf",
+    "note": "RCCB Type A 30 mA, Inc 10 kA (EN 61008-1); 2-pole devices measure 36 mm, 4-pole 72 mm (still 2/4 modules). 80/100 A types are 4-pole only. Clamps: Top: screw terminal; bottom: Hager 'biconnect' terminal (cable plus busbar). 1-25 mm2 rigid, 1-16 mm2 flexible, 3.6 Nm (per Hager datasheet, 16-63 A types).",
+    "series": {
+      "poles": [
+        2,
+        4
+      ],
+      "ratings": [
+        16,
+        25,
+        40,
+        63,
+        80,
+        100
+      ],
+      "leakages": [
+        30
+      ],
+      "rcdClasses": [
+        "A"
+      ],
+      "widthPerPole": 1,
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "2-16-30-A": "CDA516D",
+        "2-25-30-A": "CDA525D",
+        "2-40-30-A": "CDA540D",
+        "2-63-30-A": "CDA563D",
+        "4-25-30-A": "CDA625D",
+        "4-40-30-A": "CDA640D",
+        "4-63-30-A": "CDA663D",
+        "4-80-30-A": "CDA680D",
+        "4-100-30-A": "CDA684D"
+      },
+      "models": {
+        "2-16-30-A": "CDA516D",
+        "2-25-30-A": "CDA525D",
+        "2-40-30-A": "CDA540D",
+        "2-63-30-A": "CDA563D",
+        "4-25-30-A": "CDA625D",
+        "4-40-30-A": "CDA640D",
+        "4-63-30-A": "CDA663D",
+        "4-80-30-A": "CDA680D",
+        "4-100-30-A": "CDA684D"
+      }
+    }
+  },
+  {
+    "id": "hager-cfa",
+    "type": "rcd",
+    "brand": "Hager",
+    "model": "CFA",
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_156448590101DE/Document/std.lang.all/CFA240D_0101_de-DE.pdf",
+    "note": "RCCB Type A 300 mA (fire protection), Inc 6 kA; 2-pole = 1P+N with N on the right. Clamps: Top: screw terminal; bottom: Hager 'biconnect' terminal (cable plus busbar). 1-25 mm2 rigid, 1-16 mm2 flexible, 2.8 Nm (per Hager datasheet).",
+    "series": {
+      "poles": [
+        2,
+        4
+      ],
+      "ratings": [
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        300
+      ],
+      "rcdClasses": [
+        "A"
+      ],
+      "widthPerPole": 1,
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "2-25-300-A": "CFA225D",
+        "2-40-300-A": "CFA240D",
+        "2-63-300-A": "CFA263D",
+        "4-25-300-A": "CFA425D",
+        "4-40-300-A": "CFA440D",
+        "4-63-300-A": "CFA463D"
+      },
+      "models": {
+        "2-25-300-A": "CFA225D",
+        "2-40-300-A": "CFA240D",
+        "2-63-300-A": "CFA263D",
+        "4-25-300-A": "CFA425D",
+        "4-40-300-A": "CFA440D",
+        "4-63-300-A": "CFA463D"
+      }
+    }
+  },
+  {
+    "id": "hager-cfa-10ka",
+    "type": "rcd",
+    "brand": "Hager",
+    "model": "CFA 10kA",
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_416842750101DE/Document/std.lang.all/CFA640D_0101_de-DE.pdf",
+    "note": "RCCB Type A 300 mA, Inc 10 kA; 80/100/125 A types are 4-pole only. Older reference CFA690 (without suffix) omitted. Clamps: Top: screw terminal; bottom: Hager 'biconnect' terminal (cable plus busbar). 1-25 mm2 rigid, 1-16 mm2 flexible, 3.6 Nm (per Hager datasheet, 16-63 A types).",
+    "series": {
+      "poles": [
+        2,
+        4
+      ],
+      "ratings": [
+        25,
+        40,
+        63,
+        80,
+        100,
+        125
+      ],
+      "leakages": [
+        300
+      ],
+      "rcdClasses": [
+        "A"
+      ],
+      "widthPerPole": 1,
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "2-25-300-A": "CFA525D",
+        "2-40-300-A": "CFA540D",
+        "2-63-300-A": "CFA563D",
+        "4-25-300-A": "CFA625D",
+        "4-40-300-A": "CFA640D",
+        "4-63-300-A": "CFA663D",
+        "4-80-300-A": "CFA680D",
+        "4-100-300-A": "CFA684D",
+        "4-125-300-A": "CFA690D"
+      },
+      "models": {
+        "2-25-300-A": "CFA525D",
+        "2-40-300-A": "CFA540D",
+        "2-63-300-A": "CFA563D",
+        "4-25-300-A": "CFA625D",
+        "4-40-300-A": "CFA640D",
+        "4-63-300-A": "CFA663D",
+        "4-80-300-A": "CFA680D",
+        "4-100-300-A": "CFA684D",
+        "4-125-300-A": "CFA690D"
+      }
+    }
+  },
+  {
+    "id": "hager-cdf",
+    "type": "rcd",
+    "brand": "Hager",
+    "model": "CDF",
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_416825530101DE/Document/std.lang.all/CDF540D_0101_de-DE.pdf",
+    "note": "RCCB Type F 30 mA, Inc 10 kA; 2-pole = 1P+N with N on the right. Clamps: Top: screw terminal; bottom: Hager 'biconnect' terminal (cable plus busbar). 1-25 mm2 rigid, 1-16 mm2 flexible, 3.6 Nm (per Hager datasheet, 16-63 A types).",
+    "series": {
+      "poles": [
+        2,
+        4
+      ],
+      "ratings": [
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        30
+      ],
+      "rcdClasses": [
+        "F"
+      ],
+      "widthPerPole": 1,
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "2-25-30-F": "CDF525D",
+        "2-40-30-F": "CDF540D",
+        "2-63-30-F": "CDF563D",
+        "4-25-30-F": "CDF625D",
+        "4-40-30-F": "CDF640D",
+        "4-63-30-F": "CDF663D"
+      },
+      "models": {
+        "2-25-30-F": "CDF525D",
+        "2-40-30-F": "CDF540D",
+        "2-63-30-F": "CDF563D",
+        "4-25-30-F": "CDF625D",
+        "4-40-30-F": "CDF640D",
+        "4-63-30-F": "CDF663D"
+      }
+    }
+  },
+  {
+    "id": "hager-cdb",
+    "type": "rcd",
+    "brand": "Hager",
+    "model": "CDB",
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_416811240101DE/Document/std.lang.all/CDB525E_0101_de-DE.pdf",
+    "note": "RCCB Type B (suffix E) and Type B+ (suffix D), 30 mA, Inc 10 kA; the 2-pole version uses the same 4-module housing with only terminals 1 and N fitted; supply must be on top (IN), the B-type electronics are fed from terminals 1/3/5/N. 125 A type CDB490E omitted. Clamps: Top: screw terminals marked IN, bottom: screw/biconnect terminals marked OUT. 1-25 mm2 rigid, 1-16 mm2 flexible, 3.6 Nm (per Hager datasheet).",
+    "series": {
+      "poles": [
+        2,
+        4
+      ],
+      "ratings": [
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        30
+      ],
+      "rcdClasses": [
+        "B"
+      ],
+      "widthByPoles": {
+        "2": 4,
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "2-25-30-B": "CDB525E",
+        "4-25-30-B": "CDB625E",
+        "4-40-30-B": "CDB640E",
+        "4-63-30-B": "CDB663E"
+      },
+      "models": {
+        "2-25-30-B": "CDB525E",
+        "4-25-30-B": "CDB625E",
+        "4-40-30-B": "CDB640E",
+        "4-63-30-B": "CDB663E"
+      }
+    }
+  },
+  {
+    "id": "hager-cdb-b",
+    "type": "rcd",
+    "brand": "Hager",
+    "model": "CDB – B+",
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_416811240101DE/Document/std.lang.all/CDB525E_0101_de-DE.pdf",
+    "note": "RCCB Type B (suffix E) and Type B+ (suffix D), 30 mA, Inc 10 kA; the 2-pole version uses the same 4-module housing with only terminals 1 and N fitted; supply must be on top (IN), the B-type electronics are fed from terminals 1/3/5/N. 125 A type CDB490E omitted. Clamps: Top: screw terminals marked IN, bottom: screw/biconnect terminals marked OUT. 1-25 mm2 rigid, 1-16 mm2 flexible, 3.6 Nm (per Hager datasheet).",
+    "series": {
+      "poles": [
+        2,
+        4
+      ],
+      "ratings": [
+        25,
+        40,
+        63
+      ],
+      "leakages": [
+        30
+      ],
+      "rcdClasses": [
+        "B"
+      ],
+      "widthByPoles": {
+        "2": 4,
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "2-25-30-B": "CDB525D",
+        "4-25-30-B": "CDB625D",
+        "4-40-30-B": "CDB640D",
+        "4-63-30-B": "CDB663D"
+      },
+      "models": {
+        "2-25-30-B": "CDB525D",
+        "4-25-30-B": "CDB625D",
+        "4-40-30-B": "CDB640D",
+        "4-63-30-B": "CDB663D"
+      }
+    }
+  },
+  {
+    "id": "hager-ada",
+    "type": "rcbo",
+    "brand": "Hager",
+    "model": "ADA",
+    "breaking": 10,
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_159992840101DE/Document/std.lang.all/ADA516D_0101_de-DE.pdf",
+    "note": "RCBO 1P+N, 2 modules, Type A 30 mA, Icn 10 kA; N on the right, circuit symbol numbers it 3/N and 4/N. Clamps: Top: screw terminal; bottom: Hager 'biconnect' terminal. 1-25 mm2 rigid, 1-16 mm2 flexible, 2.1 Nm (per Hager datasheet).",
+    "series": {
+      "poles": [
+        2
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32
+      ],
+      "leakages": [
+        30
+      ],
+      "rcdClasses": [
+        "A"
+      ],
+      "widthByPoles": {
+        "2": 2
+      },
+      "terminalsByPoles": {
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "N.2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "2-B-6-30-A": "ADA506D",
+        "2-B-10-30-A": "ADA510D",
+        "2-B-13-30-A": "ADA513D",
+        "2-B-16-30-A": "ADA516D",
+        "2-B-20-30-A": "ADA520D",
+        "2-B-25-30-A": "ADA525D",
+        "2-B-32-30-A": "ADA532D",
+        "2-C-6-30-A": "ADA556D",
+        "2-C-10-30-A": "ADA560D",
+        "2-C-13-30-A": "ADA563D",
+        "2-C-16-30-A": "ADA566D",
+        "2-C-20-30-A": "ADA570D",
+        "2-C-25-30-A": "ADA575D",
+        "2-C-32-30-A": "ADA582D"
+      },
+      "models": {
+        "2-B-6-30-A": "ADA506D",
+        "2-B-10-30-A": "ADA510D",
+        "2-B-13-30-A": "ADA513D",
+        "2-B-16-30-A": "ADA516D",
+        "2-B-20-30-A": "ADA520D",
+        "2-B-25-30-A": "ADA525D",
+        "2-B-32-30-A": "ADA532D",
+        "2-C-6-30-A": "ADA556D",
+        "2-C-10-30-A": "ADA560D",
+        "2-C-13-30-A": "ADA563D",
+        "2-C-16-30-A": "ADA566D",
+        "2-C-20-30-A": "ADA570D",
+        "2-C-25-30-A": "ADA575D",
+        "2-C-32-30-A": "ADA582D"
+      }
+    }
+  },
+  {
+    "id": "hager-adx",
+    "type": "rcbo",
+    "brand": "Hager",
+    "model": "ADX",
+    "breaking": 10,
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_160975270101DE/Document/std.lang.all/ADX416D_0101_de-DE.pdf",
+    "note": "RCBO 4-pole (four protected poles, terminals 1-8, no separate N), 4 modules (71 mm), Type A 30 mA, Icn 10 kA. Clamps: Top: screw terminal; bottom: Hager 'biconnect' terminal. 1-25 mm2 rigid, 1-16 mm2 flexible, 2 Nm (per Hager datasheet).",
+    "series": {
+      "poles": [
+        4
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        6,
+        10,
+        13,
+        16,
+        20,
+        25,
+        32,
+        40
+      ],
+      "leakages": [
+        30
+      ],
+      "rcdClasses": [
+        "A"
+      ],
+      "widthByPoles": {
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "7",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "8",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "4-B-6-30-A": "ADX406D",
+        "4-B-10-30-A": "ADX410D",
+        "4-B-13-30-A": "ADX413D",
+        "4-B-16-30-A": "ADX416D",
+        "4-B-20-30-A": "ADX420D",
+        "4-B-25-30-A": "ADX425D",
+        "4-B-32-30-A": "ADX432D",
+        "4-B-40-30-A": "ADX440D",
+        "4-C-6-30-A": "ADX456D",
+        "4-C-10-30-A": "ADX460D",
+        "4-C-13-30-A": "ADX463D",
+        "4-C-16-30-A": "ADX466D",
+        "4-C-20-30-A": "ADX470D",
+        "4-C-25-30-A": "ADX475D",
+        "4-C-32-30-A": "ADX482D",
+        "4-C-40-30-A": "ADX490D"
+      },
+      "models": {
+        "4-B-6-30-A": "ADX406D",
+        "4-B-10-30-A": "ADX410D",
+        "4-B-13-30-A": "ADX413D",
+        "4-B-16-30-A": "ADX416D",
+        "4-B-20-30-A": "ADX420D",
+        "4-B-25-30-A": "ADX425D",
+        "4-B-32-30-A": "ADX432D",
+        "4-B-40-30-A": "ADX440D",
+        "4-C-6-30-A": "ADX456D",
+        "4-C-10-30-A": "ADX460D",
+        "4-C-13-30-A": "ADX463D",
+        "4-C-16-30-A": "ADX466D",
+        "4-C-20-30-A": "ADX470D",
+        "4-C-25-30-A": "ADX475D",
+        "4-C-32-30-A": "ADX482D",
+        "4-C-40-30-A": "ADX490D"
+      }
+    }
+  },
+  {
+    "id": "hager-afx",
+    "type": "rcbo",
+    "brand": "Hager",
+    "model": "AFX",
+    "breaking": 10,
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_156354910101DE/Document/std.lang.all/AFX416D_0101_de-DE.pdf",
+    "note": "RCBO 4-pole, 4 modules (71 mm), Type A 300 mA, Icn 10 kA; four protected poles, terminals 1-8 (read from the device symbol), no separate N. Clamps: Top: screw terminal; bottom: Hager 'biconnect' terminal. 1-25 mm2 rigid, 1-16 mm2 flexible, 2 Nm (per Hager datasheet).",
+    "series": {
+      "poles": [
+        4
+      ],
+      "curves": [
+        "B",
+        "C"
+      ],
+      "ratings": [
+        10,
+        13,
+        16,
+        20,
+        25,
+        32,
+        40
+      ],
+      "leakages": [
+        300
+      ],
+      "rcdClasses": [
+        "A"
+      ],
+      "widthByPoles": {
+        "4": 4
+      },
+      "terminalsByPoles": {
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "7",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "8",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "4-B-10-300-A": "AFX410D",
+        "4-B-13-300-A": "AFX413D",
+        "4-B-16-300-A": "AFX416D",
+        "4-B-20-300-A": "AFX420D",
+        "4-B-25-300-A": "AFX425D",
+        "4-B-32-300-A": "AFX432D",
+        "4-B-40-300-A": "AFX440D",
+        "4-C-10-300-A": "AFX460D",
+        "4-C-13-300-A": "AFX463D",
+        "4-C-16-300-A": "AFX466D",
+        "4-C-20-300-A": "AFX470D",
+        "4-C-25-300-A": "AFX475D",
+        "4-C-32-300-A": "AFX482D",
+        "4-C-40-300-A": "AFX490D"
+      },
+      "models": {
+        "4-B-10-300-A": "AFX410D",
+        "4-B-13-300-A": "AFX413D",
+        "4-B-16-300-A": "AFX416D",
+        "4-B-20-300-A": "AFX420D",
+        "4-B-25-300-A": "AFX425D",
+        "4-B-32-300-A": "AFX432D",
+        "4-B-40-300-A": "AFX440D",
+        "4-C-10-300-A": "AFX460D",
+        "4-C-13-300-A": "AFX463D",
+        "4-C-16-300-A": "AFX466D",
+        "4-C-20-300-A": "AFX470D",
+        "4-C-25-300-A": "AFX475D",
+        "4-C-32-300-A": "AFX482D",
+        "4-C-40-300-A": "AFX490D"
+      }
+    }
+  },
+  {
+    "id": "hager-sbn-16-25a",
+    "type": "switch",
+    "brand": "Hager",
+    "model": "SBN 16/25A",
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_155990080101DE/Document/std.lang.all/SBN216_0101_de-DE.pdf",
+    "note": "Modular on/off switch (Ausschalter), compact: 1P and 2P in 1 module, 3P and 4P in 2 modules; terminal numbers read from device photos (3P not checked). Clamps: Screw terminals top and bottom (no biconnect), 1.5-16 mm2 rigid, 1.5-10 mm2 flexible, 1.8 Nm (per Hager datasheet).",
+    "series": {
+      "poles": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "ratings": [
+        16,
+        25
+      ],
+      "widthByPoles": {
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "4": 2
+      },
+      "terminalsByPoles": {
+        "1": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "2": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "4": [
+          {
+            "id": "1",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "7",
+            "side": "top",
+            "role": "in"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "8",
+            "side": "bottom",
+            "role": "out"
+          }
+        ]
+      },
+      "orderNos": {
+        "1-16": "SBN116",
+        "1-25": "SBN125",
+        "2-16": "SBN216",
+        "2-25": "SBN225",
+        "3-16": "SBN316",
+        "3-25": "SBN325",
+        "4-16": "SBN416",
+        "4-25": "SBN425"
+      },
+      "models": {
+        "1-16": "SBN116",
+        "1-25": "SBN125",
+        "2-16": "SBN216",
+        "2-25": "SBN225",
+        "3-16": "SBN316",
+        "3-25": "SBN325",
+        "4-16": "SBN416",
+        "4-25": "SBN425"
+      }
+    }
+  },
+  {
+    "id": "hager-sbn-40-100a",
+    "type": "switch",
+    "brand": "Hager",
+    "model": "SBN 40-100A",
+    "datasheet": "https://assets.hager.com/step-content/P/PDS_774769700101DE/Document/std.lang.all/SBN363_0101_de-DE.pdf",
+    "note": "Modular switch-disconnector used as main switch, one module per pole; 1P only up to 63 A. Terminal numbers not legible on the published photos. Clamps: Top: screw terminal; bottom: Hager 'biconnect' terminal (per Hager datasheet). 40/63 A: 2.5-25 mm2 rigid, 2.5-16 mm2 flexible, 2.8 Nm; 100 A: 6-50 mm2 rigid.",
+    "series": {
+      "poles": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "ratings": [
+        40,
+        63,
+        80,
+        100
+      ],
+      "widthPerPole": 1,
+      "orderNos": {
+        "1-40": "SBN140",
+        "1-63": "SBN163",
+        "2-40": "SBN240",
+        "2-63": "SBN263",
+        "2-80": "SBN280",
+        "2-100": "SBN290",
+        "3-40": "SBN340",
+        "3-63": "SBN363",
+        "3-80": "SBN380",
+        "3-100": "SBN390",
+        "4-40": "SBN440",
+        "4-63": "SBN463",
+        "4-80": "SBN480",
+        "4-100": "SBN490"
+      },
+      "models": {
+        "1-40": "SBN140",
+        "1-63": "SBN163",
+        "2-40": "SBN240",
+        "2-63": "SBN263",
+        "2-80": "SBN280",
+        "2-100": "SBN290",
+        "3-40": "SBN340",
+        "3-63": "SBN363",
+        "3-80": "SBN380",
+        "3-100": "SBN390",
+        "4-40": "SBN440",
+        "4-63": "SBN463",
+        "4-80": "SBN480",
+        "4-100": "SBN490"
+      }
+    }
+  }
+]
