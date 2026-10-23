@@ -59,9 +59,11 @@ describe('device catalog', () => {
   })
 
   it('copies the maker data and keeps the links of terminals with the same id', () => {
-    const d = Device.parse({ id: 'FI1', type: 'rcd', model: 'old', terminals: [{ id: '1/2', role: 'in', to: 'XB.A1', crossSection: 10 }, { id: 'x', role: 'in' }] })
-    applyCatalog(d, catalogEntry('abb-f204-a-40-0.03')!)
-    expect(d).toMatchObject({ catalog: 'abb-f204-a-40-0.03', brand: 'ABB', model: 'F204 A-40/0,03', poles: 4, width: 4, rating: 40, leakage: 30 })
+    const d = Device.parse({ id: 'FI1', type: 'rcd', model: 'old', poles: 4, rating: 40, leakage: 30, rcdClass: 'A', terminals: [{ id: '1/2', role: 'in', to: 'XB.A1', crossSection: 10 }, { id: 'x', role: 'in' }] })
+    const e = catalogEntry('abb-f200')!
+    applyCatalog(d, e)
+    expect(d).toMatchObject({ catalog: 'abb-f200', brand: 'ABB', model: 'F204 A-40/0,03', poles: 4, width: 4, rating: 40, leakage: 30 })
+    expect(orderNoFor(d, e)).toBe('2CSF204101R1400')
     expect(d.terminals.map((t) => t.id)).toEqual(['1/2', '3/4', '5/6', '7/8/N', '2/1', '4/3', '6/5', '8/7/N'])
     expect(d.terminals[0]).toMatchObject({ to: 'XB.A1', crossSection: 10 })
   })
@@ -90,6 +92,7 @@ describe('device catalog', () => {
       return { model: d.model, orderNo: orderNoFor(d, catalogEntry(id)!), width: d.width }
     }
     expect(fit('doepke-dls-6h', { poles: 3, curve: 'C', rating: 25 })).toEqual({ model: 'DLS 6h C25-3', orderNo: '09914295', width: 3 })
+    expect(fit('abb-s200', { poles: 1, curve: 'B', rating: 16 })).toEqual({ model: 'S201-B16', orderNo: '2CDS251001R1165', width: 1 })
     expect(fit('hager-mbn', { poles: 1, curve: 'B', rating: 16 })).toEqual({ model: 'MBN116', orderNo: 'MBN116', width: 1 })
   })
 })

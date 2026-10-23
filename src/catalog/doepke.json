@@ -1634,6 +1634,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           },
           {
@@ -1743,6 +1744,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           },
           {
@@ -1859,6 +1861,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           }
         ]
@@ -1966,6 +1969,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           }
         ]
@@ -2043,6 +2047,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           },
           {
@@ -2140,6 +2145,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           },
           {
@@ -2237,6 +2243,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           },
           {
@@ -2352,6 +2359,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           }
         ]
@@ -2449,6 +2457,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           }
         ]
@@ -2544,6 +2553,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           }
         ]
@@ -2868,6 +2878,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           }
         ]
@@ -3056,6 +3067,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           }
         ]
@@ -3243,6 +3255,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           }
         ]
@@ -3369,6 +3382,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           }
         ]
@@ -3495,6 +3509,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           }
         ]
@@ -3647,6 +3662,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           }
         ]
@@ -3829,6 +3845,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           }
         ]
@@ -3979,6 +3996,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           }
         ]
@@ -4129,6 +4147,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           }
         ]
@@ -4274,6 +4293,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           },
           {
@@ -4387,6 +4407,7 @@
             "id": "N.2",
             "side": "bottom",
             "role": "out",
+            "conductor": "N",
             "clamps": 2
           }
         ]
