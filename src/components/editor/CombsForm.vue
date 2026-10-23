@@ -55,7 +55,7 @@ function setFeed(c: Comb, v: unknown) {
           <div class="flex-1" />
           <Button variant="ghost" size="sm" class="h-7" @click="add(row)"><Plus /> {{ t('editor.combs.add') }}</Button>
         </div>
-        <div v-for="(c, ci) in row.combs ?? []" :key="ci" class="grid grid-cols-2 gap-2 rounded-lg border p-2 sm:grid-cols-4">
+        <div v-for="(c, ci) in row.combs ?? []" :id="`comb-${c.id}`" :key="ci" class="grid grid-cols-2 gap-2 rounded-lg border p-2 sm:grid-cols-4">
           <FormRow :label="t('editor.combs.id')"><Input v-model="c.id" class="font-mono" /></FormRow>
           <FormRow :label="t('editor.combs.first')">
             <Select v-model="c.first">
