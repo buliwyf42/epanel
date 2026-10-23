@@ -854,7 +854,13 @@
       "phone": "Telefon",
       "contactNote": "Kommentar",
       "account": "Kundennummer",
-      "accountHint": "Wird beim Anruf beim Netzbetreiber oder der Hausverwaltung abgefragt"
+      "accountHint": "Wird beim Anruf beim Netzbetreiber oder der Hausverwaltung abgefragt",
+      "boardId": "Kennung",
+      "boardIdHint": "Kurz und im Haus eindeutig, z. B. VS30",
+      "site": "Verteiler-Index",
+      "siteHint": "Liste aller Verteiler des Hauses, z. B. /site.json",
+      "from": "Gespeist aus Verteiler",
+      "fromHint": "Kennung.Gerät, z. B. VS00.QF20"
     },
     "panel": {
       "used": "{used} von {total} TE",
@@ -1541,5 +1547,9 @@
     "failedTitle": "Verteiler konnte nicht geladen werden",
     "failedHint": "Verbindung prüfen und erneut versuchen.",
     "retry": "Erneut versuchen"
+  },
+  "site": {
+    "fedFrom": "Gespeist aus",
+    "goesDark": "Mit diesem Gerät werden auch diese Verteiler stromlos"
   }
 }

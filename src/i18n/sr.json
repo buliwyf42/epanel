@@ -854,7 +854,13 @@
       "phone": "Telefon",
       "contactNote": "Komentar",
       "account": "Broj računa",
-      "accountHint": "Traže ga kada zovete elektrodistribuciju ili upravnika zgrade"
+      "accountHint": "Traže ga kada zovete elektrodistribuciju ili upravnika zgrade",
+      "boardId": "Oznaka",
+      "boardIdHint": "Kratko i jedinstveno u kući, npr. VS30",
+      "site": "Spisak razvodnih ormara",
+      "siteHint": "Spisak svih razvodnih ormara u kući, npr. /site.json",
+      "from": "Napaja se iz ormara",
+      "fromHint": "Ormar.uređaj, npr. VS00.QF20"
     },
     "panel": {
       "used": "{used} od {total} modula",
@@ -1541,5 +1547,9 @@
     "failedTitle": "Šema nije učitana",
     "failedHint": "Proverite internet vezu i pokušajte ponovo.",
     "retry": "Pokušaj ponovo"
+  },
+  "site": {
+    "fedFrom": "Napaja se iz",
+    "goesDark": "Sa ovim uređajem ostaju bez napona i ovi razvodni ormari"
   }
 }

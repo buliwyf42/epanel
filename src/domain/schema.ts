@@ -275,6 +275,10 @@ export const PanelData = z.object({
     publicUrl: z.string().optional(),
     // Home Assistant base URL, e.g. https://homeassistant.local:8123 — devices with an `entity` link to its history
     homeAssistantUrl: z.string().optional(),
+    // a house with several panels, one file each: this panel's short id (e.g. VS30) and the site index that lists
+    // them all (src/domain/site.ts), resolved against the app's address like the data file
+    id: z.string().optional(),
+    site: z.string().optional(),
     contacts: z.array(Contact).default([]),
   }),
   supply: z.object({
@@ -283,6 +287,8 @@ export const PanelData = z.object({
     // kilowatts allowed by the grid contract
     maxPowerKw: z.number().positive().optional(),
     input: z.string().optional(),
+    // the device in another panel this one hangs off, as "<panel id>.<device id>" (e.g. VS00.QF20)
+    from: z.string().optional(),
     // utility account number, asked for on every outage call
     account: z.string().optional(),
   }),

@@ -854,7 +854,13 @@
       "phone": "Phone",
       "contactNote": "Comment",
       "account": "Account number",
-      "accountHint": "Asked for when you call the utility or the building management"
+      "accountHint": "Asked for when you call the utility or the building management",
+      "boardId": "Panel ID",
+      "boardIdHint": "Short and unique in the house, e.g. VS30",
+      "site": "Site index",
+      "siteHint": "List of all panels in the house, e.g. /site.json",
+      "from": "Fed from panel",
+      "fromHint": "Panel.device, e.g. VS00.QF20"
     },
     "panel": {
       "used": "{used} of {total} modules",
@@ -1541,5 +1547,9 @@
     "failedTitle": "Could not load the panel",
     "failedHint": "Check your connection and try again.",
     "retry": "Try again"
+  },
+  "site": {
+    "fedFrom": "Fed from",
+    "goesDark": "These panels go dark with this device too"
   }
 }

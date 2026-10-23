@@ -854,7 +854,13 @@
       "phone": "Teléfono",
       "contactNote": "Comentario",
       "account": "Número de contrato",
-      "accountHint": "Te lo piden al llamar a la compañía eléctrica o a la administración"
+      "accountHint": "Te lo piden al llamar a la compañía eléctrica o a la administración",
+      "boardId": "Identificador",
+      "boardIdHint": "Corto y único en la casa, p. ej. VS30",
+      "site": "Índice de cuadros",
+      "siteHint": "Lista de todos los cuadros de la casa, p. ej. /site.json",
+      "from": "Alimentado desde el cuadro",
+      "fromHint": "Cuadro.aparato, p. ej. VS00.QF20"
     },
     "panel": {
       "used": "{used} de {total} módulos",
@@ -1541,5 +1547,9 @@
     "failedTitle": "No se pudo cargar el cuadro",
     "failedHint": "Comprueba la conexión e inténtalo de nuevo.",
     "retry": "Reintentar"
+  },
+  "site": {
+    "fedFrom": "Alimentado desde",
+    "goesDark": "Con este aparato también se quedan sin tensión estos cuadros"
   }
 }

@@ -18,6 +18,7 @@ import type { PlanPoint } from '@/domain/model'
 import { refKey } from '@/domain/terminals'
 import { useText } from '@/composables/useText'
 import { useData } from '@/stores/data'
+import { useSite } from '@/stores/site'
 import { useUi } from '@/stores/ui'
 import MarkdownText from '@/components/common/MarkdownText.vue'
 
@@ -38,6 +39,9 @@ const upstream = computed(() => {
   return [...chain.slice(0, 1), ...extra, ...chain.slice(1)]
 })
 const children = computed(() => data.graph?.children.get(props.id) ?? [])
+// other panels of the house that hang off this device (site index), with everything below them
+const site = useSite()
+const darkBoards = computed(() => site.fedBy(props.id))
 const points = computed(() => data.graph?.pointsOf(props.id, true) ?? [])
 const pointIds = computed(() => new Set(points.value.map((p) => p.id)))
 const load = computed(() => (device.value && data.graph ? deviceLoad(data.graph, device.value, data.data!.supply.voltage) : null))
@@ -251,6 +255,18 @@ function simulateOff() {
           <button v-for="c in children" :key="c.id" @click="ui.select(c.id)"><DeviceChip :device="c" /></button>
         </div>
       </div>
+    </section>
+
+    <section v-if="darkBoards.length">
+      <h3 class="section-title flex items-center gap-1.5"><Power class="size-3.5" /> {{ t('site.goesDark') }}</h3>
+      <ul class="space-y-1.5">
+        <li v-for="b in darkBoards" :key="b.id">
+          <a :href="b.href" class="flex flex-wrap items-baseline gap-x-2 rounded-lg border px-3 py-2 text-sm transition hover:bg-accent">
+            <span class="font-medium">{{ b.title }}</span>
+            <span v-if="b.location" class="text-xs text-muted-foreground">{{ b.location }}</span>
+          </a>
+        </li>
+      </ul>
     </section>
 
     <section v-if="terminalRows.length">

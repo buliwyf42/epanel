@@ -4,7 +4,7 @@ import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import { useOpenedOnce } from '@/composables/useOpenedOnce'
 import { useRoute, useRouter } from 'vue-router'
 import { useMediaQuery } from '@vueuse/core'
-import { FilterX, MapPin, Power, RotateCcw, ScanSearch, TriangleAlert, X, ZoomIn, ZoomOut } from '@lucide/vue'
+import { ArrowUpFromLine, FilterX, MapPin, Power, RotateCcw, ScanSearch, TriangleAlert, X, ZoomIn, ZoomOut } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
@@ -19,10 +19,12 @@ import { pointPowered } from '@/domain/graph'
 import { DEVICE_TYPES, SMART_TYPES, type DeviceType } from '@/domain/model'
 import { useText } from '@/composables/useText'
 import { useData } from '@/stores/data'
+import { useSite } from '@/stores/site'
 import { useUi } from '@/stores/ui'
 
 const props = defineProps<{ id?: string }>()
 const data = useData()
+const site = useSite()
 const ui = useUi()
 const route = useRoute()
 const router = useRouter()
@@ -114,6 +116,12 @@ watch(
         <h1 class="text-2xl font-semibold tracking-tight lg:text-3xl">{{ tx(data.data?.meta.title) }}</h1>
         <p v-if="data.data?.meta.location" class="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
           <MapPin class="size-4" /> {{ tx(data.data.meta.location) }}
+        </p>
+        <p v-if="site.fedFrom" class="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+          <ArrowUpFromLine class="size-4" /> {{ t('site.fedFrom') }}
+          <a v-if="site.fedFrom.href" :href="site.fedFrom.href" class="font-mono text-foreground underline-offset-2 hover:underline">{{ site.fedFrom.board }} · {{ site.fedFrom.device }}</a>
+          <span v-else class="font-mono">{{ site.fedFrom.board }} · {{ site.fedFrom.device }}</span>
+          <span v-if="site.fedFrom.title">({{ site.fedFrom.title }})</span>
         </p>
       </div>
       <dl data-tour="panel-stats" class="flex overflow-hidden rounded-xl border bg-card">

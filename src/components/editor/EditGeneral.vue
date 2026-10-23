@@ -27,6 +27,12 @@ function addContact() {
       <FormRow :label="t('editor.general.address')" :hint="t('editor.general.addressHint')"><Input v-model="d.meta.address" /></FormRow>
       <FormRow :label="t('editor.general.publicUrl')" :hint="t('editor.general.publicUrlHint')"><Input v-model="d.meta.publicUrl" placeholder="https://user.github.io/panel/app/" /></FormRow>
       <FormRow :label="t('editor.general.homeAssistantUrl')" :hint="t('editor.general.homeAssistantUrlHint')"><Input v-model="d.meta.homeAssistantUrl" placeholder="http://homeassistant.local:8123" /></FormRow>
+      <FormRow :label="t('editor.general.boardId')" :hint="t('editor.general.boardIdHint')">
+        <Input :model-value="d.meta.id ?? ''" class="font-mono" placeholder="VS30" @update:model-value="(v) => (d.meta.id = String(v).trim() || undefined)" />
+      </FormRow>
+      <FormRow :label="t('editor.general.site')" :hint="t('editor.general.siteHint')">
+        <Input :model-value="d.meta.site ?? ''" placeholder="/site.json" @update:model-value="(v) => (d.meta.site = String(v).trim() || undefined)" />
+      </FormRow>
     </section>
 
     <section data-tour="gen-supply">
@@ -51,6 +57,9 @@ function addContact() {
               <SelectItem v-for="dev in d.devices.filter((x) => ['mcb', 'switch', 'rcd'].includes(x.type))" :key="dev.id" :value="dev.id">{{ dev.id }} · {{ tx(dev.label) }}</SelectItem>
             </SelectContent>
           </Select>
+        </FormRow>
+        <FormRow :label="t('editor.general.from')" :hint="t('editor.general.fromHint')">
+          <Input :model-value="d.supply.from ?? ''" class="font-mono" placeholder="VS00.QF20" @update:model-value="(v) => (d.supply.from = String(v).trim() || undefined)" />
         </FormRow>
         <FormRow :label="t('editor.general.account')" :hint="t('editor.general.accountHint')">
           <Input :model-value="d.supply.account ?? ''" class="font-mono" @update:model-value="(v) => (d.supply.account = String(v) || undefined)" />
