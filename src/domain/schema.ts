@@ -73,6 +73,8 @@ export const Device = z.object({
   leakage: z.number().positive().optional(),
   rcdClass: z.enum(['AC', 'A', 'F', 'B']).optional(),
   selective: z.boolean().optional(),
+  // rated short-circuit breaking capacity in kA (Icn), e.g. 6 or 10
+  breaking: z.number().positive().optional(),
   brand: z.string().optional(),
   model: z.string().optional(),
   // utilities identify a meter by the number on its faceplate

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { applyCatalog, CATALOG, catalogEntry, catalogGroups } from '../catalog'
+import { applyCatalog, CATALOG, catalogEntry, catalogGroups, orderNoFor } from '../catalog'
 import { DEVICE_TYPES } from '../model'
 import { Device, Terminal } from '../schema'
 
@@ -10,7 +10,7 @@ const Entry = z.strictObject({
   brand: z.string().min(1),
   model: z.string().min(1),
   orderNo: z.string().optional(),
-  poles: z.number().int().min(1).max(4),
+  poles: z.number().int().min(1).max(4).optional(),
   width: z.number().positive().max(12).optional(),
   rating: z.number().positive().optional(),
   curve: z.enum(['B', 'C', 'D', 'K', 'Z']).optional(),
@@ -18,15 +18,34 @@ const Entry = z.strictObject({
   rcdClass: z.enum(['AC', 'A', 'F', 'B']).optional(),
   datasheet: z.string().url(),
   note: z.string().optional(),
+  breaking: z.number().positive().optional(),
   terminals: z.array(Terminal).optional(),
+  series: z
+    .strictObject({
+      poles: z.array(z.number().int().min(1).max(4)).optional(),
+      curves: z.array(z.enum(['B', 'C', 'D', 'K', 'Z'])).optional(),
+      ratings: z.array(z.number().positive()).optional(),
+      leakages: z.array(z.number().positive()).optional(),
+      rcdClasses: z.array(z.enum(['AC', 'A', 'F', 'B'])).optional(),
+      widthPerPole: z.number().positive().optional(),
+      widthByPoles: z.record(z.string(), z.number().positive()).optional(),
+      terminalsByPoles: z.record(z.string(), z.array(Terminal)).optional(),
+      modelPattern: z.string().optional(),
+      orderNos: z.record(z.string(), z.string()).optional(),
+    })
+    .optional(),
 })
 
 describe('device catalog', () => {
   it('matches the schema, with unique ids and terminal ids', () => {
     for (const e of CATALOG) {
       expect(() => Entry.parse(e), e.id).not.toThrow()
-      const ids = (e.terminals ?? []).map((t) => t.id)
-      expect(new Set(ids).size, e.id).toBe(ids.length)
+      for (const ts of [e.terminals ?? [], ...Object.values(e.series?.terminalsByPoles ?? {})]) {
+        const ids = ts.map((t) => t.id)
+        expect(new Set(ids).size, e.id).toBe(ids.length)
+      }
+      // a fixed entry names its poles, a series offers them
+      expect(e.poles ?? e.series?.poles, e.id).toBeTruthy()
     }
     expect(new Set(CATALOG.map((e) => e.id)).size).toBe(CATALOG.length)
   })
@@ -35,7 +54,7 @@ describe('device catalog', () => {
     expect(new Set(CATALOG.map((e) => e.brand))).toEqual(new Set(['ABB', 'DEHN', 'Doepke', 'ETI', 'Fronius', 'Pollmann', 'Shelly']))
     const mcb = catalogGroups('mcb')
     expect(mcb.map((g) => g.brand)).toEqual(['ABB', 'Doepke', 'ETI', 'Shelly'])
-    expect(mcb.find((g) => g.brand === 'Shelly')!.entries.slice(0, 2).map((e) => e.model)).toEqual(['Pro 1CB C10', 'Pro 1CB C16'])
+    expect(mcb.find((g) => g.brand === 'Shelly')!.entries.map((e) => e.model)).toEqual(['Pro CB'])
   })
 
   it('copies the maker data and keeps the links of terminals with the same id', () => {
@@ -51,5 +70,15 @@ describe('device catalog', () => {
     applyCatalog(d, { id: 't', type: 'mcb', brand: 'B', model: 'M', poles: 1 })
     expect(d.width).toBe(2)
     expect(d.terminals.map((t) => t.id)).toEqual(['a'])
+  })
+
+  it('fits a device into a series and derives model, width, terminals and order number', () => {
+    const e = catalogEntry('shelly-pro-cb')!
+    const d = Device.parse({ id: 'Q1', type: 'mcb', poles: 3, rating: 20, terminals: [{ id: '2', side: 'bottom', role: 'out', to: 'X.1' }] })
+    applyCatalog(d, e)
+    // 20 A is not in the range: the first rating is taken, poles and curve fit
+    expect(d).toMatchObject({ brand: 'Shelly', model: 'Pro 3CB C10', poles: 3, curve: 'C', rating: 10, width: 4 })
+    expect(d.terminals.find((t) => t.id === '2')?.to).toBe('X.1')
+    expect(orderNoFor(d, e)).toBe(e.series!.orderNos!['3-C-10'])
   })
 })

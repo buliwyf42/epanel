@@ -10,7 +10,7 @@ import DeviceChip from '@/components/common/DeviceChip.vue'
 import CheckItem from '@/components/common/CheckItem.vue'
 import { POINT_ICONS } from '@/components/common/kinds'
 import FloorPlan from '@/components/plan/FloorPlan.vue'
-import { catalogEntry } from '@/domain/catalog'
+import { catalogEntry, orderNoFor } from '@/domain/catalog'
 import { locate } from '@/domain/layout'
 import { deviceLoad } from '@/domain/load'
 import { isoDay } from '@/domain/maintenance'
@@ -79,7 +79,9 @@ const specs = computed(() => {
   if (d.circuit?.lengthM) rows.push([t('device.field.length'), `${d.circuit.lengthM} ${t('units.m')}`])
   if (d.brand || d.model) rows.push([t('device.field.model'), [d.brand, d.model].filter(Boolean).join(' ')])
   if (d.serial) rows.push([t('device.field.serial'), d.serial])
-  if (catalog.value?.orderNo) rows.push([t('device.field.orderNo'), catalog.value.orderNo])
+  const orderNo = catalog.value && orderNoFor(d, catalog.value)
+  if (orderNo) rows.push([t('device.field.orderNo'), orderNo])
+  if (d.breaking) rows.push([t('device.field.breaking'), `${d.breaking} kA`])
   if (d.phase) rows.push([t('device.field.phase'), d.phase])
   if (d.entity) rows.push([t('device.field.entity'), d.entity])
   if (rcd.value && rcd.value.id !== d.id) rows.push([t('device.field.rcd'), `${rcd.value.id} · ${rcd.value.leakage ?? '?'} mA`])

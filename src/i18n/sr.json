@@ -178,7 +178,8 @@
       "serial": "Fabrički broj",
       "entity": "Home Assistant entitet",
       "entityHint": "Npr. senzor snage ovog strujnog kola. Prikazuje se u detaljima, sa linkom ako je adresa Home Assistanta zadata.",
-      "orderNo": "Kataloški broj"
+      "orderNo": "Kataloški broj",
+      "breaking": "Prekidna moć"
     },
     "place": "Red {row}, {pos}. sleva",
     "showOnPlan": "Na planu",

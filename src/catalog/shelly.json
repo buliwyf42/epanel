@@ -1101,820 +1101,208 @@
     "poles": 1
   },
   {
-    "id": "shelly-pro-1cb-c10",
+    "id": "shelly-pro-cb",
     "type": "mcb",
     "brand": "Shelly",
-    "model": "Pro 1CB C10",
-    "orderNo": "FG3800238073923",
-    "poles": 1,
-    "curve": "C",
-    "width": 2,
-    "rating": 10,
+    "model": "Pro CB",
     "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
-    "note": "Device model SPCB-01VENEU; orderNo is the shop SKU (EAN 3800238073923). N is a flying lead (through wire), not a screw terminal; 1/L and N supply the device.",
-    "terminals": [
-      {
-        "id": "1/L",
-        "side": "top",
-        "role": "in",
-        "conductor": "L1"
+    "note": "Device models SPCB-01VENEU to SPCB-04VENEU by pole count; order numbers are the shop SKUs (EAN). 1CB and 3CB: N is a flying lead, not a screw terminal; 1/L and N supply the device. 2CB and 4CB: the last pole (3/N-4, 7/N-8) is the switched neutral; 1/L and that N supply the device.",
+    "series": {
+      "poles": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "curves": [
+        "C"
+      ],
+      "ratings": [
+        10,
+        16,
+        32,
+        63
+      ],
+      "widthByPoles": {
+        "1": 2,
+        "2": 3,
+        "3": 4,
+        "4": 5
       },
-      {
-        "id": "N",
-        "side": "top",
-        "role": "in",
-        "conductor": "N"
+      "terminalsByPoles": {
+        "1": [
+          {
+            "id": "1/L",
+            "side": "top",
+            "role": "in",
+            "conductor": "L1"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "LAN",
+            "side": "top",
+            "role": "bus"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "2": [
+          {
+            "id": "1/L",
+            "side": "top",
+            "role": "in",
+            "conductor": "L1"
+          },
+          {
+            "id": "3/N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "LAN",
+            "side": "top",
+            "role": "bus"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out",
+            "conductor": "N"
+          }
+        ],
+        "3": [
+          {
+            "id": "1/L",
+            "side": "top",
+            "role": "in",
+            "conductor": "L1"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "conductor": "L2"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "conductor": "L3"
+          },
+          {
+            "id": "N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "LAN",
+            "side": "top",
+            "role": "bus"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          }
+        ],
+        "4": [
+          {
+            "id": "1/L",
+            "side": "top",
+            "role": "in",
+            "conductor": "L1"
+          },
+          {
+            "id": "3",
+            "side": "top",
+            "role": "in",
+            "conductor": "L2"
+          },
+          {
+            "id": "5",
+            "side": "top",
+            "role": "in",
+            "conductor": "L3"
+          },
+          {
+            "id": "7/N",
+            "side": "top",
+            "role": "in",
+            "conductor": "N"
+          },
+          {
+            "id": "LAN",
+            "side": "top",
+            "role": "bus"
+          },
+          {
+            "id": "2",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "4",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "6",
+            "side": "bottom",
+            "role": "out"
+          },
+          {
+            "id": "8",
+            "side": "bottom",
+            "role": "out",
+            "conductor": "N"
+          }
+        ]
       },
-      {
-        "id": "LAN",
-        "side": "top",
-        "role": "bus"
-      },
-      {
-        "id": "2",
-        "side": "bottom",
-        "role": "out"
+      "modelPattern": "Pro {poles}CB C{rating}",
+      "orderNos": {
+        "1-C-10": "FG3800238073923",
+        "1-C-16": "FG3800238073930",
+        "1-C-32": "FG3800238073954",
+        "1-C-63": "FG3800238073978",
+        "2-C-10": "FG3800238073985",
+        "2-C-16": "FG3800238073992",
+        "2-C-32": "FG3800238074012",
+        "2-C-63": "FG3800238074036",
+        "3-C-10": "FG3800238074043",
+        "3-C-16": "FG3800238074050",
+        "3-C-32": "FG3800238074074",
+        "3-C-63": "FG3800238074098",
+        "4-C-10": "FG3800238074104",
+        "4-C-16": "FG3800238074111",
+        "4-C-32": "FG3800238074135",
+        "4-C-63": "FG3800238074159"
       }
-    ]
-  },
-  {
-    "id": "shelly-pro-1cb-c16",
-    "type": "mcb",
-    "brand": "Shelly",
-    "model": "Pro 1CB C16",
-    "orderNo": "FG3800238073930",
-    "poles": 1,
-    "curve": "C",
-    "width": 2,
-    "rating": 16,
-    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
-    "note": "Device model SPCB-01VENEU; orderNo is the shop SKU (EAN 3800238073930). N is a flying lead (through wire), not a screw terminal; 1/L and N supply the device.",
-    "terminals": [
-      {
-        "id": "1/L",
-        "side": "top",
-        "role": "in",
-        "conductor": "L1"
-      },
-      {
-        "id": "N",
-        "side": "top",
-        "role": "in",
-        "conductor": "N"
-      },
-      {
-        "id": "LAN",
-        "side": "top",
-        "role": "bus"
-      },
-      {
-        "id": "2",
-        "side": "bottom",
-        "role": "out"
-      }
-    ]
-  },
-  {
-    "id": "shelly-pro-1cb-c32",
-    "type": "mcb",
-    "brand": "Shelly",
-    "model": "Pro 1CB C32",
-    "orderNo": "FG3800238073954",
-    "poles": 1,
-    "curve": "C",
-    "width": 2,
-    "rating": 32,
-    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
-    "note": "Device model SPCB-01VENEU; orderNo is the shop SKU (EAN 3800238073954). N is a flying lead (through wire), not a screw terminal; 1/L and N supply the device.",
-    "terminals": [
-      {
-        "id": "1/L",
-        "side": "top",
-        "role": "in",
-        "conductor": "L1"
-      },
-      {
-        "id": "N",
-        "side": "top",
-        "role": "in",
-        "conductor": "N"
-      },
-      {
-        "id": "LAN",
-        "side": "top",
-        "role": "bus"
-      },
-      {
-        "id": "2",
-        "side": "bottom",
-        "role": "out"
-      }
-    ]
-  },
-  {
-    "id": "shelly-pro-1cb-c63",
-    "type": "mcb",
-    "brand": "Shelly",
-    "model": "Pro 1CB C63",
-    "orderNo": "FG3800238073978",
-    "poles": 1,
-    "curve": "C",
-    "width": 2,
-    "rating": 63,
-    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
-    "note": "Device model SPCB-01VENEU; orderNo is the shop SKU (EAN 3800238073978). N is a flying lead (through wire), not a screw terminal; 1/L and N supply the device.",
-    "terminals": [
-      {
-        "id": "1/L",
-        "side": "top",
-        "role": "in",
-        "conductor": "L1"
-      },
-      {
-        "id": "N",
-        "side": "top",
-        "role": "in",
-        "conductor": "N"
-      },
-      {
-        "id": "LAN",
-        "side": "top",
-        "role": "bus"
-      },
-      {
-        "id": "2",
-        "side": "bottom",
-        "role": "out"
-      }
-    ]
-  },
-  {
-    "id": "shelly-pro-2cb-c10",
-    "type": "mcb",
-    "brand": "Shelly",
-    "model": "Pro 2CB C10",
-    "orderNo": "FG3800238073985",
-    "poles": 2,
-    "curve": "C",
-    "width": 3,
-    "rating": 10,
-    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
-    "note": "Device model SPCB-02VENEU; orderNo is the shop SKU (EAN 3800238073985). 1/L and 3/N supply the device; 3/N-4 is the switched neutral pole.",
-    "terminals": [
-      {
-        "id": "1/L",
-        "side": "top",
-        "role": "in",
-        "conductor": "L1"
-      },
-      {
-        "id": "3/N",
-        "side": "top",
-        "role": "in",
-        "conductor": "N"
-      },
-      {
-        "id": "LAN",
-        "side": "top",
-        "role": "bus"
-      },
-      {
-        "id": "2",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "4",
-        "side": "bottom",
-        "role": "out",
-        "conductor": "N"
-      }
-    ]
-  },
-  {
-    "id": "shelly-pro-2cb-c16",
-    "type": "mcb",
-    "brand": "Shelly",
-    "model": "Pro 2CB C16",
-    "orderNo": "FG3800238073992",
-    "poles": 2,
-    "curve": "C",
-    "width": 3,
-    "rating": 16,
-    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
-    "note": "Device model SPCB-02VENEU; orderNo is the shop SKU (EAN 3800238073992). 1/L and 3/N supply the device; 3/N-4 is the switched neutral pole.",
-    "terminals": [
-      {
-        "id": "1/L",
-        "side": "top",
-        "role": "in",
-        "conductor": "L1"
-      },
-      {
-        "id": "3/N",
-        "side": "top",
-        "role": "in",
-        "conductor": "N"
-      },
-      {
-        "id": "LAN",
-        "side": "top",
-        "role": "bus"
-      },
-      {
-        "id": "2",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "4",
-        "side": "bottom",
-        "role": "out",
-        "conductor": "N"
-      }
-    ]
-  },
-  {
-    "id": "shelly-pro-2cb-c32",
-    "type": "mcb",
-    "brand": "Shelly",
-    "model": "Pro 2CB C32",
-    "orderNo": "FG3800238074012",
-    "poles": 2,
-    "curve": "C",
-    "width": 3,
-    "rating": 32,
-    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
-    "note": "Device model SPCB-02VENEU; orderNo is the shop SKU (EAN 3800238074012). 1/L and 3/N supply the device; 3/N-4 is the switched neutral pole.",
-    "terminals": [
-      {
-        "id": "1/L",
-        "side": "top",
-        "role": "in",
-        "conductor": "L1"
-      },
-      {
-        "id": "3/N",
-        "side": "top",
-        "role": "in",
-        "conductor": "N"
-      },
-      {
-        "id": "LAN",
-        "side": "top",
-        "role": "bus"
-      },
-      {
-        "id": "2",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "4",
-        "side": "bottom",
-        "role": "out",
-        "conductor": "N"
-      }
-    ]
-  },
-  {
-    "id": "shelly-pro-2cb-c63",
-    "type": "mcb",
-    "brand": "Shelly",
-    "model": "Pro 2CB C63",
-    "orderNo": "FG3800238074036",
-    "poles": 2,
-    "curve": "C",
-    "width": 3,
-    "rating": 63,
-    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
-    "note": "Device model SPCB-02VENEU; orderNo is the shop SKU (EAN 3800238074036). 1/L and 3/N supply the device; 3/N-4 is the switched neutral pole.",
-    "terminals": [
-      {
-        "id": "1/L",
-        "side": "top",
-        "role": "in",
-        "conductor": "L1"
-      },
-      {
-        "id": "3/N",
-        "side": "top",
-        "role": "in",
-        "conductor": "N"
-      },
-      {
-        "id": "LAN",
-        "side": "top",
-        "role": "bus"
-      },
-      {
-        "id": "2",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "4",
-        "side": "bottom",
-        "role": "out",
-        "conductor": "N"
-      }
-    ]
-  },
-  {
-    "id": "shelly-pro-3cb-c10",
-    "type": "mcb",
-    "brand": "Shelly",
-    "model": "Pro 3CB C10",
-    "orderNo": "FG3800238074043",
-    "poles": 3,
-    "curve": "C",
-    "width": 4,
-    "rating": 10,
-    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
-    "note": "Device model SPCB-03VENEU; orderNo is the shop SKU (EAN 3800238074043). N is a flying lead (through wire), not a screw terminal; 1/L and N supply the device.",
-    "terminals": [
-      {
-        "id": "1/L",
-        "side": "top",
-        "role": "in",
-        "conductor": "L1"
-      },
-      {
-        "id": "3",
-        "side": "top",
-        "role": "in",
-        "conductor": "L2"
-      },
-      {
-        "id": "5",
-        "side": "top",
-        "role": "in",
-        "conductor": "L3"
-      },
-      {
-        "id": "N",
-        "side": "top",
-        "role": "in",
-        "conductor": "N"
-      },
-      {
-        "id": "LAN",
-        "side": "top",
-        "role": "bus"
-      },
-      {
-        "id": "2",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "4",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "6",
-        "side": "bottom",
-        "role": "out"
-      }
-    ]
-  },
-  {
-    "id": "shelly-pro-3cb-c16",
-    "type": "mcb",
-    "brand": "Shelly",
-    "model": "Pro 3CB C16",
-    "orderNo": "FG3800238074050",
-    "poles": 3,
-    "curve": "C",
-    "width": 4,
-    "rating": 16,
-    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
-    "note": "Device model SPCB-03VENEU; orderNo is the shop SKU (EAN 3800238074050). N is a flying lead (through wire), not a screw terminal; 1/L and N supply the device.",
-    "terminals": [
-      {
-        "id": "1/L",
-        "side": "top",
-        "role": "in",
-        "conductor": "L1"
-      },
-      {
-        "id": "3",
-        "side": "top",
-        "role": "in",
-        "conductor": "L2"
-      },
-      {
-        "id": "5",
-        "side": "top",
-        "role": "in",
-        "conductor": "L3"
-      },
-      {
-        "id": "N",
-        "side": "top",
-        "role": "in",
-        "conductor": "N"
-      },
-      {
-        "id": "LAN",
-        "side": "top",
-        "role": "bus"
-      },
-      {
-        "id": "2",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "4",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "6",
-        "side": "bottom",
-        "role": "out"
-      }
-    ]
-  },
-  {
-    "id": "shelly-pro-3cb-c32",
-    "type": "mcb",
-    "brand": "Shelly",
-    "model": "Pro 3CB C32",
-    "orderNo": "FG3800238074074",
-    "poles": 3,
-    "curve": "C",
-    "width": 4,
-    "rating": 32,
-    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
-    "note": "Device model SPCB-03VENEU; orderNo is the shop SKU (EAN 3800238074074). N is a flying lead (through wire), not a screw terminal; 1/L and N supply the device.",
-    "terminals": [
-      {
-        "id": "1/L",
-        "side": "top",
-        "role": "in",
-        "conductor": "L1"
-      },
-      {
-        "id": "3",
-        "side": "top",
-        "role": "in",
-        "conductor": "L2"
-      },
-      {
-        "id": "5",
-        "side": "top",
-        "role": "in",
-        "conductor": "L3"
-      },
-      {
-        "id": "N",
-        "side": "top",
-        "role": "in",
-        "conductor": "N"
-      },
-      {
-        "id": "LAN",
-        "side": "top",
-        "role": "bus"
-      },
-      {
-        "id": "2",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "4",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "6",
-        "side": "bottom",
-        "role": "out"
-      }
-    ]
-  },
-  {
-    "id": "shelly-pro-3cb-c63",
-    "type": "mcb",
-    "brand": "Shelly",
-    "model": "Pro 3CB C63",
-    "orderNo": "FG3800238074098",
-    "poles": 3,
-    "curve": "C",
-    "width": 4,
-    "rating": 63,
-    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
-    "note": "Device model SPCB-03VENEU; orderNo is the shop SKU (EAN 3800238074098). N is a flying lead (through wire), not a screw terminal; 1/L and N supply the device.",
-    "terminals": [
-      {
-        "id": "1/L",
-        "side": "top",
-        "role": "in",
-        "conductor": "L1"
-      },
-      {
-        "id": "3",
-        "side": "top",
-        "role": "in",
-        "conductor": "L2"
-      },
-      {
-        "id": "5",
-        "side": "top",
-        "role": "in",
-        "conductor": "L3"
-      },
-      {
-        "id": "N",
-        "side": "top",
-        "role": "in",
-        "conductor": "N"
-      },
-      {
-        "id": "LAN",
-        "side": "top",
-        "role": "bus"
-      },
-      {
-        "id": "2",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "4",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "6",
-        "side": "bottom",
-        "role": "out"
-      }
-    ]
-  },
-  {
-    "id": "shelly-pro-4cb-c10",
-    "type": "mcb",
-    "brand": "Shelly",
-    "model": "Pro 4CB C10",
-    "orderNo": "FG3800238074104",
-    "poles": 4,
-    "curve": "C",
-    "width": 5,
-    "rating": 10,
-    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
-    "note": "Device model SPCB-04VENEU; orderNo is the shop SKU (EAN 3800238074104). 1/L and 7/N supply the device; 7/N-8 is the switched neutral pole.",
-    "terminals": [
-      {
-        "id": "1/L",
-        "side": "top",
-        "role": "in",
-        "conductor": "L1"
-      },
-      {
-        "id": "3",
-        "side": "top",
-        "role": "in",
-        "conductor": "L2"
-      },
-      {
-        "id": "5",
-        "side": "top",
-        "role": "in",
-        "conductor": "L3"
-      },
-      {
-        "id": "7/N",
-        "side": "top",
-        "role": "in",
-        "conductor": "N"
-      },
-      {
-        "id": "LAN",
-        "side": "top",
-        "role": "bus"
-      },
-      {
-        "id": "2",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "4",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "6",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "8",
-        "side": "bottom",
-        "role": "out",
-        "conductor": "N"
-      }
-    ]
-  },
-  {
-    "id": "shelly-pro-4cb-c16",
-    "type": "mcb",
-    "brand": "Shelly",
-    "model": "Pro 4CB C16",
-    "orderNo": "FG3800238074111",
-    "poles": 4,
-    "curve": "C",
-    "width": 5,
-    "rating": 16,
-    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
-    "note": "Device model SPCB-04VENEU; orderNo is the shop SKU (EAN 3800238074111). 1/L and 7/N supply the device; 7/N-8 is the switched neutral pole.",
-    "terminals": [
-      {
-        "id": "1/L",
-        "side": "top",
-        "role": "in",
-        "conductor": "L1"
-      },
-      {
-        "id": "3",
-        "side": "top",
-        "role": "in",
-        "conductor": "L2"
-      },
-      {
-        "id": "5",
-        "side": "top",
-        "role": "in",
-        "conductor": "L3"
-      },
-      {
-        "id": "7/N",
-        "side": "top",
-        "role": "in",
-        "conductor": "N"
-      },
-      {
-        "id": "LAN",
-        "side": "top",
-        "role": "bus"
-      },
-      {
-        "id": "2",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "4",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "6",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "8",
-        "side": "bottom",
-        "role": "out",
-        "conductor": "N"
-      }
-    ]
-  },
-  {
-    "id": "shelly-pro-4cb-c32",
-    "type": "mcb",
-    "brand": "Shelly",
-    "model": "Pro 4CB C32",
-    "orderNo": "FG3800238074135",
-    "poles": 4,
-    "curve": "C",
-    "width": 5,
-    "rating": 32,
-    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
-    "note": "Device model SPCB-04VENEU; orderNo is the shop SKU (EAN 3800238074135). 1/L and 7/N supply the device; 7/N-8 is the switched neutral pole.",
-    "terminals": [
-      {
-        "id": "1/L",
-        "side": "top",
-        "role": "in",
-        "conductor": "L1"
-      },
-      {
-        "id": "3",
-        "side": "top",
-        "role": "in",
-        "conductor": "L2"
-      },
-      {
-        "id": "5",
-        "side": "top",
-        "role": "in",
-        "conductor": "L3"
-      },
-      {
-        "id": "7/N",
-        "side": "top",
-        "role": "in",
-        "conductor": "N"
-      },
-      {
-        "id": "LAN",
-        "side": "top",
-        "role": "bus"
-      },
-      {
-        "id": "2",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "4",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "6",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "8",
-        "side": "bottom",
-        "role": "out",
-        "conductor": "N"
-      }
-    ]
-  },
-  {
-    "id": "shelly-pro-4cb-c63",
-    "type": "mcb",
-    "brand": "Shelly",
-    "model": "Pro 4CB C63",
-    "orderNo": "FG3800238074159",
-    "poles": 4,
-    "curve": "C",
-    "width": 5,
-    "rating": 63,
-    "datasheet": "https://kb.shelly.cloud/knowledge-base/shelly-pro-cbs",
-    "note": "Device model SPCB-04VENEU; orderNo is the shop SKU (EAN 3800238074159). 1/L and 7/N supply the device; 7/N-8 is the switched neutral pole.",
-    "terminals": [
-      {
-        "id": "1/L",
-        "side": "top",
-        "role": "in",
-        "conductor": "L1"
-      },
-      {
-        "id": "3",
-        "side": "top",
-        "role": "in",
-        "conductor": "L2"
-      },
-      {
-        "id": "5",
-        "side": "top",
-        "role": "in",
-        "conductor": "L3"
-      },
-      {
-        "id": "7/N",
-        "side": "top",
-        "role": "in",
-        "conductor": "N"
-      },
-      {
-        "id": "LAN",
-        "side": "top",
-        "role": "bus"
-      },
-      {
-        "id": "2",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "4",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "6",
-        "side": "bottom",
-        "role": "out"
-      },
-      {
-        "id": "8",
-        "side": "bottom",
-        "role": "out",
-        "conductor": "N"
-      }
-    ]
+    }
   },
   {
     "id": "shelly-1-gen4",

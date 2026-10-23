@@ -178,7 +178,8 @@
       "serial": "Número de serie",
       "entity": "Entidad de Home Assistant",
       "entityHint": "P. ej. el sensor de potencia de este circuito. Se muestra en los detalles, con enlace si la dirección de Home Assistant está definida.",
-      "orderNo": "Referencia"
+      "orderNo": "Referencia",
+      "breaking": "Poder de corte"
     },
     "place": "Fila {row}, n.º {pos} desde la izquierda",
     "showOnPlan": "En el plano",

@@ -178,7 +178,8 @@
       "serial": "Serial number",
       "entity": "Home Assistant entity",
       "entityHint": "E.g. the power sensor of this circuit. Shown in the details, linked when the Home Assistant address is set.",
-      "orderNo": "Order number"
+      "orderNo": "Order number",
+      "breaking": "Breaking capacity"
     },
     "place": "Row {row}, #{pos} from the left",
     "showOnPlan": "On the plan",

@@ -19,7 +19,7 @@ import MarkdownTextarea from './MarkdownTextarea.vue'
 import NumberInput from './NumberInput.vue'
 import SmartForm from './SmartForm.vue'
 import TerminalsForm from './TerminalsForm.vue'
-import { applyCatalog, catalogEntry, catalogGroups } from '@/domain/catalog'
+import { applyCatalog, applySeries, catalogEntry, catalogGroups } from '@/domain/catalog'
 import { buildTerminalIndex, effectiveUpstream, feedGroups } from '@/domain/terminals'
 import { POSITION_OFF } from '@/domain/model'
 
@@ -29,6 +29,15 @@ const { d } = useDraft()
 const device = computed(() => d.value.devices.find((x) => x.id === props.id)!)
 // picking a model copies its data; "generic" only forgets which entry the values came from
 const models = computed(() => catalogGroups(device.value.type))
+// a series offers only its own values; changing one re-derives model name, width and terminals
+const series = computed(() => catalogEntry(device.value.catalog)?.series)
+watch(
+  () => [device.value.poles, device.value.curve, device.value.rating, device.value.leakage, device.value.rcdClass],
+  () => {
+    if (series.value) applySeries(device.value, series.value)
+  },
+)
+const POLE_LABELS: Record<number, string> = { 1: '1P', 2: '1P+N / 2P', 3: '3P', 4: '3P+N / 4P' }
 function pickModel(v: unknown) {
   const e = catalogEntry(v as string)
   if (e) applyCatalog(device.value, e)
@@ -131,13 +140,21 @@ function circuit() {
     <section class="space-y-3">
       <h3 class="section-title">{{ t('editor.panel.section.specs') }}</h3>
       <div class="grid grid-cols-2 gap-3">
-        <FormRow :label="t('device.field.rating')"><NumberInput v-model="device.rating" optional suffix="A" /></FormRow>
+        <FormRow :label="t('device.field.rating')">
+          <Select v-if="series?.ratings" :model-value="String(device.rating)" @update:model-value="(v) => (device.rating = Number(v))">
+            <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem v-for="r in series.ratings" :key="r" :value="String(r)">{{ r }} A</SelectItem>
+            </SelectContent>
+          </Select>
+          <NumberInput v-else v-model="device.rating" optional suffix="A" />
+        </FormRow>
         <FormRow v-if="hasCurve" :label="t('editor.panel.curve')">
           <Select :model-value="device.curve ?? '__'" @update:model-value="(v) => (device.curve = v === '__' ? undefined : (v as Device['curve']))">
             <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="__">—</SelectItem>
-              <SelectItem v-for="c in ['B', 'C', 'D', 'K', 'Z']" :key="c" :value="c">{{ c }}</SelectItem>
+              <SelectItem v-if="!series?.curves" value="__">—</SelectItem>
+              <SelectItem v-for="c in series?.curves ?? ['B', 'C', 'D', 'K', 'Z']" :key="c" :value="c">{{ c }}</SelectItem>
             </SelectContent>
           </Select>
         </FormRow>
@@ -145,14 +162,12 @@ function circuit() {
           <Select :model-value="String(device.poles)" @update:model-value="(v) => (device.poles = Number(v))">
             <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="1">1P</SelectItem>
-              <SelectItem value="2">1P+N / 2P</SelectItem>
-              <SelectItem value="3">3P</SelectItem>
-              <SelectItem value="4">3P+N / 4P</SelectItem>
+              <SelectItem v-for="p in series?.poles ?? [1, 2, 3, 4]" :key="p" :value="String(p)">{{ POLE_LABELS[p] }}</SelectItem>
             </SelectContent>
           </Select>
         </FormRow>
         <FormRow :label="t('editor.panel.width')"><NumberInput v-model="device.width" optional :max="12" :placeholder="t('editor.auto')" /></FormRow>
+        <FormRow v-if="hasCurve" :label="t('device.field.breaking')"><NumberInput v-model="device.breaking" optional suffix="kA" /></FormRow>
         <FormRow v-if="device.type === 'distribution-block'" :label="t('editor.panel.color')">
           <Select :model-value="device.color ?? '__'" @update:model-value="(v) => (device.color = v === '__' ? undefined : (v as string))">
             <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
@@ -163,13 +178,21 @@ function circuit() {
           </Select>
         </FormRow>
         <template v-if="isRcd">
-          <FormRow :label="t('device.field.leakage')"><NumberInput v-model="device.leakage" optional suffix="mA" /></FormRow>
+          <FormRow :label="t('device.field.leakage')">
+            <Select v-if="series?.leakages" :model-value="String(device.leakage)" @update:model-value="(v) => (device.leakage = Number(v))">
+              <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem v-for="l in series.leakages" :key="l" :value="String(l)">{{ l }} mA</SelectItem>
+              </SelectContent>
+            </Select>
+            <NumberInput v-else v-model="device.leakage" optional suffix="mA" />
+          </FormRow>
           <FormRow :label="t('editor.panel.rcdClass')">
             <Select :model-value="device.rcdClass ?? '__'" @update:model-value="(v) => (device.rcdClass = v === '__' ? undefined : (v as Device['rcdClass']))">
               <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="__">—</SelectItem>
-                <SelectItem v-for="c in ['AC', 'A', 'F', 'B']" :key="c" :value="c">{{ c }}</SelectItem>
+                <SelectItem v-if="!series?.rcdClasses" value="__">—</SelectItem>
+                <SelectItem v-for="c in series?.rcdClasses ?? ['AC', 'A', 'F', 'B']" :key="c" :value="c">{{ c }}</SelectItem>
               </SelectContent>
             </Select>
           </FormRow>

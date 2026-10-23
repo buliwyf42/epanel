@@ -178,7 +178,8 @@
       "serial": "Seriennummer",
       "entity": "Home-Assistant-Entität",
       "entityHint": "Z. B. der Leistungssensor dieses Stromkreises. Steht in den Details, mit Link, sobald die Home-Assistant-Adresse gesetzt ist.",
-      "orderNo": "Bestellnummer"
+      "orderNo": "Bestellnummer",
+      "breaking": "Schaltvermögen"
     },
     "place": "Reihe {row}, Nr. {pos} von links",
     "showOnPlan": "Im Plan",
