@@ -1,6 +1,7 @@
 // Device catalog: real products with the maker's data and terminal marks. Picking one copies its values onto the
 // device, so a panel file stays complete without the catalog; `device.catalog` only remembers where they came from.
-// One file per maker in src/catalog/. Add an entry only with terminals the maker documents, and give the source as `datasheet`.
+// One file per maker in src/catalog/. Add an entry only with terminals the maker documents, and give the source as `datasheet`;
+// discontinued devices without any maker document may stay, but then without terminals.
 // The file is checked against the schema in __tests__/catalog.test.ts, not at runtime: zod stays out of the viewer.
 import type { Device, DeviceType, Terminal } from './model'
 

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "condor-c-fi-62-40-030",
+    "type": "rcd",
+    "brand": "Condor",
+    "model": "C-FI 62.40.030",
+    "poles": 4,
+    "width": 4,
+    "rating": 40,
+    "leakage": 30,
+    "note": "Old 4-pole RCCB, device print 'Condor C-FI 62 FI-Schutzschalter', 40 A / 30 mA. No manufacturer datasheet, catalogue or order number found (2026-10-23); only second-hand listings (eBay, picclick), which are not a reliable source. Residual-current type (AC or A) NOT established: listings show a variant 'C-FI 62A' with a suffix A, which suggests the plain 'C-FI 62' may be type AC, but that is an inference, not a source - check the symbol on the device (sine only = AC; sine plus pulsating = A). rcdClass therefore omitted. Width 4 TE and terminal marks 1 3 5 N / 2 4 6 N with N on the right are ASSUMPTIONS (typical 4-pole RCCB), verify on the device. Sources: device print; https://picclick.de/Condor-C-FI-6240030-Schutzschalter-Schalter-40-003-A-303656399110.html and https://picclick.de/Condor-FI-Schutzschalter-C-FI-62A-40-03-254012131247.html (second-hand listings, model name and variant 'C-FI 62A' only)."
+  }
+]

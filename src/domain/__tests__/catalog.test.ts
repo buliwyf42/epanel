@@ -16,7 +16,7 @@ const Entry = z.strictObject({
   curve: z.enum(['B', 'C', 'D', 'K', 'Z']).optional(),
   leakage: z.number().positive().optional(),
   rcdClass: z.enum(['AC', 'A', 'F', 'B']).optional(),
-  datasheet: z.string().url(),
+  datasheet: z.string().url().optional(),
   note: z.string().optional(),
   breaking: z.number().positive().optional(),
   terminals: z.array(Terminal).optional(),
@@ -45,6 +45,8 @@ describe('device catalog', () => {
         const ids = ts.map((t) => t.id)
         expect(new Set(ids).size, e.id).toBe(ids.length)
       }
+      // terminals only from a maker document: no datasheet, no terminals
+      if (!e.datasheet) expect(e.terminals ?? e.series?.terminalsByPoles, e.id).toBeUndefined()
       // a fixed entry names its poles, a series offers them
       expect(e.poles ?? e.series?.poles, e.id).toBeTruthy()
     }
@@ -52,9 +54,9 @@ describe('device catalog', () => {
   })
 
   it('loads every maker file and groups a type by maker', () => {
-    expect(new Set(CATALOG.map((e) => e.brand))).toEqual(new Set(['ABB', 'DEHN', 'Doepke', 'ETI', 'Fronius', 'Hager', 'Pollmann', 'Shelly']))
+    expect(new Set(CATALOG.map((e) => e.brand))).toEqual(new Set(['ABB', 'Condor', 'DEHN', 'Doepke', 'ETI', 'Fronius', 'Hager', 'Kopp', 'Pollmann', 'Shelly', 'Siemens']))
     const mcb = catalogGroups('mcb')
-    expect(mcb.map((g) => g.brand)).toEqual(['ABB', 'Doepke', 'ETI', 'Hager', 'Shelly'])
+    expect(mcb.map((g) => g.brand)).toEqual(['ABB', 'Doepke', 'ETI', 'Hager', 'Kopp', 'Shelly', 'Siemens'])
     expect(mcb.find((g) => g.brand === 'Shelly')!.entries.map((e) => e.model)).toEqual(['Pro CB'])
   })
 
@@ -94,5 +96,6 @@ describe('device catalog', () => {
     expect(fit('doepke-dls-6h', { poles: 3, curve: 'C', rating: 25 })).toEqual({ model: 'DLS 6h C25-3', orderNo: '09914295', width: 3 })
     expect(fit('abb-s200', { poles: 1, curve: 'B', rating: 16 })).toEqual({ model: 'S201-B16', orderNo: '2CDS251001R1165', width: 1 })
     expect(fit('hager-mbn', { poles: 1, curve: 'B', rating: 16 })).toEqual({ model: 'MBN116', orderNo: 'MBN116', width: 1 })
+    expect(fit('siemens-5sl6', { poles: 3, curve: 'B', rating: 16 })).toEqual({ model: '5SL6316-6', orderNo: '5SL6316-6', width: 3 })
   })
 })

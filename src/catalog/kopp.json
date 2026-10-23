@@ -1,0 +1,14 @@
+[
+  {
+    "id": "kopp-ls68-b16",
+    "type": "mcb",
+    "brand": "Kopp",
+    "model": "LS68 B16",
+    "poles": 1,
+    "width": 1,
+    "rating": 16,
+    "curve": "B",
+    "breaking": 6,
+    "note": "Old Kopp MCB (Heinrich Kopp GmbH), out of production. No manufacturer datasheet or order number found (searched Kopp website, catalogues, dealers on 2026-10-23); only a forum thread names it 'Kopp Safemat LS68 B16'. Data from the device print 'Kopp LS68 B16 ~230/400V 6000 3': B16, 230/400 V AC, rated short-circuit capacity Icn 6000 A (= 6 kA) and energy limiting class 3, as marked per EN 60898-1. Width 1 TE inferred from 1 pole (verify on the device). Terminal numbers 1 (top) / 2 (bottom) are an ASSUMPTION following the usual EN 60898 marking, not confirmed on this device; clamp size unknown. Sources: device print; https://forum.electronicwerkstatt.de/phpBB/Elektroinstallation/leitungsschutzschalter-t27544f17_bs0.html (forum, names the device only)."
+  }
+]
