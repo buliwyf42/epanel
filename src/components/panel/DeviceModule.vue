@@ -228,9 +228,11 @@ const busColor = computed(() => {
     <template v-else-if="t === 'distribution-block'">
       <rect x="1" y="34" :width="W - 2" :height="HEIGHT - 68" rx="4" :fill="blockFill" stroke="#334" stroke-opacity="0.45" />
       <g v-for="(h, i) in blockHoles" :key="'k' + i">
+        <!-- the same screw as on the other devices: slot, live dot when energised; a linked clamp gets a yellow rim -->
         <circle :cx="h.x" :cy="h.y" :r="h.r + 1.5" fill="#1f2226" opacity="0.55" />
-        <circle :cx="h.x" :cy="h.y" :r="h.r" fill="url(#screw)" stroke="#6b6b66" stroke-width="0.6" />
-        <circle v-if="h.linked" :cx="h.x" :cy="h.y" r="1.6" fill="#f5c542" />
+        <circle :cx="h.x" :cy="h.y" :r="h.r" fill="url(#screw)" :stroke="h.linked ? '#f5c542' : '#6b6b66'" :stroke-width="h.linked ? 1.4 : 0.6" />
+        <line :x1="h.x - h.r * 0.7" :y1="h.y" :x2="h.x + h.r * 0.7" :y2="h.y" stroke="#55554f" :stroke-width="Math.max(1, h.r / 4)" />
+        <circle v-if="energized" :cx="h.x" :cy="h.y" :r="h.r * 0.4" fill="var(--live)" class="live-dot" />
       </g>
       <text v-if="blockLabel" :x="W / 2" :y="HEIGHT - 40" text-anchor="middle" class="busl" :style="{ fill: blockDark ? '#f4f4f0' : '#1b1b1b' }">{{ blockLabel }}</text>
     </template>
