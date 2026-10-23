@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useLocalStorage } from '@vueuse/core'
 import { Printer, TriangleAlert } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
@@ -11,15 +12,16 @@ import { printPage } from '@/platform'
 import { useData } from '@/stores/data'
 
 const data = useData()
-const { t, tx } = useText()
+const { t, tx, locale } = useText()
 const withKey = ref(true)
 const perDeviceQr = ref(false)
 const showLabels = ref(true)
 const showTerminalPlan = ref(false)
-// millimetres; one DIN module is 17.5 mm
-const MODULE_MM = 17.5
+// millimetres; DIN 43880 puts a module at 17.5 mm, many enclosures have an 18 mm pitch. Over ten modules the
+// difference is 5 mm, so the strip would not line up: the pitch is a choice, remembered per device like the view mode
+const moduleMm = useLocalStorage('labels-module-mm', 17.5)
 const labelHeight = ref(14)
-// an 18-module row is 315 mm, wider than A4 even in landscape; 10 modules (175 mm) fit the 190 mm
+// an 18-module row is 315 mm, wider than A4 even in landscape; 10 modules (175 mm, 180 mm at 18 mm pitch) fit the 190 mm
 // printable width of portrait A4 with 10 mm margins, so rows are cut into pieces at device boundaries
 const PIECE_MODULES = 10
 
@@ -60,6 +62,12 @@ function print() {
   void printPage()
 }
 
+// the strip names the circuit: an entered label, else its purpose — a label that only repeats the id says nothing
+function stripText(d: { id: string; label?: Parameters<typeof tx>[0]; circuit?: { purpose?: Parameters<typeof tx>[0] } }) {
+  const label = tx(d.label)
+  return label && label !== d.id ? label : tx(d.circuit?.purpose)
+}
+
 function rating(id: string) {
   const d = data.graph?.byId.get(id)
   if (!d?.rating) return ''
@@ -79,6 +87,14 @@ function rating(id: string) {
         <label class="flex items-center gap-2 text-sm"><Switch v-model="perDeviceQr" /> {{ t('labels.perDevice') }}</label>
         <label v-if="terminalPlan.length" class="flex items-center gap-2 text-sm"><Switch v-model="showTerminalPlan" /> {{ t('labels.terminalPlan') }}</label>
         <label class="flex items-center gap-2 text-sm">
+          {{ t('labels.moduleWidth') }}
+          <select v-model.number="moduleMm" class="rounded-md border bg-transparent px-2 py-1 text-sm">
+            <option :value="17.5">{{ (17.5).toLocaleString(locale) }}</option>
+            <option :value="18">18</option>
+          </select>
+          {{ t('units.mm') }}
+        </label>
+        <label class="flex items-center gap-2 text-sm">
           {{ t('labels.height') }}
           <input v-model.number="labelHeight" type="number" min="8" max="30" class="w-16 rounded-md border bg-transparent px-2 py-1 text-sm" />
           {{ t('units.mm') }}
@@ -87,7 +103,7 @@ function rating(id: string) {
         <Button data-tour="labels-print" @click="print"><Printer /> {{ t('labels.print') }}</Button>
       </div>
       <p v-if="noBase" class="mt-3 flex gap-2 rounded-xl bg-warn/15 p-3 text-sm"><TriangleAlert class="size-4 shrink-0 text-warn" />{{ t('qr.noPublicUrl') }}</p>
-      <p class="mt-3 text-xs text-muted-foreground">{{ t('labels.printHint') }}</p>
+      <p class="mt-3 text-xs text-muted-foreground">{{ t('labels.printHint', { mm: moduleMm.toLocaleString(locale) }) }}</p>
     </div>
 
     <div class="print-area mt-6 space-y-8">
@@ -112,11 +128,11 @@ function rating(id: string) {
                 v-for="item in piece"
                 :key="item.device?.id ?? `b${item.start}`"
                 class="flex shrink-0 flex-col items-center justify-center overflow-hidden border-[0.25mm] border-black/70 px-[0.6mm] text-center"
-                :style="{ width: `${item.width * MODULE_MM}mm`, height: `${labelHeight}mm` }"
+                :style="{ width: `${item.width * moduleMm}mm`, height: `${labelHeight}mm` }"
               >
                 <template v-if="item.device">
                   <div class="font-mono text-[2.8mm] leading-none font-bold">{{ item.device.id }}</div>
-                  <div class="mt-[0.5mm] line-clamp-2 text-[1.9mm] leading-[1.1]">{{ tx(item.device.label) }}</div>
+                  <div class="mt-[0.5mm] line-clamp-2 text-[1.9mm] leading-[1.1]">{{ stripText(item.device) }}</div>
                   <div class="font-mono text-[1.8mm] leading-none text-neutral-600">{{ rating(item.device.id) }}</div>
                 </template>
               </div>
