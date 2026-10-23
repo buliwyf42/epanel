@@ -3,7 +3,7 @@
 // One file per maker in src/catalog/. Add an entry only with terminals the maker documents, and give the source as `datasheet`;
 // discontinued devices without any maker document may stay, but then without terminals.
 // The file is checked against the schema in __tests__/catalog.test.ts, not at runtime: zod stays out of the viewer.
-import type { Device, DeviceType, Terminal } from './model'
+import type { BUS_SYSTEMS, Device, DeviceType, Terminal } from './model'
 
 // a product range whose variants differ only in values the device form already has: poles, curve, rating, leakage,
 // class. The form offers just these values; model name, width, terminals and order number follow from the choice
@@ -42,6 +42,8 @@ export interface CatalogEntry {
   note?: string
   terminals?: Terminal[]
   series?: CatalogSeries
+  // the bus a smart device speaks; without it the app assumes KNX and asks for a bus power supply
+  bus?: (typeof BUS_SYSTEMS)[number]
 }
 
 const files = import.meta.glob<CatalogEntry[]>('../catalog/*.json', { eager: true, import: 'default' })
@@ -125,6 +127,7 @@ export function applyCatalog(d: Device, e: CatalogEntry) {
   if (e.leakage !== undefined) d.leakage = e.leakage
   if (e.rcdClass !== undefined) d.rcdClass = e.rcdClass
   if (e.breaking !== undefined) d.breaking = e.breaking
+  if (e.bus) d.smart = { channels: [], ...d.smart, system: e.bus }
   if (e.terminals) d.terminals = mergeTerminals(d.terminals, e.terminals)
   if (e.series) applySeries(d, e.series)
 }

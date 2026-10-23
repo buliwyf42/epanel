@@ -705,7 +705,8 @@
       "other": "Otro bus",
       "zwave": "Z-Wave",
       "matter": "Matter / Thread",
-      "wirenboard": "Wiren Board"
+      "wirenboard": "Wiren Board",
+      "wifi": "Wi-Fi/LAN"
     },
     "fn": {
       "switch": "Encendido/apagado",

@@ -70,7 +70,8 @@ export function blockColor(d: Pick<Device, 'color' | 'terminals'>): string | und
   return cs.size === 1 ? CONDUCTOR_COLOR[[...cs][0]!] : undefined
 }
 
-export const BUS_SYSTEMS =['knx', 'dali', 'modbus', 'zigbee', 'zwave', 'matter', 'wirenboard', 'other'] as const
+// wifi: devices on the home network (Shelly and the like) — no bus power supply, no bus line
+export const BUS_SYSTEMS =['knx', 'dali', 'modbus', 'zigbee', 'zwave', 'matter', 'wirenboard', 'wifi', 'other'] as const
 export const CHANNEL_FUNCTIONS = ['switch', 'dimmer', 'blind', 'heating', 'hvac', 'input', 'other'] as const
 
 export const OPENING_KINDS = ['door', 'window'] as const

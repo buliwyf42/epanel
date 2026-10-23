@@ -47,7 +47,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-pro-1pm",
@@ -97,7 +98,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-pro-2",
@@ -157,7 +159,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-pro-2pm",
@@ -217,7 +220,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-pro-3",
@@ -292,7 +296,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-pro-4pm",
@@ -362,7 +367,8 @@
         "side": "bottom",
         "role": "bus"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-pro-4pm-v1",
@@ -447,7 +453,8 @@
         "side": "bottom",
         "role": "bus"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-pro-dual-cover-pm",
@@ -517,7 +524,8 @@
         "side": "bottom",
         "role": "bus"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-pro-dimmer-1pm",
@@ -567,7 +575,8 @@
         "side": "bottom",
         "role": "bus"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-pro-dimmer-2pm",
@@ -632,7 +641,8 @@
         "side": "bottom",
         "role": "bus"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-pro-dimmer-0-1-10v-pm",
@@ -692,7 +702,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-pro-rgbww-pm",
@@ -766,7 +777,8 @@
         "role": "in"
       }
     ],
-    "poles": 1
+    "poles": 1,
+    "bus": "wifi"
   },
   {
     "id": "shelly-pro-3em",
@@ -824,7 +836,8 @@
         "side": "bottom",
         "role": "bus"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-pro-3em-400",
@@ -882,7 +895,8 @@
         "side": "bottom",
         "role": "bus"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-pro-3em-3ct63",
@@ -940,7 +954,8 @@
         "side": "bottom",
         "role": "bus"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-pro-em-50",
@@ -990,7 +1005,8 @@
         "side": "bottom",
         "role": "in"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-pro-3em-switch-add-on",
@@ -1013,7 +1029,8 @@
         "side": "top",
         "role": "in"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-lan-switch",
@@ -1302,7 +1319,8 @@
         "4-C-32": "FG3800238074135",
         "4-C-63": "FG3800238074159"
       }
-    }
+    },
+    "bus": "wifi"
   },
   {
     "id": "shelly-1-gen4",
@@ -1346,7 +1364,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-1pm-gen4",
@@ -1396,7 +1415,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-2pm-gen4",
@@ -1445,7 +1465,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-1l-gen4",
@@ -1482,7 +1503,8 @@
         "side": "top",
         "role": "bus"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-2l-gen4",
@@ -1524,7 +1546,8 @@
         "side": "top",
         "role": "bus"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-i4-gen4",
@@ -1572,7 +1595,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-dimmer-gen4",
@@ -1621,7 +1645,8 @@
         "side": "top",
         "role": "bus"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-dimmer-0-1-10v-pm-gen4",
@@ -1670,7 +1695,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-em-gen4",
@@ -1714,7 +1740,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-1-mini-gen4",
@@ -1753,7 +1780,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-1pm-mini-gen4",
@@ -1787,7 +1815,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-em-mini-gen4",
@@ -1821,7 +1850,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-1-gen3",
@@ -1865,7 +1895,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-1pm-gen3",
@@ -1915,7 +1946,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-2pm-gen3",
@@ -1964,7 +1996,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-shutter-gen3",
@@ -2013,7 +2046,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-1l-gen3",
@@ -2050,7 +2084,8 @@
         "side": "top",
         "role": "bus"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-2l-gen3",
@@ -2092,7 +2127,8 @@
         "side": "top",
         "role": "bus"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-i4-gen3",
@@ -2140,7 +2176,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-dimmer-gen3",
@@ -2188,7 +2225,8 @@
         "side": "top",
         "role": "bus"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-dimmer-0-1-10v-pm-gen3",
@@ -2237,7 +2275,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-dali-dimmer-gen3",
@@ -2280,7 +2319,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-em-gen3",
@@ -2324,7 +2364,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-1-mini-gen3",
@@ -2363,7 +2404,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-1pm-mini-gen3",
@@ -2397,7 +2439,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-pm-mini-gen3",
@@ -2431,7 +2474,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-plus-1",
@@ -2475,7 +2519,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-plus-1pm",
@@ -2525,7 +2570,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-plus-2pm",
@@ -2574,7 +2620,8 @@
         "side": "top",
         "role": "bus"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-plus-i4",
@@ -2622,7 +2669,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-plus-i4dc",
@@ -2669,7 +2717,8 @@
         "side": "top",
         "role": "in"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-plus-0-10v-dimmer",
@@ -2712,7 +2761,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-plus-rgbw-pm",
@@ -2775,7 +2825,8 @@
         "side": "top",
         "role": "in"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-plus-uni",
@@ -2897,7 +2948,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-plus-1pm-mini",
@@ -2931,7 +2983,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-plus-pm-mini",
@@ -2965,7 +3018,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-plus-1-ul",
@@ -3009,7 +3063,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-plus-1pm-ul",
@@ -3059,7 +3114,8 @@
         "role": "in",
         "conductor": "N"
       }
-    ]
+    ],
+    "bus": "wifi"
   },
   {
     "id": "shelly-plus-2pm-ul",
@@ -3108,6 +3164,7 @@
         "side": "top",
         "role": "bus"
       }
-    ]
+    ],
+    "bus": "wifi"
   }
 ]

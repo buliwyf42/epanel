@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { applyCatalog, CATALOG, catalogEntry, catalogGroups, orderNoFor } from '../catalog'
-import { DEVICE_TYPES } from '../model'
+import { BUS_SYSTEMS, DEVICE_TYPES } from '../model'
+import { runChecks } from '../checks'
+import { buildGraph } from '../graph'
+import { PanelData } from '../schema'
 import { Device, Terminal } from '../schema'
 
 const Entry = z.strictObject({
@@ -20,6 +23,7 @@ const Entry = z.strictObject({
   note: z.string().optional(),
   breaking: z.number().positive().optional(),
   terminals: z.array(Terminal).optional(),
+  bus: z.enum(BUS_SYSTEMS).optional(),
   series: z
     .strictObject({
       poles: z.array(z.number().int().min(1).max(4)).optional(),
@@ -97,5 +101,16 @@ describe('device catalog', () => {
     expect(fit('abb-s200', { poles: 1, curve: 'B', rating: 16 })).toEqual({ model: 'S201-B16', orderNo: '2CDS251001R1165', width: 1 })
     expect(fit('hager-mbn', { poles: 1, curve: 'B', rating: 16 })).toEqual({ model: 'MBN116', orderNo: 'MBN116', width: 1 })
     expect(fit('siemens-5sl6', { poles: 3, curve: 'B', rating: 16 })).toEqual({ model: '5SL6316-6', orderNo: '5SL6316-6', width: 3 })
+  })
+
+  it('gives a Shelly its bus, so it does not ask for a KNX power supply', () => {
+    const panel = (dev: object) => PanelData.parse({ meta: { title: 't' }, supply: {}, devices: [dev] })
+    const codes = (p: PanelData) => runChecks(p, buildGraph(p)).map((c) => c.code)
+    // counter-check: an actuator without a bus is taken for KNX and the check fires
+    expect(codes(panel({ id: 'KM1', type: 'actuator' }))).toContain('bus-no-psu')
+    const d = Device.parse({ id: 'KM1', type: 'actuator' })
+    applyCatalog(d, catalogEntry('shelly-pro-4pm-v1')!)
+    expect(d.smart?.system).toBe('wifi')
+    expect(codes(panel(d))).not.toContain('bus-no-psu')
   })
 })
