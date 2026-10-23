@@ -46,8 +46,11 @@ export const Terminal = z.object({
   // feed group of a changeover switch (I, II); the device's `position` picks the live one
   group: z.string().optional(),
   conductor: z.enum(CONDUCTORS).optional(),
-  // "<device>.<terminal>", split at the last dot; a link is stored on one end only, the other end is derived
-  to: z.string().optional(),
+  // "<device>.<terminal>", split at the last dot; a link is stored on one end only, the other end is derived.
+  // A list when the terminal clamps several conductors (two cables on one breaker output)
+  to: z.union([z.string(), z.array(z.string())]).optional(),
+  // separate clamping points (a twin terminal: cable in front, comb busbar behind = 2); more links than this is warned
+  clamps: z.number().int().positive().optional(),
   color: z.string().optional(),
   // mm², copper assumed
   crossSection: z.number().positive().optional(),

@@ -637,6 +637,10 @@
       "conductor-mismatch": {
         "title": "Zamenjeni provodnici",
         "hint": "Klema {terminal} uređaja {device} nosi {conductor}, a {to} je označena kao {other}."
+      },
+      "clamps-exceeded": {
+        "title": "Previše provodnika na klemi",
+        "hint": "Klema {terminal} uređaja {device} ima {count} veza, a samo {clamps} mesta stezanja."
       }
     },
     "rules": {
@@ -1138,7 +1142,9 @@
       "fromLinks": "iz veza klema",
       "position": "Položaj preklopke",
       "positionOff": "0 (isključeno)",
-      "idTaken": "Naziv kleme je prazan ili ga uređaj već ima."
+      "idTaken": "Naziv kleme je prazan ili ga uređaj već ima.",
+      "addLink": "Dodaj vezu",
+      "clamps": "Mesta stezanja"
     },
     "colorAuto": "Automatski (po provodniku)",
     "color": {

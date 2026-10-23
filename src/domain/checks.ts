@@ -1,7 +1,7 @@
 import type { PowerGraph } from './graph'
 import { aggregateLoad, deviceLoad, pointsLoad } from './load'
 import type { Device, PanelData } from './model'
-import { RCD_TYPES, resolveRef, SMART_TYPES } from './model'
+import { linksOf, RCD_TYPES, resolveRef, SMART_TYPES } from './model'
 import { routeIssues } from './routing'
 
 export type CheckLevel = 'error' | 'warn' | 'info'
@@ -50,9 +50,14 @@ export function runChecks(data: PanelData, g: PowerGraph): CheckResult[] {
 
   for (const d of data.devices)
     for (const t of d.terminals) {
-      const o = t.to ? resolveRef(t.to, data.devices) : undefined
-      if (o && t.conductor && o.terminal.conductor && t.conductor !== o.terminal.conductor)
-        out.push({ level: 'error', code: 'conductor-mismatch', device: d.id, params: { terminal: t.id, conductor: t.conductor, to: t.to!, other: o.terminal.conductor } })
+      for (const to of linksOf(t)) {
+        const o = resolveRef(to, data.devices)
+        if (o && t.conductor && o.terminal.conductor && t.conductor !== o.terminal.conductor)
+          out.push({ level: 'error', code: 'conductor-mismatch', device: d.id, params: { terminal: t.id, conductor: t.conductor, to, other: o.terminal.conductor } })
+      }
+      // links seen from both ends: what the terminal stores plus what other terminals store pointing at it
+      const count = g.terminals.links.get(`${d.id}.${t.id}`)?.length ?? 0
+      if (t.clamps && count > t.clamps) out.push({ level: 'warn', code: 'clamps-exceeded', device: d.id, params: { terminal: t.id, count, clamps: t.clamps } })
     }
 
   for (const d of data.devices) {

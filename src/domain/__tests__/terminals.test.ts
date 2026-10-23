@@ -178,3 +178,27 @@ describe('shown terminals', async () => {
     expect(side({ id: 'Q', type: 'mcb', poles: 3, terminals: own } as unknown as Dev)).toBe('1/0')
   })
 })
+
+describe('several conductors on one terminal', () => {
+  it('links a terminal to several targets, follows renames and warns above its clamping points', async () => {
+    const { runChecks } = await import('../checks')
+    const { renameDevice, renameTerminal } = await import('@/editor/ops')
+    const { linksOf } = await import('../model')
+    const d = wired()
+    // a second outgoing cable: F1 now also feeds F2 from the same terminal block clamp
+    d.devices.push({ ...d.devices.find((x) => x.id === 'F1')!, id: 'F2', terminals: [{ id: '1', side: 'top', role: 'in' }] })
+    const xb = d.devices.find((x) => x.id === 'XB')!
+    const out = xb.terminals.find((t) => t.id === '2')!
+    out.to = ['F1.1', 'F2.1']
+    out.clamps = 1
+    const g = buildGraph(d)
+    expect(g.upstreamOf('F2')).toBe('XB')
+    expect(runChecks(d, g).map((r) => r.code)).toContain('clamps-exceeded')
+    out.clamps = 2
+    expect(runChecks(d, buildGraph(d)).map((r) => r.code)).not.toContain('clamps-exceeded')
+    expect(renameDevice(d, 'F2', 'F9')).toBe(true)
+    expect(renameTerminal(d, 'F1', '1', '1L')).toBe(true)
+    expect(linksOf(out)).toEqual(['F1.1L', 'F9.1'])
+    expect(referenceIssues(d)).toEqual([])
+  })
+})

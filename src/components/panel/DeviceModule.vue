@@ -73,7 +73,7 @@ const blockHoles = computed(() => {
   const row = (side: 'top' | 'bottom', y: number) => {
     const ts = props.device.terminals.filter((x) => x.side === side)
     const dx = (W.value - 6) / ts.length
-    return ts.map((x, i) => ({ x: 3 + dx * (i + 0.5), y, r: Math.max(1.5, Math.min(6, dx / 2 - 2)), id: x.id, linked: !!x.to }))
+    return ts.map((x, i) => ({ x: 3 + dx * (i + 0.5), y, r: Math.max(1.5, Math.min(6, dx / 2 - 2)), id: x.id, linked: !!x.to?.length }))
   }
   return [...row('top', 64), ...row('bottom', HEIGHT - 64)]
 })

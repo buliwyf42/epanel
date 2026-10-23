@@ -1,6 +1,6 @@
 // Terminals and the links between them. A link is stored on one end (`to: "<device>.<terminal>"`), so both ends are
 // derived here; which device feeds which follows from the terminal roles (in ← out, bus is both).
-import { CONDUCTORS, POSITION_OFF, resolveRef, type Device, type Terminal } from './model'
+import { CONDUCTORS, linksOf, POSITION_OFF, resolveRef, type Device, type Terminal } from './model'
 
 export { resolveRef }
 
@@ -28,11 +28,12 @@ export function buildTerminalIndex(devices: readonly Device[]): TerminalIndex {
   }
   for (const d of devices)
     for (const t of d.terminals) {
-      if (!t.to) continue
-      const other = resolveRef(t.to, devices)
-      if (!other) continue
-      add({ device: d, terminal: t }, other)
-      add(other, { device: d, terminal: t })
+      for (const to of linksOf(t)) {
+        const other = resolveRef(to, devices)
+        if (!other) continue
+        add({ device: d, terminal: t }, other)
+        add(other, { device: d, terminal: t })
+      }
     }
 
   const feeds = new Map<string, Map<string, string[]>>()

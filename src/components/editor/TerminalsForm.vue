@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Plus, Trash2 } from '@lucide/vue'
+import { Plus, Trash2, X } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { CONDUCTORS, TERMINAL_ROLES, type Terminal } from '@/domain/model'
+import { CONDUCTORS, linksOf, setLinks, TERMINAL_ROLES, type Terminal } from '@/domain/model'
 import { buildTerminalIndex, defaultTerminals, refKey } from '@/domain/terminals'
 import { renameTerminal } from '@/editor/ops'
 import { toast } from 'vue-sonner'
@@ -27,7 +27,21 @@ const targets = computed(() =>
 
 // links stored on the other end, shown so the terminal does not look free
 function linkedFrom(tt: Terminal): string[] {
-  return (index.value.links.get(refKey(props.id, tt.id)) ?? []).map((o) => refKey(o.device.id, o.terminal.id)).filter((r) => r !== tt.to)
+  const own = linksOf(tt)
+  return (index.value.links.get(refKey(props.id, tt.id)) ?? []).map((o) => refKey(o.device.id, o.terminal.id)).filter((r) => !own.includes(r))
+}
+
+// a terminal can clamp several conductors: each link is its own select, the empty one below adds another
+function setLink(tt: Terminal, i: number, v: string) {
+  const l = linksOf(tt)
+  l[i] = v
+  setLinks(tt, l)
+}
+function removeLink(tt: Terminal, i: number) {
+  setLinks(tt, linksOf(tt).filter((_, j) => j !== i))
+}
+function addLink(tt: Terminal, v: unknown) {
+  if (v && v !== '__') setLinks(tt, [...linksOf(tt), v as string])
 }
 
 // committed on blur/enter so links to the terminal move along with its id
@@ -75,13 +89,24 @@ function addTerminal() {
         <Button variant="ghost" size="icon" class="shrink-0" :aria-label="t('common.delete')" @click="device.terminals.splice(i, 1)"><Trash2 /></Button>
       </div>
       <FormRow :label="t('editor.terminals.to')">
-        <Select :model-value="tt.to ?? '__'" @update:model-value="(v) => (tt.to = v === '__' ? undefined : (v as string))">
-          <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
-          <SelectContent>
-            <SelectItem value="__">{{ t('editor.terminals.none') }}</SelectItem>
-            <SelectItem v-for="o in targets" :key="o.value" :value="o.value">{{ o.label }}</SelectItem>
-          </SelectContent>
-        </Select>
+        <div class="space-y-1.5">
+          <div v-for="(l, li) in linksOf(tt)" :key="l" class="flex gap-1.5">
+            <Select :model-value="l" @update:model-value="(v) => setLink(tt, li, v as string)">
+              <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem v-for="o in targets" :key="o.value" :value="o.value">{{ o.label }}</SelectItem>
+              </SelectContent>
+            </Select>
+            <Button variant="ghost" size="icon" class="shrink-0" :aria-label="t('common.delete')" @click="removeLink(tt, li)"><X /></Button>
+          </div>
+          <Select :model-value="'__'" @update:model-value="(v) => addLink(tt, v)">
+            <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="__">{{ linksOf(tt).length ? t('editor.terminals.addLink') : t('editor.terminals.none') }}</SelectItem>
+              <SelectItem v-for="o in targets.filter((x) => !linksOf(tt).includes(x.value))" :key="o.value" :value="o.value">{{ o.label }}</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
       </FormRow>
       <p v-if="linkedFrom(tt).length" class="text-xs text-muted-foreground">{{ t('editor.terminals.linkedFrom') }}: <span class="font-mono">{{ linkedFrom(tt).join(', ') }}</span></p>
       <div class="grid grid-cols-2 gap-2">
@@ -99,6 +124,9 @@ function addTerminal() {
         </FormRow>
         <FormRow :label="t('editor.terminals.color')">
           <Input :model-value="tt.color ?? ''" @update:model-value="(v) => (tt.color = String(v).trim() || undefined)" />
+        </FormRow>
+        <FormRow :label="t('editor.terminals.clamps')">
+          <Input type="number" min="1" :model-value="tt.clamps ?? ''" placeholder="—" @update:model-value="(v) => (Number(v) > 0 ? (tt.clamps = Math.round(Number(v))) : delete tt.clamps)" />
         </FormRow>
         <FormRow :label="t('device.field.section')">
           <Select :model-value="tt.crossSection ? String(tt.crossSection) : '__'" @update:model-value="(v) => (tt.crossSection = v === '__' ? undefined : Number(v))">

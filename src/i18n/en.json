@@ -637,6 +637,10 @@
       "conductor-mismatch": {
         "title": "Conductors swapped on a link",
         "hint": "Terminal {terminal} of {device} carries {conductor}, but {to} is marked {other}."
+      },
+      "clamps-exceeded": {
+        "title": "Too many conductors on a terminal",
+        "hint": "Terminal {terminal} of {device} has {count} connections but only {clamps} clamping points."
       }
     },
     "rules": {
@@ -1138,7 +1142,9 @@
       "fromLinks": "from terminal links",
       "position": "Switch position",
       "positionOff": "0 (off)",
-      "idTaken": "This terminal id is empty or already used on this device."
+      "idTaken": "This terminal id is empty or already used on this device.",
+      "addLink": "Add another connection",
+      "clamps": "Clamping points"
     },
     "colorAuto": "Auto (from conductor)",
     "color": {

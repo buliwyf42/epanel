@@ -637,6 +637,10 @@
       "conductor-mismatch": {
         "title": "Leiter an einer Verbindung vertauscht",
         "hint": "Klemme {terminal} von {device} führt {conductor}, {to} ist aber als {other} gekennzeichnet."
+      },
+      "clamps-exceeded": {
+        "title": "Zu viele Leiter an einer Klemme",
+        "hint": "Klemme {terminal} von {device} hat {count} Verbindungen, aber nur {clamps} Klemmstellen."
       }
     },
     "rules": {
@@ -1138,7 +1142,9 @@
       "fromLinks": "aus Klemmverbindungen",
       "position": "Schaltstellung",
       "positionOff": "0 (aus)",
-      "idTaken": "Diese Klemmenbezeichnung ist leer oder an diesem Gerät bereits vergeben."
+      "idTaken": "Diese Klemmenbezeichnung ist leer oder an diesem Gerät bereits vergeben.",
+      "addLink": "Weitere Verbindung",
+      "clamps": "Klemmstellen"
     },
     "colorAuto": "Auto (aus Leiter)",
     "color": {

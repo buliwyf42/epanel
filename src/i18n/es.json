@@ -637,6 +637,10 @@
       "conductor-mismatch": {
         "title": "Conductores cruzados",
         "hint": "El borne {terminal} de {device} lleva {conductor}, pero {to} está marcado como {other}."
+      },
+      "clamps-exceeded": {
+        "title": "Demasiados conductores en una borna",
+        "hint": "La borna {terminal} de {device} tiene {count} conexiones y solo {clamps} puntos de apriete."
       }
     },
     "rules": {
@@ -1138,7 +1142,9 @@
       "fromLinks": "según las conexiones de bornes",
       "position": "Posición del conmutador",
       "positionOff": "0 (apagado)",
-      "idTaken": "El nombre del borne está vacío o ya existe en este dispositivo."
+      "idTaken": "El nombre del borne está vacío o ya existe en este dispositivo.",
+      "addLink": "Añadir conexión",
+      "clamps": "Puntos de apriete"
     },
     "colorAuto": "Automático (según el conductor)",
     "color": {

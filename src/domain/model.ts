@@ -162,6 +162,14 @@ export type ValidationIssue = { path: string; message: string }
 
 // referential integrity is outside zod's reach, so it is checked separately
 // "<device>.<terminal>": device and terminal ids may both contain dots, so the longest device id that prefixes the ref wins
+// a terminal's own links, one or several; written back in the shortest form so single links stay plain strings
+export const linksOf = (t: Pick<Terminal, 'to'>): string[] => (t.to === undefined ? [] : Array.isArray(t.to) ? t.to : [t.to])
+// an empty list removes the key: the YAML export cannot dump undefined values
+export function setLinks(t: Pick<Terminal, 'to'>, links: string[]) {
+  if (links.length === 0) delete t.to
+  else t.to = links.length === 1 ? links[0] : links
+}
+
 export function resolveRef(ref: string, devices: readonly Device[]): { device: Device; terminal: Terminal } | undefined {
   let best: Device | undefined
   for (const d of devices) if (ref.startsWith(`${d.id}.`) && (!best || d.id.length > best.id.length)) best = d
@@ -188,8 +196,8 @@ export function referenceIssues(d: PanelData): ValidationIssue[] {
     dev.terminals.forEach((t, ti) => {
       if (seen.has(t.id)) issues.push({ path: `devices.${i}.terminals.${ti}.id`, message: `duplicate terminal ${dev.id}.${t.id}` })
       seen.add(t.id)
-      if (t.to && !resolveRef(t.to, d.devices))
-        issues.push({ path: `devices.${i}.terminals.${ti}.to`, message: `unknown terminal ${t.to}` })
+      for (const to of linksOf(t))
+        if (!resolveRef(to, d.devices)) issues.push({ path: `devices.${i}.terminals.${ti}.to`, message: `unknown terminal ${to}` })
     })
   })
   d.rows.forEach((row, ri) =>
