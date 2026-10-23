@@ -102,10 +102,25 @@ export type Device = z.infer<typeof Device>
 export const RowItem = z.union([z.string(), z.object({ blank: z.number().positive() })])
 export type RowItem = z.infer<typeof RowItem>
 
+// a comb busbar across the screws of neighbouring devices on one rail: its teeth link the covered terminals on its
+// side, the conductors repeat along the rail module by module (L1 L2 L3 L1 …), `feed` is where it takes power from
+export const Comb = z.object({
+  id: z.string().min(1),
+  first: z.string(),
+  last: z.string(),
+  side: z.enum(['top', 'bottom']).default('top'),
+  conductors: z.array(z.enum(CONDUCTORS)).min(1).default(['L1']),
+  feed: z.union([z.string(), z.array(z.string())]).optional(),
+  brand: z.string().optional(),
+  model: z.string().optional(),
+})
+export type Comb = z.infer<typeof Comb>
+
 export const Row = z.object({
   id: z.string(),
   modules: z.number().int().positive().max(48),
   items: z.array(RowItem).default([]),
+  combs: z.array(Comb).default([]),
 })
 export type Row = z.infer<typeof Row>
 

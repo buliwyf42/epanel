@@ -1,4 +1,4 @@
-import { defaultWidth, linksOf, resolveRef, setLinks, type Device, type DeviceType, type PanelData, type RowItem } from '@/domain/model'
+import { defaultWidth, linksOf, resolveRef, setLinks, type Comb, type Device, type DeviceType, type PanelData, type RowItem } from '@/domain/model'
 
 const ID_PREFIX: Record<DeviceType, string> = {
   mcb: 'QF',
@@ -100,7 +100,17 @@ export function renameTerminal(d: PanelData, deviceId: string, from: string, to:
   t.id = to
   const oldRef = `${deviceId}.${from}`
   for (const x of d.devices) for (const tt of x.terminals) setLinks(tt, linksOf(tt).map((l) => (l === oldRef ? `${deviceId}.${to}` : l)))
+  for (const c of d.rows.flatMap((r) => r.combs ?? [])) mapFeed(c, (ls) => ls.map((l) => (l === oldRef ? `${deviceId}.${to}` : l)))
   return true
+}
+
+// rewrites a comb's feed links like a terminal's; an empty result removes the key (the YAML export cannot dump undefined)
+function mapFeed(c: Comb, fn: (links: string[]) => string[]) {
+  if (c.feed === undefined) return
+  const t: { to?: string | string[] } = { to: c.feed }
+  setLinks(t, fn(linksOf(t)))
+  if (t.to === undefined) delete c.feed
+  else c.feed = t.to
 }
 
 export function removeDevice(d: PanelData, id: string) {
@@ -111,6 +121,9 @@ export function removeDevice(d: PanelData, id: string) {
   for (const x of d.devices) if (x.upstream === id) x.upstream = dev?.upstream
   // links into the removed device would dangle; the other end keeps its terminal, just unlinked
   for (const x of d.devices) for (const t of x.terminals) setLinks(t, linksOf(t).filter((l) => !l.startsWith(`${id}.`) || resolveRef(l, d.devices)))
+  // a comb that ended at the removed device has no span any more; a feed from it is cut
+  for (const r of d.rows) r.combs = (r.combs ?? []).filter((c) => c.first !== id && c.last !== id)
+  for (const c of d.rows.flatMap((r) => r.combs ?? [])) mapFeed(c, (ls) => ls.filter((l) => !l.startsWith(`${id}.`)))
   for (const p of d.points) if (p.device === id) p.device = undefined
   for (const r of d.routes) if (r.device === id) r.device = undefined
   for (const t of d.maintenance.tasks) t.devices = t.devices.filter((x) => x !== id)
@@ -126,6 +139,11 @@ export function renameDevice(d: PanelData, from: string, to: string): boolean {
   for (const row of d.rows) row.items = row.items.map((i) => (i === from ? to : i))
   for (const x of d.devices) if (x.upstream === from) x.upstream = to
   for (const x of d.devices) for (const t of x.terminals) setLinks(t, linksOf(t).map((l) => (l.startsWith(`${from}.`) ? `${to}${l.slice(from.length)}` : l)))
+  for (const c of d.rows.flatMap((r) => r.combs ?? [])) {
+    if (c.first === from) c.first = to
+    if (c.last === from) c.last = to
+    mapFeed(c, (ls) => ls.map((l) => (l.startsWith(`${from}.`) ? `${to}${l.slice(from.length)}` : l)))
+  }
   for (const p of d.points) if (p.device === from) p.device = to
   for (const r of d.routes) if (r.device === from) r.device = to
   for (const t of d.maintenance.tasks) t.devices = t.devices.map((x) => (x === from ? to : x))
@@ -195,7 +213,7 @@ export function addRow(d: PanelData, modules = 18) {
   const used = new Set(d.rows.map((r) => r.id))
   let n = d.rows.length + 1
   while (used.has(`r${n}`)) n++
-  d.rows.push({ id: `r${n}`, modules, items: [] })
+  d.rows.push({ id: `r${n}`, modules, items: [], combs: [] })
 }
 
 export function removeRow(d: PanelData, index: number) {

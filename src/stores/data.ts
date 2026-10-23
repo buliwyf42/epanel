@@ -59,8 +59,8 @@ function emptyData(title: string): PanelData {
     meta: { title, contacts: [] },
     supply: { phases: 1, voltage: 230, maxPowerKw: 10 },
     rows: [
-      { id: 'r1', modules: 18, items: [] },
-      { id: 'r2', modules: 18, items: [] },
+      { id: 'r1', modules: 18, items: [], combs: [] },
+      { id: 'r2', modules: 18, items: [], combs: [] },
     ],
     devices: [],
     rooms: [],

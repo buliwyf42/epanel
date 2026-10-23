@@ -1,5 +1,6 @@
 import type { Device, PanelData, PlanPoint } from './model'
 import { RCD_TYPES } from './model'
+import { combDevices } from './combs'
 import { buildTerminalIndex, effectiveUpstream, isOpen, liveFeeders, type TerminalIndex } from './terminals'
 
 export interface PowerGraph {
@@ -22,7 +23,9 @@ export interface PowerGraph {
   terminals: TerminalIndex
 }
 
-export function buildGraph(data: Pick<PanelData, 'devices' | 'points'>): PowerGraph {
+// comb busbars on the rails join the graph as devices of their own, so the rows are optional for callers that have none
+export function buildGraph(input: Pick<PanelData, 'devices' | 'points'> & Partial<Pick<PanelData, 'rows'>>): PowerGraph {
+  const data = { ...input, devices: input.rows ? [...input.devices, ...combDevices({ rows: input.rows, devices: input.devices })] : input.devices }
   const byId = new Map(data.devices.map((d) => [d.id, d]))
   const terminals = buildTerminalIndex(data.devices)
   const upOf = new Map(data.devices.map((d) => [d.id, effectiveUpstream(d, terminals)]))

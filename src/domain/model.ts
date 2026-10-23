@@ -2,7 +2,7 @@
 // The zod schemas live in ./schema and load only when a file is actually parsed.
 import type { Device, LocalizedText, PanelData, Route, Terminal } from './schema'
 
-export type { LocalizedText, Channel, Smart, Note, Circuit, Terminal, Device, RowItem, Row, Point2, Room, PlanPoint, Cable, Route, Photo, MaintenanceTask, MaintenanceLog, DocumentRef, Contact, Opening, Plan, PanelData, PanelInput } from './schema'
+export type { LocalizedText, Channel, Smart, Note, Circuit, Terminal, Device, RowItem, Comb, Row, Point2, Room, PlanPoint, Cable, Route, Photo, MaintenanceTask, MaintenanceLog, DocumentRef, Contact, Opening, Plan, PanelData, PanelInput } from './schema'
 
 export const LOCALES = ['ru', 'en', 'sr', 'es', 'de'] as const
 export type Locale = (typeof LOCALES)[number]
@@ -204,6 +204,17 @@ export function referenceIssues(d: PanelData): ValidationIssue[] {
     row.items.forEach((it, ii) => {
       if (typeof it === 'string' && !ids.has(it))
         issues.push({ path: `rows.${ri}.items.${ii}`, message: `unknown device ${it}` })
+    }),
+  )
+  // a comb spans devices of its own rail and shares the device namespace, since the graph treats it as one
+  d.rows.forEach((row, ri) =>
+    (row.combs ?? []).forEach((c, ci) => {
+      if (ids.has(c.id)) issues.push({ path: `rows.${ri}.combs.${ci}.id`, message: `duplicate id ${c.id}` })
+      ids.add(c.id)
+      for (const end of [c.first, c.last])
+        if (!row.items.includes(end)) issues.push({ path: `rows.${ri}.combs.${ci}`, message: `comb ${c.id} ends at ${end}, which is not on this rail` })
+      for (const to of linksOf(c.feed === undefined ? {} : { to: c.feed }))
+        if (!resolveRef(to, d.devices)) issues.push({ path: `rows.${ri}.combs.${ci}.feed`, message: `unknown terminal ${to}` })
     }),
   )
   d.points.forEach((p, i) => {
