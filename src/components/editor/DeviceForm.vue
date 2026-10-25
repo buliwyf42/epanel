@@ -168,7 +168,7 @@ function circuit() {
             </SelectContent>
           </Select>
         </FormRow>
-        <FormRow :label="t('editor.panel.width')"><NumberInput v-model="device.width" optional :max="12" :placeholder="t('editor.auto')" /></FormRow>
+        <FormRow :label="t('editor.panel.width')"><NumberInput v-model="device.width" optional :max="48" :placeholder="t('editor.auto')" /></FormRow>
         <FormRow v-if="hasCurve" :label="t('device.field.breaking')"><NumberInput v-model="device.breaking" optional suffix="kA" /></FormRow>
         <FormRow v-if="device.type === 'distribution-block'" :label="t('editor.panel.color')">
           <Select :model-value="device.color ?? '__'" @update:model-value="(v) => (device.color = v === '__' ? undefined : (v as string))">

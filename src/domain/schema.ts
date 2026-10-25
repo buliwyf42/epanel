@@ -65,8 +65,9 @@ export const Device = z.object({
   rating: z.number().positive().optional(),
   curve: z.enum(['B', 'C', 'D', 'K', 'Z']).optional(),
   poles: z.number().int().min(1).max(4).default(1),
-  // DIN modules of 17.5 mm; derived from type and poles when omitted
-  width: z.number().positive().max(12).optional(),
+  // DIN modules of 17.5 mm; derived from type and poles when omitted. Up to a full rail (48): an N/PE terminal strip
+  // runs across the whole panel
+  width: z.number().positive().max(48).optional(),
   // housing colour of a terminal block: a BLOCK_COLORS name or any CSS colour; derived from the conductor when omitted
   color: z.string().optional(),
   // milliamperes
