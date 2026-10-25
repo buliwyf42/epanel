@@ -182,6 +182,7 @@
       "breaking": "Schaltvermögen"
     },
     "place": "Reihe {row}, Nr. {pos} von links",
+    "placeStrip": "Klemmleiste, Nr. {pos} von links",
     "showOnPlan": "Im Plan",
     "simulate": "Was wird dunkel?",
     "specs": "Technische Daten",

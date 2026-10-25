@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { placeText } from '@/domain/layout'
 import { computed } from 'vue'
 import { ArrowRight, Network, Power } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
@@ -58,7 +59,7 @@ const facts = computed(() => {
           <div class="text-xs font-medium tracking-wide text-muted-foreground uppercase">{{ t('find.switchOff') }}</div>
           <div class="mt-1 flex flex-wrap items-center gap-2">
             <DeviceChip :device="answer.device" size="lg" />
-            <span v-if="answer.place" class="text-sm font-medium">{{ t('device.place', { row: answer.place.rowIndex + 1, pos: answer.place.position }) }}</span>
+            <span v-if="answer.place" class="text-sm font-medium">{{ t(...placeText(answer.place)) }}</span>
           </div>
           <div class="mt-1 text-sm text-muted-foreground">{{ tx(answer.device.label) }}</div>
         </div>

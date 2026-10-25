@@ -124,12 +124,15 @@ function label(id: string) {
     </g>
 
     <g v-for="(row, ri) in rows" :key="row.id" :transform="`translate(${frame + RAIL_PAD}, ${rowY(ri)})`">
-      <rect :x="-RAIL_PAD + 6" :y="HEIGHT / 2 - 17" :width="row.modules * MODULE + RAIL_PAD * 2 - 12" height="34" rx="2" fill="url(#rail)" />
-      <g v-for="s in Math.floor((row.modules * MODULE + RAIL_PAD * 2) / 40)" :key="'slot' + s">
-        <rect :x="-RAIL_PAD + (s - 1) * 40 + 14" :y="HEIGHT / 2 - 4" width="22" height="8" rx="4" fill="#6f747c" />
-      </g>
+      <!-- a terminal strip without a DIN rail (rail: false) sits on the backplate -->
+      <template v-if="row.rail">
+        <rect :x="-RAIL_PAD + 6" :y="HEIGHT / 2 - 17" :width="row.modules * MODULE + RAIL_PAD * 2 - 12" height="34" rx="2" fill="url(#rail)" />
+        <g v-for="s in Math.floor((row.modules * MODULE + RAIL_PAD * 2) / 40)" :key="'slot' + s">
+          <rect :x="-RAIL_PAD + (s - 1) * 40 + 14" :y="HEIGHT / 2 - 4" width="22" height="8" rx="4" fill="#6f747c" />
+        </g>
+      </template>
       <rect x="0" y="0" :width="row.modules * MODULE" :height="HEIGHT" fill="none" stroke="#000" stroke-opacity="0.08" stroke-dasharray="3 5" rx="4" />
-      <text :x="-RAIL_PAD + 4" :y="-10" class="rowno">{{ (onlyRow ?? ri) + 1 }}</text>
+      <text v-if="row.rowNo !== null" :x="-RAIL_PAD + 4" :y="-10" class="rowno">{{ row.rowNo }}</text>
 
       <template v-for="item in row.items" :key="item.device?.id ?? `blank-${item.start}`">
         <g

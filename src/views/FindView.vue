@@ -4,7 +4,7 @@ import { ChevronLeft, DoorOpen, House, Search } from '@lucide/vue'
 import DeviceChip from '@/components/common/DeviceChip.vue'
 import SwitchOffCard from '@/components/common/SwitchOffCard.vue'
 import { POINT_ICONS } from '@/components/common/kinds'
-import { locate } from '@/domain/layout'
+import { locate, placeText } from '@/domain/layout'
 import { POINT_KINDS, type PlanPoint } from '@/domain/model'
 import { useText } from '@/composables/useText'
 import { useData } from '@/stores/data'
@@ -139,7 +139,7 @@ function back() {
           <div class="flex-1">
             <div class="font-medium">{{ t('find.everything') }}</div>
             <div class="text-sm text-muted-foreground">
-              {{ t('find.everythingHint') }}<template v-if="mainPlace"> · {{ t('device.place', { row: mainPlace.rowIndex + 1, pos: mainPlace.position }) }}</template>
+              {{ t('find.everythingHint') }}<template v-if="mainPlace"> · {{ t(...placeText(mainPlace)) }}</template>
             </div>
           </div>
           <DeviceChip :device="main" size="lg" />

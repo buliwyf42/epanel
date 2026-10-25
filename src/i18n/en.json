@@ -182,6 +182,7 @@
       "breaking": "Breaking capacity"
     },
     "place": "Row {row}, #{pos} from the left",
+    "placeStrip": "Terminal strip, #{pos} from the left",
     "showOnPlan": "On the plan",
     "simulate": "What goes dark?",
     "specs": "Specifications",

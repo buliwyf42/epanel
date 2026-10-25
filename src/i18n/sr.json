@@ -182,6 +182,7 @@
       "breaking": "Prekidna moć"
     },
     "place": "Red {row}, {pos}. sleva",
+    "placeStrip": "Letva sa stezaljkama, {pos}. sleva",
     "showOnPlan": "Na planu",
     "simulate": "Šta ostaje bez struje?",
     "specs": "Karakteristike",

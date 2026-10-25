@@ -119,6 +119,9 @@ export type Comb = z.infer<typeof Comb>
 export const Row = z.object({
   id: z.string(),
   modules: z.number().int().positive().max(48),
+  // false: a terminal strip mounted without a DIN rail (N/PE blocks along the edge); drawn without the rail and not
+  // counted when numbering the rails
+  rail: z.boolean().optional(),
   items: z.array(RowItem).default([]),
   combs: z.array(Comb).default([]),
 })

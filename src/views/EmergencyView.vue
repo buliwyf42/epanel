@@ -7,7 +7,7 @@ import DeviceChip from '@/components/common/DeviceChip.vue'
 import { POINT_ICONS } from '@/components/common/kinds'
 import OutsideDevices from '@/components/panel/OutsideDevices.vue'
 import PanelEnclosure from '@/components/panel/PanelEnclosure.vue'
-import { locate } from '@/domain/layout'
+import { locate, placeText } from '@/domain/layout'
 import type { DeviceType } from '@/domain/model'
 import { useText } from '@/composables/useText'
 import { useData } from '@/stores/data'
@@ -188,7 +188,7 @@ const hasAside = computed(() => {
           <DeviceChip :device="device" />
           <div class="min-w-0">
             <div class="truncate font-medium">{{ tx(device.label) }}</div>
-            <div v-if="place" class="text-sm text-muted-foreground">{{ t('device.place', { row: place.rowIndex + 1, pos: place.position }) }}</div>
+            <div v-if="place" class="text-sm text-muted-foreground">{{ t(...placeText(place)) }}</div>
           </div>
         </div>
         <div class="rounded-2xl border bg-card p-5">

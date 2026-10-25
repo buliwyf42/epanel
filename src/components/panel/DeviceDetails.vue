@@ -11,7 +11,7 @@ import CheckItem from '@/components/common/CheckItem.vue'
 import { POINT_ICONS } from '@/components/common/kinds'
 import FloorPlan from '@/components/plan/FloorPlan.vue'
 import { catalogEntry, orderNoFor } from '@/domain/catalog'
-import { locate } from '@/domain/layout'
+import { locate, placeText } from '@/domain/layout'
 import { deviceLoad } from '@/domain/load'
 import { isoDay } from '@/domain/maintenance'
 import type { PlanPoint } from '@/domain/model'
@@ -141,7 +141,7 @@ function simulateOff() {
       </div>
       <h2 class="text-xl leading-snug font-semibold text-balance">{{ tx(device.label) || t(`device.type.${device.type}`) }}</h2>
       <p v-if="place" class="text-sm text-muted-foreground">
-        {{ t('device.place', { row: place.rowIndex + 1, pos: place.position }) }}
+        {{ t(...placeText(place)) }}
       </p>
       <p v-else-if="device.location" class="flex gap-1.5 text-sm text-muted-foreground">
         <MapPin class="mt-0.5 size-4 shrink-0 text-primary" /><MarkdownText :text="tx(device.location)" />

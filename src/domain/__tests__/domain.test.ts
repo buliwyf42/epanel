@@ -5,7 +5,7 @@ import { pruneAssets, resolveAsset } from '../model'
 import { maxRatingFor, runChecks } from '../checks'
 import { decryptJson, encryptJson, isEnvelope, WrongPasswordError } from '../crypto'
 import { buildGraph } from '../graph'
-import { layoutPanel, locate } from '../layout'
+import { layoutPanel, locate, placeText } from '../layout'
 import { coincidence, deviceLoad, pointsLoad } from '../load'
 import { buildSearch, whatToSwitchOff } from '../lookup'
 import { isoDay, taskStatuses } from '../maintenance'
@@ -173,6 +173,14 @@ describe('layout', () => {
     d.rows[0]!.modules = 6
     expect(locate(layoutPanel(d), 'A2')!.overflow).toBe(false)
     expect(layoutPanel(d)[0]!.items.at(-1)!.overflow).toBe(true)
+  })
+
+  it('numbers only DIN rails, a terminal strip has no rail number', () => {
+    const d = tiny()
+    d.rows.unshift({ id: 'KL', modules: 12, rail: false, items: [], combs: [] })
+    const rows = layoutPanel(d)
+    expect(rows.map((r) => r.rowNo)).toEqual([null, 1])
+    expect(placeText(locate(rows, 'A1')!)).toEqual(['device.place', { row: 1, pos: 3 }])
   })
 })
 

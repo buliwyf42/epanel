@@ -182,6 +182,7 @@
       "breaking": "Poder de corte"
     },
     "place": "Fila {row}, n.º {pos} desde la izquierda",
+    "placeStrip": "Regleta de bornes, n.º {pos} desde la izquierda",
     "showOnPlan": "En el plano",
     "simulate": "¿Qué se queda sin luz?",
     "specs": "Características",
