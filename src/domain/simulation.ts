@@ -35,11 +35,11 @@ function joined(a: Input, b: Input): boolean {
 }
 
 // `anyPosition`: a transfer switch may be on any of its inputs, whatever the data says
-export function simulate({ g, sources, conflicts, tiedOutputs }: Wiring, off: ReadonlySet<string>, anyPosition = false): Simulation {
+export function simulate({ g, sources, conflicts, tiedOutputs, loopFeeders }: Wiring, off: ReadonlySet<string>, anyPosition = false): Simulation {
   const devices = [...g.byId.values()]
   const input = new Map<string, Proven>()
   const output = new Map<string, Proven>()
-  const gaps = new Map(devices.map((d) => [d.id, sources(d.id).unclear.length > 0 || conflicts(d.id).length > 0]))
+  const gaps = new Map(devices.map((d) => [d.id, sources(d.id).unclear.length > 0 || conflicts(d.id).length > 0 || loopFeeders(d.id).length > 0]))
 
   const transfers = (d: Device) => d.type === 'ats' || sources(d.id).groups.length > 1
   // a contactor or terminal block "switched off" is no isolation, so it proves nothing about its load
@@ -67,7 +67,7 @@ export function simulate({ g, sources, conflicts, tiedOutputs }: Wiring, off: Re
     return v === 'live' && (off.has(d.id) || (!anyPosition && isOpen(d))) ? undefined : v
   }
 
-  // each pass proves more and takes nothing back, so it settles; a loop never proves itself and stays unclear
+  // each pass proves more and takes nothing back, so it settles
   for (let changed = true; changed; ) {
     changed = false
     for (const d of devices) {
@@ -112,6 +112,8 @@ export function simulate({ g, sources, conflicts, tiedOutputs }: Wiring, off: Re
     // a live one matters only where it leads back to its own supply: its other poles may be dead otherwise
     const open = (x: string) => output.get(x) !== 'live' || (g.byId.has(x) && sources(x).ids.includes(d.id))
     for (const a of inputs) if (open(a.from) && inputs.some((b) => b.from !== a.from && !dead(b.from) && joined(a, b))) backInto(a.from)
+    // the supply missing from a loop may sit on the wire between two of its devices
+    for (const x of loopFeeders(d.id)) if (output.get(x) !== 'live') backInto(x)
     if (output.get(d.id) !== 'live' && tiedOutputs(d).some((t) => (t.other ? !dead(t.other) : input.get(d.id) !== 'dead'))) backInto(d.id)
   }
 

@@ -67,6 +67,13 @@ describe('back-feed through a parallel feeder', () => {
     expect(net().isolate('K')).toMatchObject({ required: [{ id: 'Q1' }], unclear: [{ code: 'back-feed' }] })
   })
 
+  it('is checked for the whole panel as well', () => {
+    // the load on A gets power from K through the block, and only A has a point
+    const devices = [breaker('A', 'X.1'), dev('K', 'contactor', undefined, [term('1', 'in'), term('2', 'out', 'X.2')]), block('X')]
+    const w = createIsolation(buildGraph(tiny({ rows: [], devices, points: [{ id: 'p', kind: 'socket', device: 'A', x: 0, y: 0 }] })))
+    expect(w.isolateAll({ supply: {} as never })).toMatchObject({ required: [{ id: 'A' }], unclear: [{ code: 'back-feed', device: 'A' }] })
+  })
+
   it('does not cross between known, different phases or from a common main switch', () => {
     expect(net({ A: 'L1', B: 'L2' }).simulate(new Set(['Q1'])).fed('K')).toBe('dead')
     const common = wiring([dev('Q', 'mcb'), breaker('A', 'X.1', 'Q'), breaker('B', 'X.2', 'Q'), block('X')]).simulate(new Set(['Q']))
@@ -116,16 +123,47 @@ describe('transfer switch', () => {
   })
 })
 
+describe('devices that feed each other', () => {
+  // Y → X → Y: where the power really comes in is missing from the data, so switching one of them off proves nothing
+  const loop = wiring([dev('X', 'terminal', 'Y'), dev('Y', 'mcb', 'X'), dev('Z', 'contactor', 'X')])
+
+  it('are never dead, whichever of them is off', () => {
+    for (const off of [[], ['Y'], ['X'], ['X', 'Y']]) {
+      const s = loop.simulate(new Set(off))
+      expect([s.fed('X'), s.fed('Y'), s.fed('Z')]).toEqual(['unclear', 'unclear', 'unclear'])
+    }
+  })
+
+  it('leave the switch-off answer open, for the circuit and for the whole panel', () => {
+    for (const id of ['X', 'Y', 'Z']) expect(loop.isolate(id).unclear).toContainEqual({ code: 'loop', device: 'Y' })
+    for (const input of ['Y', undefined]) expect(loop.isolateAll({ supply: { input } as never }).unclear).toContainEqual({ code: 'loop', device: 'Y' })
+  })
+
+  it('reach the output of the one that is off, and what else hangs on that wire', () => {
+    const w = wiring([breaker('Y', ['X.1', 'Z.1']), block('X', term('4', 'out', 'Y.1')), dev('Z', 'contactor', undefined, [term('1', 'in')])])
+    const s = w.simulate(new Set(['Y']))
+    expect([s.powered('Y'), s.fed('X'), s.fed('Z')]).toEqual(['unclear', 'unclear', 'unclear'])
+  })
+
+  it('are found through a bridged block', () => {
+    const w = wiring([breaker('F', 'X.1'), block('X', term('4', 'bus', 'Y.4')), block('Y', term('4', 'bus'), term('5', 'out', 'F.1'))])
+    const s = w.simulate(new Set(['F']))
+    expect([s.fed('X'), s.fed('Y')]).toEqual(['unclear', 'unclear'])
+  })
+
+  it('do not touch circuits outside', () => {
+    const w = wiring([dev('X', 'terminal', 'Y'), dev('Y', 'mcb', 'X'), dev('A', 'mcb'), dev('B', 'terminal', 'A')])
+    expect(w.simulate(new Set(['A'])).fed('B')).toBe('dead')
+    expect(w.isolate('B')).toMatchObject({ required: [{ id: 'A' }], unclear: [] })
+  })
+})
+
 describe('gaps in the data', () => {
   it('are unclear, never dead', () => {
     // unknown feeder
     expect(wiring([dev('A', 'mcb'), dev('X', 'terminal', 'gone')]).simulate(new Set(['A'])).fed('X')).toBe('unclear')
     // a device that is not in the data
     expect(wiring([dev('A', 'mcb')]).simulate(new Set(['A'])).fed('gone')).toBe('unclear')
-    // loop, cut by a breaker it is proven dead again
-    const loop = [dev('X', 'terminal', 'Y'), dev('Y', 'mcb', 'X')]
-    expect(wiring(loop).simulate(new Set()).fed('X')).toBe('unclear')
-    expect(wiring(loop).simulate(new Set(['Y'])).fed('X')).toBe('dead')
     // the hand-set feeder and the links disagree
     const conflict = wiring([breaker('A', 'X.1'), dev('B', 'mcb'), dev('X', 'contactor', 'B', [term('1', 'in')])])
     expect(conflict.simulate(new Set(['A'])).fed('X')).toBe('unclear')
