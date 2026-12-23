@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { viewerOnly } from '@/platform'
-import { computed, defineAsyncComponent, ref } from 'vue'
+import { computed, defineAsyncComponent, ref, watch } from 'vue'
+import { useCatalog } from '@/composables/useCatalog'
 import { useOpenedOnce } from '@/composables/useOpenedOnce'
 import { useRouter } from 'vue-router'
 import { ArrowDownToLine, ArrowUpFromLine, ExternalLink, Map as MapIcon, MapPin, MessageSquarePlus, Power, QrCode, Send } from '@lucide/vue'
@@ -78,7 +79,9 @@ const byRoom = computed(() => {
 })
 
 // the catalog entry the device was filled from: order number, maker's note and datasheet link
-const catalog = computed(() => catalogEntry(device.value?.catalog))
+const { entries, load: loadCatalog } = useCatalog()
+watch(() => device.value?.catalog, (id) => id && loadCatalog(), { immediate: true })
+const catalog = computed(() => catalogEntry(entries.value, device.value?.catalog))
 
 const specs = computed(() => {
   const d = device.value

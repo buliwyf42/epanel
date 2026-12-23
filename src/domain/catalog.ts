@@ -46,19 +46,14 @@ export interface CatalogEntry {
   bus?: (typeof BUS_SYSTEMS)[number]
 }
 
-const files = import.meta.glob<CatalogEntry[]>('../catalog/*.json', { eager: true, import: 'default' })
-export const CATALOG: CatalogEntry[] = Object.values(files).flat()
-
-export const catalogFor = (type: DeviceType) => CATALOG.filter((e) => e.type === type)
-
 // the entries of one type grouped by maker, makers and models sorted, for the model picker
-export function catalogGroups(type: DeviceType): { brand: string; entries: CatalogEntry[] }[] {
+export function catalogGroups(catalog: readonly CatalogEntry[], type: DeviceType): { brand: string; entries: CatalogEntry[] }[] {
   const byBrand = new Map<string, CatalogEntry[]>()
-  for (const e of catalogFor(type)) byBrand.set(e.brand, [...(byBrand.get(e.brand) ?? []), e])
+  for (const e of catalog) if (e.type === type) byBrand.set(e.brand, [...(byBrand.get(e.brand) ?? []), e])
   const cmp = (a: string, b: string) => a.localeCompare(b, undefined, { numeric: true })
   return [...byBrand].sort(([a], [b]) => cmp(a, b)).map(([brand, entries]) => ({ brand, entries: entries.sort((a, b) => cmp(a.model, b.model)) }))
 }
-export const catalogEntry = (id?: string) => (id ? CATALOG.find((e) => e.id === id) : undefined)
+export const catalogEntry = (catalog: readonly CatalogEntry[], id?: string) => (id ? catalog.find((e) => e.id === id) : undefined)
 
 // keeps links, colour and cross-section of terminals with the same id, so picking a model after wiring cuts nothing
 // and keeps whether a terminal is input or output: on devices fed from either side the installation decides, e.g. a

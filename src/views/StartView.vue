@@ -42,7 +42,7 @@ async function open() {
     mode.value = 'password'
     return
   }
-  toast.error(t('start.invalid'), { description: r.details?.slice(0, 3).join('\n') })
+  toast.error(t(r.reason === 'newer' ? 'start.newer' : 'start.invalid'), { description: r.details?.slice(0, 3).join('\n') })
 }
 
 async function openWithPassword() {
@@ -50,7 +50,7 @@ async function openWithPassword() {
   busy.value = true
   const r = await data.loadText(pending.value.text, { name: pending.value.name, path: pending.value.path }, pw.value)
   busy.value = false
-  if (!r.ok) err.value = t(r.reason === 'wrong-password' ? 'unlock.wrong' : 'start.invalid')
+  if (!r.ok) err.value = t(r.reason === 'wrong-password' ? 'unlock.wrong' : r.reason === 'newer' ? 'start.newer' : 'start.invalid')
 }
 
 function create() {

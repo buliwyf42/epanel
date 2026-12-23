@@ -7,6 +7,7 @@ import { buildGraph } from '@/domain/graph'
 import { layoutPanel } from '@/domain/layout'
 import { taskStatuses } from '@/domain/maintenance'
 import { buildSearch } from '@/domain/lookup'
+import type { ParsedInput } from '@/domain/bundle'
 import { pruneAssets, referenceIssues, type Bundle, type PanelData } from '@/domain/model'
 import { gitBlobSha } from '@/lib/gitSha'
 import { panelKey } from '@/lib/panelStorage'
@@ -85,8 +86,8 @@ function emptyData(title: string): PanelData {
     photos: [],
     maintenance: {
       tasks: [
-        { id: 'rcd-test', title: { ru: 'Нажать «Тест» на УЗО', en: 'Press TEST on RCDs', sr: 'Pritisnuti TEST na FID sklopkama', es: 'Pulsar TEST en los diferenciales' }, intervalDays: 30, devices: [] },
-        { id: 'tighten', title: { ru: 'Протяжка клемм', en: 'Re-torque terminals', sr: 'Pritezanje klema', es: 'Reapriete de bornes' }, intervalDays: 365, devices: [] },
+        { id: 'rcd-test', title: { de: 'TEST an den FI drücken', ru: 'Нажать «Тест» на УЗО', en: 'Press TEST on RCDs', sr: 'Pritisnuti TEST na FID sklopkama', es: 'Pulsar TEST en los diferenciales' }, intervalDays: 30, devices: [] },
+        { id: 'tighten', title: { de: 'Klemmen nachziehen', ru: 'Протяжка клемм', en: 'Re-torque terminals', sr: 'Pritezanje klema', es: 'Reapriete de bornes' }, intervalDays: 365, devices: [] },
       ],
       log: [],
     },
@@ -223,8 +224,8 @@ export const useData = defineStore('data', () => {
       if (candidate) {
         const ok = await unlock(candidate, true)
         if (ok) return
-        if (opts.key) error.value = 'wrong-password'
-        else {
+        // any other error, such as a file from a newer version, says nothing about the password
+        if (!opts.key && error.value === 'wrong-password') {
           // the remembered password went stale, e.g. the site was republished with a new one
           writeStoredKey(null)
           error.value = undefined
@@ -243,7 +244,7 @@ export const useData = defineStore('data', () => {
     try {
       const raw = await decryptJson(envelope.value, pw)
       const parsed = (await parsing()).bundleFromUnknown(raw)
-      if (parsed.kind !== 'bundle') throw new Error('invalid bundle')
+      if (parsed.kind !== 'bundle') throw new Error(refusal(parsed))
       published.value = parsed.bundle
       password.value = pw
       if (remember && source.value === 'published') writeStoredKey(pw)
@@ -363,12 +364,14 @@ export const useData = defineStore('data', () => {
     adoptBundle(b, null, 'preview')
   }
 
-  type LoadResult = { ok: true } | { ok: false; reason: 'needs-password' | 'wrong-password' | 'invalid'; details?: string[] }
+  type LoadResult = { ok: true } | { ok: false; reason: 'needs-password' | 'wrong-password' | 'invalid' | 'newer'; details?: string[] }
+
+  const refusal = (p: ParsedInput) => (p.kind === 'invalid' && p.newer ? 'newer' : 'invalid')
 
   async function loadText(text: string, f: { name: string; path?: string }, pw?: string): Promise<LoadResult> {
     const { parseText, bundleFromUnknown } = await parsing()
     const parsed = await parseText(text)
-    if (parsed.kind === 'invalid') return { ok: false, reason: 'invalid', details: parsed.issues.map((i) => `${i.path}: ${i.message}`) }
+    if (parsed.kind === 'invalid') return { ok: false, reason: refusal(parsed), details: parsed.issues.map((i) => `${i.path}: ${i.message}`) }
     if (parsed.kind === 'bundle') {
       adoptBundle(parsed.bundle, pw ?? password.value, 'file', f)
       return { ok: true }
@@ -376,7 +379,7 @@ export const useData = defineStore('data', () => {
     if (!pw) return { ok: false, reason: 'needs-password' }
     try {
       const inner = bundleFromUnknown(await decryptJson(parsed.envelope, pw))
-      if (inner.kind !== 'bundle') return { ok: false, reason: 'invalid' }
+      if (inner.kind !== 'bundle') return { ok: false, reason: refusal(inner) }
       adoptBundle(inner.bundle, pw, 'file', f, parsed.envelope)
       return { ok: true }
     } catch {
@@ -388,14 +391,14 @@ export const useData = defineStore('data', () => {
   async function importIntoDraft(text: string, pw?: string): Promise<LoadResult> {
     const { parseText, bundleFromUnknown } = await parsing()
     const parsed = await parseText(text)
-    if (parsed.kind === 'invalid') return { ok: false, reason: 'invalid', details: parsed.issues.map((i) => `${i.path}: ${i.message}`) }
+    if (parsed.kind === 'invalid') return { ok: false, reason: refusal(parsed), details: parsed.issues.map((i) => `${i.path}: ${i.message}`) }
     let bundle: Bundle
     if (parsed.kind === 'encrypted') {
       const tryPw = pw ?? password.value
       if (!tryPw) return { ok: false, reason: 'needs-password' }
       try {
         const inner = bundleFromUnknown(await decryptJson(parsed.envelope, tryPw))
-        if (inner.kind !== 'bundle') return { ok: false, reason: 'invalid' }
+        if (inner.kind !== 'bundle') return { ok: false, reason: refusal(inner) }
         bundle = inner.bundle
       } catch {
         return { ok: false, reason: pw ? 'wrong-password' : 'needs-password' }

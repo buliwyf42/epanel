@@ -105,6 +105,7 @@
     "createSubmit": "Create",
     "encrypted": "\"{name}\" is encrypted. Enter the password.",
     "invalid": "Could not read the file",
+    "newer": "The file comes from a newer version of the app. Please update the app.",
     "replaceDraft": "Open \"{name}\"? Unsaved changes in the draft will be lost."
   },
   "device": {

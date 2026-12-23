@@ -122,3 +122,12 @@ it('links to panels on this host with the password, to others without, and to no
   await vi.waitFor(() => expect(site.boards).toHaveLength(6))
   expect(site.fedBy('Q1').map((x) => x.href?.includes('k='))).toEqual([true, true, false, false, false, undefined])
 })
+
+it('blames a file from a newer version on the version, and keeps the remembered password', async () => {
+  files['https://power.lan/vs00/app/panel.enc.json'] = JSON.stringify(await encryptJson({ ...bundle('vs00', 'vs00'), version: 2 }, PW, 1000))
+  expect((await open('/vs00/app/')).error).toBe('newer')
+  local.set('panel.key:/vs00/app/', PW)
+  expect((await open('/vs00/app/', '')).error).toBe('newer')
+  expect(local.get('panel.key:/vs00/app/')).toBe(PW)
+  expect((await open('/vs00/app/', 'not the password')).error).toBe('wrong-password')
+})

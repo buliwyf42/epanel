@@ -10,6 +10,7 @@ import { Switch } from '@/components/ui/switch'
 import { BLOCK_COLORS, DEVICE_TYPES, SMART_TYPES, type Device } from '@/domain/model'
 import { findItem, renameDevice } from '@/editor/ops'
 import { joinTemplateTask, templateFor } from '@/editor/taskTemplates'
+import { useCatalog } from '@/composables/useCatalog'
 import { useDraft } from '@/composables/useDraft'
 import { useText } from '@/composables/useText'
 import { useUi } from '@/stores/ui'
@@ -30,10 +31,12 @@ const props = defineProps<{ id: string }>()
 const { d, data } = useDraft()
 // resolved from the draft instead of passed in, so the form edits the store directly
 const device = computed(() => d.value.devices.find((x) => x.id === props.id)!)
+const { entries: catalog, load: loadCatalog } = useCatalog()
+loadCatalog()
 // picking a model copies its data; "generic" only forgets which entry the values came from
-const models = computed(() => catalogGroups(device.value.type))
+const models = computed(() => catalogGroups(catalog.value, device.value.type))
 // a series offers only its own values; changing one re-derives model name, width and terminals
-const series = computed(() => catalogEntry(device.value.catalog)?.series)
+const series = computed(() => catalogEntry(catalog.value, device.value.catalog)?.series)
 watch(
   () => [device.value.poles, device.value.curve, device.value.rating, device.value.leakage, device.value.rcdClass],
   () => {
@@ -42,7 +45,7 @@ watch(
 )
 const POLE_LABELS: Record<number, string> = { 1: '1P', 2: '1P+N / 2P', 3: '3P', 4: '3P+N / 4P' }
 function pickModel(v: unknown) {
-  const e = catalogEntry(v as string)
+  const e = catalogEntry(catalog.value, v as string)
   if (e) applyCatalog(device.value, e)
   else device.value.catalog = undefined
 }
@@ -247,7 +250,7 @@ function circuit() {
           </SelectContent>
         </Select>
       </FormRow>
-      <FormRow :label="t('device.field.cable')"><Input :model-value="device.circuit?.cable ?? ''" placeholder="ВВГнг(А)-LS 3×2.5" @update:model-value="(v) => (circuit().cable = String(v) || undefined)" /></FormRow>
+      <FormRow :label="t('device.field.cable')"><Input :model-value="device.circuit?.cable ?? ''" placeholder="NYM-J 3×2.5" @update:model-value="(v) => (circuit().cable = String(v) || undefined)" /></FormRow>
       <div class="grid grid-cols-2 gap-3">
         <FormRow :label="t('device.field.section')">
           <Select :model-value="device.circuit?.crossSection ? String(device.circuit.crossSection) : '__'" @update:model-value="(v) => (circuit().crossSection = v === '__' ? undefined : Number(v))">

@@ -105,6 +105,7 @@
     "createSubmit": "Anlegen",
     "encrypted": "„{name}“ ist verschlüsselt. Passwort eingeben.",
     "invalid": "Datei konnte nicht gelesen werden",
+    "newer": "Die Datei stammt aus einer neueren Version der App. Bitte die App aktualisieren.",
     "replaceDraft": "„{name}“ öffnen? Nicht gespeicherte Änderungen im Entwurf gehen verloren."
   },
   "device": {

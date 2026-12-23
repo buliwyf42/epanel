@@ -105,6 +105,7 @@
     "createSubmit": "Crear",
     "encrypted": "«{name}» está cifrado. Introduce la contraseña.",
     "invalid": "No se ha podido leer el archivo",
+    "newer": "El archivo es de una versión más reciente de la aplicación. Actualiza la aplicación.",
     "replaceDraft": "¿Abrir «{name}»? Se perderán los cambios sin guardar del borrador."
   },
   "device": {
