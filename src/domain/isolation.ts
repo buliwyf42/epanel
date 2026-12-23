@@ -63,6 +63,8 @@ export interface Wiring {
   sources(id: string): Sources
   conflicts(id: string): Unclear[]
   tiedOutputs(d: Device): Unclear[]
+  // the feeders of a device that it feeds itself
+  loopFeeders(id: string): string[]
 }
 
 export function createIsolation(g: PowerGraph) {
@@ -147,6 +149,18 @@ export function createIsolation(g: PowerGraph) {
     return [...seen]
   }
 
+  // devices that feed each other: where the power really comes in is missing from the data, and it may be at any of them.
+  // Blocks bridged to the device count as the device
+  const loopCache = new Map<string, string[]>()
+  function loopFeeders(id: string): string[] {
+    const hit = loopCache.get(id)
+    if (hit) return hit
+    const same = bridged(id).map((m) => m.id)
+    const own = sources(id).ids.filter((x) => closure(x).some((y) => same.includes(y)))
+    loopCache.set(id, own)
+    return own
+  }
+
   function conflicts(id: string): Unclear[] {
     return sources(id).overridden.flatMap(({ device, upstream }) => (closure(id).includes(upstream) ? [] : [{ code: 'conflict' as const, device, other: upstream }]))
   }
@@ -166,7 +180,7 @@ export function createIsolation(g: PowerGraph) {
     return out
   }
 
-  const wiring: Wiring = { g, sources, conflicts, tiedOutputs }
+  const wiring: Wiring = { g, sources, conflicts, tiedOutputs, loopFeeders }
 
   // the switch-off answer has to hold whatever a transfer switch is set to, unlike the simulation
   const deadWithout = (id: string, off: readonly Device[]) => simulate(wiring, new Set(off.map((d) => d.id)), true).powered(id) === 'dead'
@@ -223,7 +237,11 @@ export function createIsolation(g: PowerGraph) {
     // one of several feeders can sit above all the others; then it is the whole answer
     const sole = unclear.size ? undefined : [...required.values()].find((d) => cuts(id, d.id))
     const must = sole ? [sole] : [...required.values()]
-    if (!unclear.size && !deadWithout(id, must)) note({ code: 'back-feed', device: id })
+    if (!unclear.size && !deadWithout(id, must)) {
+      const looped = [...done].filter((x) => loopFeeders(x).length > 0)
+      if (looped.length) for (const device of looped) note({ code: 'loop', device })
+      else note({ code: 'back-feed', device: id })
+    }
     return {
       required: must,
       alternatives: above.filter((d) => !must.includes(d) && !(sole && required.has(d.id)) && cuts(id, d.id) && deadWithout(id, [d])),
@@ -256,7 +274,6 @@ export function createIsolation(g: PowerGraph) {
       if (cur === main?.id) return false
       const s = sources(cur)
       for (const u of [...s.unclear, ...conflicts(cur), ...tiedOutputs(d)]) note(u)
-      if (g.cycles.includes(cur)) note({ code: 'loop', device: cur })
       let open = s.ids.length === 0
       for (const x of s.ids) open = bare(x, cur) || open
       if (open && isolates(d)) {
@@ -267,12 +284,20 @@ export function createIsolation(g: PowerGraph) {
       return open
     }
 
+    const circuits: string[] = []
     for (const d of g.byId.values()) {
+      // also above the main switch: one that feeds its own supply does not cut it
+      if (loopFeeders(d.id).length) note({ code: 'loop', device: d.id })
       if (aboveMain.has(d.id)) continue
       const hasPoints = g.pointsOf(d.id, false).some((p) => !SELV_KINDS.includes(p.kind))
       if (!hasPoints && !(isolates(d) && g.children.get(d.id)?.length)) continue
+      circuits.push(d.id)
       if (main && cuts(d.id, main.id)) continue
       if (bare(d.id, d.id)) note({ code: 'no-source', device: d.id })
+    }
+    if (!unclear.size) {
+      const left = simulate(wiring, new Set(required.keys()), true)
+      for (const device of circuits) if (left.powered(device) !== 'dead') note({ code: 'back-feed', device })
     }
     return { required: [...required.values()], unclear: [...unclear.values()] }
   }
