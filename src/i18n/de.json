@@ -108,6 +108,7 @@
     "replaceDraft": "„{name}“ öffnen? Nicht gespeicherte Änderungen im Entwurf gehen verloren."
   },
   "device": {
+    "rcdPartial": "Nicht auf jeder Einspeisung nachgewiesen ({rcds})",
     "type": {
       "mcb": "Leitungsschutzschalter",
       "rcd": "FI-Schutzschalter",
@@ -601,12 +602,12 @@
         "hint": "„{point}“ ist keinem Automaten zugeordnet."
       },
       "wet-no-rcd": {
-        "title": "Nassbereich ohne FI",
-        "hint": "„{point}“ liegt in einem Nassraum, hat aber keinen FI oder FI/LS mit höchstens 30 mA davor. Das ist Pflicht."
+        "title": "Nassbereich ohne durchgängigen FI-Schutz",
+        "hint": "„{point}“ liegt in einem Nassraum, aber nicht für jede Einspeisung ist ein FI oder FI/LS mit höchstens 30 mA nachgewiesen. Das ist Pflicht."
       },
       "socket-no-rcd": {
-        "title": "Steckdose ohne FI",
-        "hint": "„{point}“ ist nicht durch einen 30-mA-FI geschützt. Steckdosenstromkreise brauchen einen."
+        "title": "Steckdose ohne durchgängigen FI-Schutz",
+        "hint": "Nicht für jede Einspeisung von „{point}“ ist ein FI mit höchstens 30 mA nachgewiesen. Steckdosenstromkreise brauchen einen."
       },
       "rcd-class": {
         "title": "FI Typ AC vor Inverter-Geräten",

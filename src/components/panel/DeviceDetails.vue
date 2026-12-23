@@ -11,6 +11,7 @@ import CheckItem from '@/components/common/CheckItem.vue'
 import { POINT_ICONS } from '@/components/common/kinds'
 import FloorPlan from '@/components/plan/FloorPlan.vue'
 import { catalogEntry, orderNoFor } from '@/domain/catalog'
+import { createIsolation } from '@/domain/isolation'
 import { locate, placeText } from '@/domain/layout'
 import { deviceLoad } from '@/domain/load'
 import { isoDay } from '@/domain/maintenance'
@@ -46,7 +47,15 @@ const points = computed(() => data.graph?.pointsOf(props.id, true) ?? [])
 const pointIds = computed(() => new Set(points.value.map((p) => p.id)))
 const load = computed(() => (device.value && data.graph ? deviceLoad(data.graph, device.value, data.data!.supply.voltage) : null))
 const checks = computed(() => data.checks.filter((c) => c.device === props.id))
-const rcd = computed(() => data.graph?.rcdChain(props.id)[0])
+const isolation = computed(() => (data.graph ? createIsolation(data.graph) : undefined))
+// the RCDs on every way up, and a plain word where they do not cover all of them. Its own RCD is in the specs already
+const rcd = computed(() => {
+  const rcds = isolation.value?.rcdsOf(props.id) ?? []
+  const names = rcds.map((r) => `${r.id} · ${r.leakage ?? '?'} mA`).join(', ')
+  if (!rcds.length) return undefined
+  if (!isolation.value!.rcdProtected(props.id)) return t('device.rcdPartial', { rcds: names })
+  return rcds[0]!.id === props.id ? undefined : names
+})
 // each terminal with every device it is linked to, whichever end stored the link
 const terminalRows = computed(() =>
   (device.value?.terminals ?? []).map((tt) => ({
@@ -88,7 +97,7 @@ const specs = computed(() => {
   if (d.breaking) rows.push([t('device.field.breaking'), `${d.breaking} kA`])
   if (d.phase) rows.push([t('device.field.phase'), d.phase])
   if (d.entity) rows.push([t('device.field.entity'), d.entity])
-  if (rcd.value && rcd.value.id !== d.id) rows.push([t('device.field.rcd'), `${rcd.value.id} · ${rcd.value.leakage ?? '?'} mA`])
+  if (rcd.value) rows.push([t('device.field.rcd'), rcd.value])
   return rows
 })
 

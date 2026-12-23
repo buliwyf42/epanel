@@ -2,7 +2,7 @@
 // this walks every documented phase feeder, both inputs of a transfer switch, and says so when the data leaves a gap:
 // a missing breaker in the answer is worse than no answer.
 import type { PowerGraph } from './graph'
-import { isolates, type Device, type PanelData, type PointKind, type Terminal } from './model'
+import { isolates, RCD_TYPES, type Device, type PanelData, type PointKind, type Terminal } from './model'
 import { simulate, type Simulation } from './simulation'
 import { feedGroups, isNeutral, refKey, type TerminalRef } from './terminals'
 
@@ -277,5 +277,40 @@ export function createIsolation(g: PowerGraph) {
     return { required: [...required.values()], unclear: [...unclear.values()] }
   }
 
-  return { isolate, isolateAll, conflicts, simulate: (off: ReadonlySet<string>): Simulation => simulate(wiring, off) }
+  // the nearest device of these types on every way up. Both inputs of a transfer switch count
+  function nearest(id: string, types: readonly Device['type'][]): Device[] {
+    const out: Device[] = []
+    const seen = new Set([id])
+    for (const cur of seen) {
+      const d = cur === id ? undefined : g.byId.get(cur)
+      if (d && types.includes(d.type)) out.push(d)
+      else for (const x of sources(cur).ids) seen.add(x)
+    }
+    return out
+  }
+
+  // the RCDs that watch the output of a device: its own, else the nearest on every way up. Not a proof of protection
+  function rcdsOf(id: string): Device[] {
+    const d = g.byId.get(id)
+    return d && RCD_TYPES.includes(d.type) ? [d] : nearest(id, RCD_TYPES)
+  }
+
+  // an RCD that feeds itself: its real supply is missing from the data, and switched off it would prove its own loop dead
+  const inLoop = (id: string) => sources(id).ids.some((x) => closure(x).includes(id))
+
+  // every phase path passes an RCD exactly when nothing is left alive with all of them off. The simulation says dead only
+  // when that is proven, so a gap in the data, a bypass or back-feed is no protection. Against a limit, an RCD whose
+  // residual current is not entered does not count either
+  const withoutRcds = new Map<number | undefined, Simulation>()
+  function rcdProtected(id: string, maxLeakage?: number): boolean {
+    let sim = withoutRcds.get(maxLeakage)
+    if (!sim) {
+      const rcds = [...g.byId.values()].filter((d) => RCD_TYPES.includes(d.type) && !inLoop(d.id) && (maxLeakage === undefined || (d.leakage !== undefined && d.leakage <= maxLeakage)))
+      sim = simulate(wiring, new Set(rcds.map((d) => d.id)), true)
+      withoutRcds.set(maxLeakage, sim)
+    }
+    return sim.powered(id) === 'dead'
+  }
+
+  return { isolate, isolateAll, conflicts, sources, nearest, rcdsOf, rcdProtected, simulate: (off: ReadonlySet<string>): Simulation => simulate(wiring, off) }
 }

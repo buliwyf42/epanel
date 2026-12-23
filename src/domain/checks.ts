@@ -38,10 +38,6 @@ const OVERCURRENT: readonly Device['type'][] = ['mcb', 'rcbo', 'afdd', 'fuse', '
 const INVERTER_PROFILES = new Set(['washer', 'dishwasher', 'cooktop', 'inverter-ac', 'ev'])
 const LEVEL_ORDER: Record<CheckLevel, number> = { error: 0, warn: 1, info: 2 }
 
-function nearestUpstream(g: PowerGraph, id: string, types: readonly Device['type'][]): Device | undefined {
-  return g.ancestors(id).find((a) => types.includes(a.type))
-}
-
 export function runChecks(data: PanelData, g: PowerGraph): CheckResult[] {
   const out: CheckResult[] = []
   const voltage = data.supply.voltage
@@ -87,26 +83,26 @@ export function runChecks(data: PanelData, g: PowerGraph): CheckResult[] {
       else if (load.utilization !== undefined && load.utilization > 0.8)
         out.push({ level: 'warn', code: 'load-high', device: d.id, params: { current: round1(load.currentA), rating: d.rating } })
 
-      const up = nearestUpstream(g, d.id, OVERCURRENT)
-      if (up?.rating && d.rating > up.rating)
-        out.push({ level: 'error', code: 'selectivity-over', device: d.id, params: { rating: d.rating, upstream: up.id, upRating: up.rating } })
-      else if (up?.rating && d.rating === up.rating)
-        out.push({ level: 'warn', code: 'selectivity-equal', device: d.id, params: { rating: d.rating, upstream: up.id } })
+      for (const up of isolation.nearest(d.id, OVERCURRENT)) {
+        if (up.rating && d.rating > up.rating)
+          out.push({ level: 'error', code: 'selectivity-over', device: d.id, params: { rating: d.rating, upstream: up.id, upRating: up.rating } })
+        else if (up.rating && d.rating === up.rating)
+          out.push({ level: 'warn', code: 'selectivity-equal', device: d.id, params: { rating: d.rating, upstream: up.id } })
+      }
     }
 
     if (d.type === 'rcd' && d.rating) {
-      const up = nearestUpstream(g, d.id, OVERCURRENT)
-      if (up?.rating && d.rating < up.rating) {
-        const downstreamSum = (g.children.get(d.id) ?? []).reduce((s, c) => s + (c.rating ?? 0), 0)
-        if (downstreamSum > d.rating)
+      const downstreamSum = data.devices.reduce((s, c) => s + (isolation.sources(c.id).ids.includes(d.id) ? (c.rating ?? 0) : 0), 0)
+      for (const up of isolation.nearest(d.id, OVERCURRENT)) {
+        if (up.rating && d.rating < up.rating && downstreamSum > d.rating)
           out.push({ level: 'warn', code: 'rcd-underrated', device: d.id, params: { rating: d.rating, upstream: up.id, upRating: up.rating } })
       }
     }
 
     if (RCD_TYPES.includes(d.type) && d.leakage) {
-      const upRcd = nearestUpstream(g, d.id, RCD_TYPES)
-      if (upRcd?.leakage && !(upRcd.selective && upRcd.leakage >= d.leakage * 3))
-        out.push({ level: 'warn', code: 'rcd-cascade', device: d.id, params: { upstream: upRcd.id, leakage: d.leakage, upLeakage: upRcd.leakage } })
+      for (const upRcd of isolation.nearest(d.id, RCD_TYPES))
+        if (upRcd.leakage && !(upRcd.selective && upRcd.leakage >= d.leakage * 3))
+          out.push({ level: 'warn', code: 'rcd-cascade', device: d.id, params: { upstream: upRcd.id, leakage: d.leakage, upLeakage: upRcd.leakage } })
     }
 
     if ((OVERCURRENT.includes(d.type) || d.type === 'rcd') && !d.rating)
@@ -124,18 +120,17 @@ export function runChecks(data: PanelData, g: PowerGraph): CheckResult[] {
       if (!['junction', 'switch', 'panel', 'sensor', 'data'].includes(p.kind)) out.push({ level: 'info', code: 'point-unassigned', point: p.id, params: {} })
       continue
     }
-    const chain = g.rcdChain(p.device)
-    // an RCD with no rating filled in is taken as the household 30 mA, not as missing protection
-    const minLeak = Math.min(...chain.map((c) => c.leakage ?? 30))
+    const guarded = isolation.rcdProtected(p.device, 30)
     // panels and sensors sit on the SELV bus, switches carry no exposed live parts
     const selv = p.kind === 'switch' || p.kind === 'panel' || p.kind === 'sensor' || p.kind === 'data'
-    if (p.room && wetRooms.has(p.room) && !selv && minLeak > 30)
+    if (p.room && wetRooms.has(p.room) && !selv && !guarded)
       out.push({ level: 'error', code: 'wet-no-rcd', point: p.id, device: p.device, params: {} })
-    else if (p.kind === 'socket' && minLeak > 30)
+    else if (p.kind === 'socket' && !guarded)
       out.push({ level: 'warn', code: 'socket-no-rcd', point: p.id, device: p.device, params: {} })
 
-    if (p.profile && INVERTER_PROFILES.has(p.profile) && chain[0]?.rcdClass === 'AC')
-      out.push({ level: 'warn', code: 'rcd-class', point: p.id, device: chain[0].id, params: { profile: p.profile } })
+    if (p.profile && INVERTER_PROFILES.has(p.profile))
+      for (const rcd of isolation.rcdsOf(p.device))
+        if (rcd.rcdClass === 'AC') out.push({ level: 'warn', code: 'rcd-class', point: p.id, device: rcd.id, params: { profile: p.profile } })
   }
 
   checkBus(data, out)

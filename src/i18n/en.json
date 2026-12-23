@@ -108,6 +108,7 @@
     "replaceDraft": "Open \"{name}\"? Unsaved changes in the draft will be lost."
   },
   "device": {
+    "rcdPartial": "Not proven on every feeder ({rcds})",
     "type": {
       "mcb": "Circuit breaker",
       "rcd": "RCD",
@@ -601,12 +602,12 @@
         "hint": "\"{point}\" isn't linked to a breaker."
       },
       "wet-no-rcd": {
-        "title": "Wet zone without RCD",
-        "hint": "\"{point}\" is in a wet room but has no RCD or RCBO of 30 mA or less in front of it. This is mandatory."
+        "title": "Wet zone without full RCD protection",
+        "hint": "\"{point}\" is in a wet room, but the data does not show an RCD or RCBO of 30 mA or less on every feeder. This is mandatory."
       },
       "socket-no-rcd": {
-        "title": "Socket without RCD",
-        "hint": "\"{point}\" isn't protected by a 30 mA RCD. Socket circuits require one."
+        "title": "Socket without full RCD protection",
+        "hint": "The data does not show a 30 mA RCD on every feeder of \"{point}\". Socket circuits require one."
       },
       "rcd-class": {
         "title": "Type AC RCD in front of inverter equipment",

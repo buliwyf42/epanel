@@ -1,5 +1,4 @@
 import type { Device, PanelData, PlanPoint } from './model'
-import { RCD_TYPES } from './model'
 import { combDevices } from './combs'
 import { buildTerminalIndex, effectiveUpstream, liveFeeders, type TerminalIndex } from './terminals'
 
@@ -11,7 +10,6 @@ export interface PowerGraph {
   ancestors(id: string): Device[]
   descendants(id: string): Device[]
   pointsOf(id: string, deep?: boolean): PlanPoint[]
-  rcdChain(id: string): Device[]
   depth(id: string): number
   // the feeder the tree uses: from terminal links when they name one, else the hand-set upstream
   upstreamOf(id: string): string | undefined
@@ -98,14 +96,9 @@ export function buildGraph(input: Pick<PanelData, 'devices' | 'points'> & Partia
     return [own, ...descendants(id).map((d) => pointsByDevice.get(d.id) ?? [])].flat()
   }
 
-  function rcdChain(id: string): Device[] {
-    const self = byId.get(id)
-    return [self, ...ancestors(id)].filter((d): d is Device => !!d && RCD_TYPES.includes(d.type))
-  }
-
   function depth(id: string): number {
     return ancestors(id).length
   }
 
-  return { byId, children, roots, cycles, ancestors, descendants, pointsOf, rcdChain, depth, upstreamOf: (id) => upOf.get(id), feedersOf: feeders, terminals }
+  return { byId, children, roots, cycles, ancestors, descendants, pointsOf, depth, upstreamOf: (id) => upOf.get(id), feedersOf: feeders, terminals }
 }
