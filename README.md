@@ -32,9 +32,12 @@ The interface is available in Russian, English, Serbian (Latin) and Spanish, wit
 
 ## Data security
 
-- Everything lives in one encrypted file, `public/app/panel.enc.json`: AES-256-GCM with a key derived from the password via PBKDF2-SHA256 (310,000 iterations). Photos and documents are inside the same file.
+- Everything lives in one encrypted file, `public/app/panel.enc.json`: AES-256-GCM with a key derived from the password via PBKDF2-SHA256 (600,000 iterations; files saved by older versions keep 310,000 until the next save). Photos and documents are inside the same file.
 - The host has no server or database; decryption happens in the browser.
 - The QR code carries the password in the URL fragment (`#/?k=…`). Browsers never send the fragment to the server, and the app removes the password from the address bar right away.
+- **A new password protects only what you publish from then on.** Git keeps every earlier version, and in a public repository anyone can still download one and open it with the old password, for example from an old QR code. If the old password got out, publish to a new repository and delete the old one. That does not reach copies someone has already made.
+- A remembered password, and with it a remembered GitHub token, can be read by every page on the same address (`https://<user>.github.io` is one address for all your projects). Host the panel on an address of its own if other sites live there, and leave the token unremembered.
+- Links between the panels of a house carry the password only to panels on the same address.
 - Plain YAML/JSON is only for seeding and development. Do not commit it with real data.
 
 ## Get your own

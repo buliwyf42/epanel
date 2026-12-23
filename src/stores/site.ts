@@ -27,8 +27,13 @@ export const useSite = defineStore('site', () => {
     { immediate: true },
   )
 
-  // links carry the key like a QR code does, so moving between panels asks for no password
-  const link = (b: SiteBoard, path: string) => appUrl(b.app, path, data.password)
+  // links carry the key like a QR code does, so moving between panels asks for no password. Only on this host: the
+  // index is not encrypted, and whoever can change it must not be able to have the password sent to a page of theirs
+  function link(b: SiteBoard, path: string): string | undefined {
+    const app = URL.canParse(b.app, document.baseURI) ? new URL(b.app, document.baseURI) : undefined
+    if (!app || !/^https?:$/.test(app.protocol)) return undefined
+    return appUrl(b.app, path, app.origin === new URL(document.baseURI).origin ? data.password : null)
+  }
 
   const fedFrom = computed(() => {
     const f = parseFrom(data.data?.supply.from)
