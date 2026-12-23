@@ -19,6 +19,7 @@ import MarkdownTextarea from './MarkdownTextarea.vue'
 import NumberInput from './NumberInput.vue'
 import SmartForm from './SmartForm.vue'
 import TerminalsForm from './TerminalsForm.vue'
+import { INSTALLATION_METHODS, type InstallationMethod } from '@/domain/ampacity'
 import { applyCatalog, applySeries, catalogEntry, catalogGroups } from '@/domain/catalog'
 import { combDevices } from '@/domain/combs'
 import { createIsolation } from '@/domain/isolation'
@@ -258,6 +259,15 @@ function circuit() {
           </Select>
         </FormRow>
         <FormRow :label="t('device.field.length')"><NumberInput :model-value="device.circuit?.lengthM" optional allow-zero :suffix="t('units.m')" @update:model-value="(v) => (circuit().lengthM = v)" /></FormRow>
+        <FormRow :label="t('device.field.installation')" class="col-span-2">
+          <Select :model-value="device.circuit?.installation ?? '__'" @update:model-value="(v) => (circuit().installation = v === '__' ? undefined : (v as InstallationMethod))">
+            <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="__">—</SelectItem>
+              <SelectItem v-for="m in INSTALLATION_METHODS" :key="m" :value="m">{{ m }} · {{ t(`device.installation.${m}`) }}</SelectItem>
+            </SelectContent>
+          </Select>
+        </FormRow>
       </div>
     </section>
 

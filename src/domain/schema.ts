@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { INSTALLATION_METHODS } from './ampacity'
 import { APPLIANCE_PROFILES, BUS_SYSTEMS, CABLE_TYPES, CHANNEL_FUNCTIONS, CONDUCTORS, DEVICE_TYPES, LOCALES, OPENING_KINDS, POINT_KINDS, ROUTE_KINDS, TERMINAL_ROLES, type ValidationIssue } from './model'
 
 export const LocalizedText = z.union([z.string(), z.partialRecord(z.enum(LOCALES), z.string())])
@@ -33,6 +34,8 @@ export const Circuit = z.object({
   cable: z.string().optional(),
   // mm², copper assumed
   crossSection: z.number().positive().optional(),
+  // how the cable is laid; decides what it carries
+  installation: z.enum(INSTALLATION_METHODS).optional(),
   lengthM: z.number().nonnegative().optional(),
   purpose: LocalizedText.optional(),
 })

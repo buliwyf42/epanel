@@ -8,13 +8,18 @@ import { layoutPanel } from '@/domain/layout'
 import { taskStatuses } from '@/domain/maintenance'
 import { buildSearch } from '@/domain/lookup'
 import { pruneAssets, referenceIssues, type Bundle, type PanelData } from '@/domain/model'
+import { gitBlobSha } from '@/lib/gitSha'
+import { panelKey } from '@/lib/panelStorage'
 import { isDesktop, viewerOnly } from '@/platform'
 
 export type Status = 'idle' | 'loading' | 'locked' | 'ready' | 'empty' | 'error'
 export type Source = 'published' | 'demo' | 'file' | 'new' | 'preview'
 
 const KEY_STORAGE = 'panel.key'
-const DRAFT_KEY = 'panel.draft'
+// drafts were once kept under this name alone, shared by every panel on the host
+const DRAFT = 'panel.draft'
+// `base` is the published file the draft started from, as Git names it
+type StoredDraft = EncryptedEnvelope & { base?: string }
 const DEMO_PASSWORD = 'demo'
 
 // zod and js-yaml come with this module; it loads while the panel downloads and decrypts
@@ -48,6 +53,14 @@ async function idbSafe<T>(op: () => Promise<T>): Promise<T | undefined> {
 
 function clone<T>(v: T): T {
   return structuredClone(toRaw(v))
+}
+
+// whether a draft from the shared key is this panel's: by the panel's id, else by its title
+function samePanel(draft: PanelData | undefined, published: PanelData | undefined): boolean {
+  const a = draft?.meta
+  const b = published?.meta
+  if (!a || !b) return false
+  return a.id || b.id ? a.id === b.id : JSON.stringify(a.title) === JSON.stringify(b.title)
 }
 
 function emptyBundle(title = ''): Bundle {
@@ -91,6 +104,10 @@ export const useData = defineStore('data', () => {
   const password = ref<string | null>(null)
   const file = ref<{ name: string; path?: string } | null>(null)
   const draftSavedAt = ref<number>()
+  // the published file as Git names it: the one loaded or last written here, and the one the draft started from.
+  // Undefined when unknown, e.g. for a panel opened from a file
+  let publishedSha: string | undefined
+  let draftBase: string | undefined
   // bumped on every edit of the draft; a publish or save compares it to know what it actually wrote
   const revision = ref(0)
   // an encrypted file opened from the OS that still needs its password
@@ -136,19 +153,33 @@ export const useData = defineStore('data', () => {
   async function fetchEnvelope(name: string): Promise<EncryptedEnvelope | null> {
     const res = await fetch(dataUrl(name), { cache: 'no-cache' })
     if (!res.ok) return null
-    const json: unknown = await res.json()
-    return isEnvelope(json) ? json : null
+    const bytes = new Uint8Array(await res.arrayBuffer())
+    const json: unknown = JSON.parse(new TextDecoder().decode(bytes))
+    if (!isEnvelope(json)) return null
+    publishedSha = source.value === 'published' ? await gitBlobSha(bytes) : undefined
+    return json
   }
 
   async function restoreDraft(pw: string) {
-    const stored = await idbSafe(() => idbGet<EncryptedEnvelope>(DRAFT_KEY))
+    const own = await idbSafe(() => idbGet<StoredDraft>(panelKey(DRAFT)))
+    const stored = own ?? (await idbSafe(() => idbGet<StoredDraft>(DRAFT)))
     if (!stored) return
     try {
       // drafts outlive app updates, so they go through the schema to pick up new defaults;
       // a half-edited draft the schema rejects is still the user's work and is kept as it was
       const raw = await decryptJson<Bundle>(stored, pw)
       const parsed = (await parsing()).bundleFromUnknown(raw)
-      draft.value = parsed.kind === 'bundle' ? parsed.bundle : raw
+      const restored = parsed.kind === 'bundle' ? parsed.bundle : raw
+      if (!own) {
+        // another panel's draft stays where it is until that panel is opened
+        if (!samePanel(restored.data, published.value?.data)) return
+        await idbSafe(async () => {
+          await idbSet(panelKey(DRAFT), stored)
+          await idbDel(DRAFT)
+        })
+      }
+      draftBase = stored.base
+      draft.value = restored
       dirty.value = true
     } catch {
       // a draft encrypted with another password belongs to someone else on this device
@@ -166,6 +197,7 @@ export const useData = defineStore('data', () => {
     dirty.value = false
     password.value = null
     file.value = null
+    publishedSha = draftBase = undefined
     try {
       if (opts.demo) {
         source.value = 'demo'
@@ -237,6 +269,7 @@ export const useData = defineStore('data', () => {
   function startDraft(): Bundle {
     if (!draft.value) {
       const base = published.value ?? emptyBundle()
+      draftBase = publishedSha
       draft.value = clone(base)
       dirty.value = false
     }
@@ -247,7 +280,13 @@ export const useData = defineStore('data', () => {
     cancelAutosave()
     draft.value = null
     dirty.value = false
-    await idbSafe(() => idbDel(DRAFT_KEY))
+    draftBase = publishedSha
+    await idbSafe(() => idbDel(panelKey(DRAFT)))
+  }
+
+  // the file now in the repository is ours; edits made during the upload build on it as well
+  function markPublished(sha: string) {
+    publishedSha = draftBase = sha
   }
 
   // `since` is the revision that was written out; edits made while the upload or the save dialog
@@ -282,7 +321,7 @@ export const useData = defineStore('data', () => {
         // fewer PBKDF2 rounds than the published file: this runs on every edit and stays on the device
         const env = await encryptJson(clone(b), pw, 60_000)
         if (generation !== saveGeneration || draft.value !== b) return
-        await idbSafe(() => idbSet(DRAFT_KEY, env))
+        await idbSafe(() => idbSet(panelKey(DRAFT), { ...env, base: draftBase } satisfies StoredDraft))
         draftSavedAt.value = Date.now()
       }, 1200)
     },
@@ -301,6 +340,7 @@ export const useData = defineStore('data', () => {
   function adoptBundle(b: Bundle, pw: string | null, src: Source, f: { name: string; path?: string } | null = null, env: EncryptedEnvelope | null = null) {
     // lock() goes back to whatever envelope is left here, so a plain file or a new panel must not keep the last one
     envelope.value = env
+    publishedSha = draftBase = undefined
     published.value = b
     draft.value = null
     dirty.value = false
@@ -353,6 +393,9 @@ export const useData = defineStore('data', () => {
         return { ok: false, reason: pw ? 'wrong-password' : 'needs-password' }
       }
     } else bundle = parsed.bundle
+    if (!draft.value) draftBase = publishedSha
+    // an import is an edit too: a publish still running must not take it for what it uploaded
+    revision.value++
     draft.value = bundle
     dirty.value = true
     return { ok: true }
@@ -397,6 +440,8 @@ export const useData = defineStore('data', () => {
     startDraft,
     discardDraft,
     commitDraft,
+    markPublished,
+    publishBase: () => draftBase,
     exportEnvelope,
     loadText,
     importIntoDraft,

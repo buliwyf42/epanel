@@ -172,6 +172,7 @@
       "class": "tip",
       "cable": "Kabl",
       "section": "Presek",
+      "installation": "Način polaganja",
       "length": "Dužina strujnog kola",
       "model": "Model",
       "phase": "Faza",
@@ -181,6 +182,13 @@
       "entityHint": "Npr. senzor snage ovog strujnog kola. Prikazuje se u detaljima, sa linkom ako je adresa Home Assistanta zadata.",
       "orderNo": "Kataloški broj",
       "breaking": "Prekidna moć"
+    },
+    "installation": {
+      "A1": "Provodnici u cevi u izolovanom zidu",
+      "A2": "Kabl u cevi u izolovanom zidu",
+      "B1": "Provodnici u cevi na zidu ili u zidu",
+      "B2": "Kabl u cevi ili kanalu na zidu ili u zidu",
+      "C": "Kabl u malteru ili direktno na zidu"
     },
     "place": "Red {row}, {pos}. sleva",
     "placeStrip": "Letva sa stezaljkama, {pos}. sleva",
@@ -572,11 +580,15 @@
       },
       "cable-overload": {
         "title": "Osigurač prevelik za kabl",
-        "hint": "{rating} A na kablu od {section} mm²: kabl će se pregrejati pre nego što osigurač izbaci. Za ovaj presek granica je {max} A."
+        "hint": "{rating} A na kablu od {section} mm²: kabl će se pregrejati pre nego što osigurač izbaci. Podnosi najviše {max} A."
       },
       "cable-marginal": {
         "title": "Osigurač na granici za kabl",
-        "hint": "{rating} A na {section} mm² prihvatljivo je samo u dobrim uslovima polaganja. Preporučuje se {max} A."
+        "hint": "{rating} A na {section} mm²: zavisno od polaganja kabl podnosi od {min} do {max} A. Unesite način polaganja strujnog kola da bi odgovor bio jasan."
+      },
+      "cable-thin": {
+        "title": "Kabl je pretanak",
+        "hint": "{section} mm² na {rating} A: fiksnim vodovima za utičnice, svetla i uređaje treba najmanje {min} mm²."
       },
       "cable-unknown": {
         "title": "Presek kabla nije unet",
@@ -629,6 +641,10 @@
       "socket-no-rcd": {
         "title": "Utičnica bez potpune FID zaštite",
         "hint": "Podaci ne potvrđuju FID sklopku od 30 mA za svako napajanje za „{point}“. Za strujna kola utičnica ona je obavezna."
+      },
+      "light-no-rcd": {
+        "title": "Svetlo bez potpune FID zaštite",
+        "hint": "Podaci ne potvrđuju FID sklopku od 30 mA za svako napajanje za „{point}“. U Nemačkoj je obavezna za nova kola rasvete u stanovima od 2018. (DIN VDE 0100-410); starije instalacije mogu biti dozvoljene bez nje."
       },
       "rcd-class": {
         "title": "FID tipa AC ispred inverterskih uređaja",
@@ -690,7 +706,7 @@
     "rules": {
       "cable": {
         "title": "Presek kabla i nazivna struja osigurača",
-        "body": "Osigurač štiti kabl, a ne uređaj. Bakar u zidu: 1,5 mm² do 10 A, 2,5 mm² do 16 A, 4 mm² do 25 A, 6 mm² do 32 A. Veći osigurač dozvoljava da se kabl pregreje."
+        "body": "Osigurač štiti kabl, a ne uređaj. Koliko bakar podnosi zavisi od polaganja: 1,5 mm² jednofazno 14 do 19,5 A, 2,5 mm² 18,5 do 27 A. Računa se sa 30 °C i kablom koji je položen sam; polaganje u snopu i toplota smanjuju vrednosti i nisu uzeti u obzir."
       },
       "load": {
         "title": "Opterećenje strujnog kola",
@@ -1118,6 +1134,7 @@
       "publishedHint": "Sajt se ažurira kada GitHub Actions završi.",
       "commit": "Komit",
       "failed": "Objavljivanje nije uspelo",
+      "conflict": "U {target} je verzija na kojoj se ovaj nacrt ne zasniva. Ipak zameniti? Izmene koje postoje samo tamo nestaće sa sajta.",
       "badToken": "Token nije ispravan ili nema pravo upisa",
       "notFound": "Repozitorijum ili grana nisu pronađeni",
       "manual": "Možete i ručno: preuzmite panel.enc.json i zamenite {path} u repozitorijumu.",

@@ -2,7 +2,8 @@ import Fuse from 'fuse.js'
 import { describe, expect, it } from 'vitest'
 import { makeBundle, parseText, toYaml } from '../bundle'
 import { pruneAssets, resolveAsset } from '../model'
-import { maxRatingFor, runChecks } from '../checks'
+import { ampacity } from '../ampacity'
+import { runChecks } from '../checks'
 import { decryptJson, encryptJson, isEnvelope, WrongPasswordError } from '../crypto'
 import { buildGraph } from '../graph'
 import { createIsolation } from '../isolation'
@@ -105,10 +106,44 @@ describe('load', () => {
 describe('checks', () => {
   const codes = (d: ReturnType<typeof tiny>) => runChecks(d, buildGraph(d)).map((r) => `${r.level}:${r.code}:${r.point ?? r.device}`)
 
-  it('maps cable sections to breaker limits', () => {
-    expect(maxRatingFor(1.5)?.nominal).toBe(10)
-    expect(maxRatingFor(2.5)?.nominal).toBe(16)
-    expect(maxRatingFor(0.5)).toBeUndefined()
+  it('maps cable sections to what they carry', () => {
+    expect(ampacity(1.5, 2)).toEqual({ min: 14, max: 19.5 })
+    expect(ampacity(1.5, 3, 'B2')).toEqual({ min: 15, max: 15 })
+    expect(ampacity(3, 2, 'C')).toEqual({ min: 27, max: 27 })
+    expect(ampacity(1, 2)).toBeUndefined()
+  })
+
+  // A2 of the fixture with another breaker, cable and way of laying it
+  const cable = (rating: number, crossSection: number, installation?: 'A2' | 'B2' | 'C', poles = 1) => {
+    const d = tiny()
+    Object.assign(d.devices[3]!, { rating, poles, circuit: { crossSection, installation } })
+    return codes(d).filter((c) => c.includes(':cable-'))
+  }
+
+  it('judges B16 on 1.5 mm² by how the cable is laid', () => {
+    expect(cable(16, 1.5)).toEqual(['warn:cable-marginal:A2'])
+    expect(cable(16, 1.5, 'C')).toEqual([])
+    expect(cable(16, 1.5, 'B2')).toEqual([])
+    expect(cable(16, 1.5, 'A2')).toEqual(['error:cable-overload:A2'])
+    // three loaded conductors heat each other
+    expect(cable(16, 1.5, 'B2', 3)).toEqual(['error:cable-overload:A2'])
+    expect(cable(20, 1.5)).toEqual(['error:cable-overload:A2'])
+  })
+
+  it('reports cables below the smallest size for fixed wiring', () => {
+    expect(cable(16, 0.75)).toEqual(['error:cable-thin:A2'])
+    expect(cable(16, 0.75, 'C')).toEqual(['error:cable-thin:A2'])
+    expect(cable(6, 1)).toEqual(['warn:cable-thin:A2'])
+  })
+
+  it('warns about a light without RCD protection outside wet rooms', () => {
+    const d = tiny()
+    expect(codes(d)).not.toContain('warn:light-no-rcd:p2')
+    d.devices[3]!.upstream = 'Q0'
+    expect(codes(d)).toContain('warn:light-no-rcd:p2')
+    d.points[1]!.room = 'bath'
+    expect(codes(d)).toContain('error:wet-no-rcd:p2')
+    expect(codes(d)).not.toContain('warn:light-no-rcd:p2')
   })
 
   it('accepts a sane panel', () => {

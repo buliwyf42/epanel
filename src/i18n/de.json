@@ -172,6 +172,7 @@
       "class": "Typ",
       "cable": "Leitung",
       "section": "Querschnitt",
+      "installation": "Verlegeart",
       "length": "Leitungslänge",
       "model": "Modell",
       "phase": "Phase",
@@ -181,6 +182,13 @@
       "entityHint": "Z. B. der Leistungssensor dieses Stromkreises. Steht in den Details, mit Link, sobald die Home-Assistant-Adresse gesetzt ist.",
       "orderNo": "Bestellnummer",
       "breaking": "Schaltvermögen"
+    },
+    "installation": {
+      "A1": "Einzeladern im Rohr in gedämmter Wand",
+      "A2": "Kabel im Rohr in gedämmter Wand",
+      "B1": "Einzeladern im Rohr auf oder in der Wand",
+      "B2": "Kabel im Rohr oder Kanal auf oder in der Wand",
+      "C": "Kabel direkt in Putz oder auf der Wand"
     },
     "place": "Reihe {row}, Nr. {pos} von links",
     "placeStrip": "Klemmleiste, Nr. {pos} von links",
@@ -572,11 +580,15 @@
       },
       "cable-overload": {
         "title": "Automat zu groß für die Leitung",
-        "hint": "{rating} A an {section} mm²: Die Leitung überhitzt, bevor der Automat auslöst. Grenze für diesen Querschnitt: {max} A."
+        "hint": "{rating} A an {section} mm²: Die Leitung überhitzt, bevor der Automat auslöst. Sie trägt höchstens {max} A."
       },
       "cable-marginal": {
         "title": "Automat an der Grenze der Leitung",
-        "hint": "{rating} A an {section} mm² ist nur bei günstigen Verlegebedingungen zulässig. Empfohlen: {max} A."
+        "hint": "{rating} A an {section} mm²: Je nach Verlegeart trägt die Leitung {min} bis {max} A. Verlegeart beim Stromkreis eintragen, dann ist das Ergebnis eindeutig."
+      },
+      "cable-thin": {
+        "title": "Leitung zu dünn",
+        "hint": "{section} mm² an {rating} A: Feste Leitungen für Steckdosen, Licht und Geräte brauchen mindestens {min} mm²."
       },
       "cable-unknown": {
         "title": "Querschnitt nicht angegeben",
@@ -629,6 +641,10 @@
       "socket-no-rcd": {
         "title": "Steckdose ohne durchgängigen FI-Schutz",
         "hint": "Nicht für jede Einspeisung von „{point}“ ist ein FI mit höchstens 30 mA nachgewiesen. Steckdosenstromkreise brauchen einen."
+      },
+      "light-no-rcd": {
+        "title": "Licht ohne durchgängigen FI-Schutz",
+        "hint": "Nicht für jede Einspeisung von „{point}“ ist ein FI mit höchstens 30 mA nachgewiesen. In Wohnungen ist er für neue Lichtstromkreise seit 2018 vorgeschrieben (DIN VDE 0100-410); ältere Anlagen können ohne zulässig sein."
       },
       "rcd-class": {
         "title": "FI Typ AC vor Inverter-Geräten",
@@ -690,7 +706,7 @@
     "rules": {
       "cable": {
         "title": "Querschnitt und Nennstrom",
-        "body": "Ein Automat schützt die Leitung, nicht das Gerät. Kupfer in der Wand: 1,5 mm² bis 10 A, 2,5 mm² bis 16 A, 4 mm² bis 25 A, 6 mm² bis 32 A. Ein größerer Automat lässt die Leitung überhitzen."
+        "body": "Ein Automat schützt die Leitung, nicht das Gerät. Was Kupfer trägt, hängt von der Verlegeart ab: 1,5 mm² einphasig 14 bis 19,5 A, 2,5 mm² 18,5 bis 27 A. Gerechnet wird mit 30 °C und einer einzeln verlegten Leitung; Häufung und Wärme senken die Werte und sind nicht berücksichtigt."
       },
       "load": {
         "title": "Last je Stromkreis",
@@ -1118,6 +1134,7 @@
       "publishedHint": "Die Seite aktualisiert sich, sobald GitHub Actions fertig ist.",
       "commit": "Commit",
       "failed": "Veröffentlichen fehlgeschlagen",
+      "conflict": "In {target} liegt ein Stand, auf dem dieser Entwurf nicht aufbaut. Trotzdem ersetzen? Änderungen, die nur dort stehen, fehlen danach auf der Seite.",
       "badToken": "Das Token ist ungültig oder hat keine Schreibrechte",
       "notFound": "Repository oder Branch nicht gefunden",
       "manual": "Es geht auch von Hand: panel.enc.json herunterladen und {path} im Repository ersetzen.",

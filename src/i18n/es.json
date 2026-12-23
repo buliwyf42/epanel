@@ -172,6 +172,7 @@
       "class": "tipo",
       "cable": "Cable",
       "section": "Sección",
+      "installation": "Método de instalación",
       "length": "Longitud del circuito",
       "model": "Modelo",
       "phase": "Fase",
@@ -181,6 +182,13 @@
       "entityHint": "P. ej. el sensor de potencia de este circuito. Se muestra en los detalles, con enlace si la dirección de Home Assistant está definida.",
       "orderNo": "Referencia",
       "breaking": "Poder de corte"
+    },
+    "installation": {
+      "A1": "Conductores en tubo en pared aislante",
+      "A2": "Cable en tubo en pared aislante",
+      "B1": "Conductores en tubo sobre o en la pared",
+      "B2": "Cable en tubo o canal sobre o en la pared",
+      "C": "Cable en yeso o directamente sobre la pared"
     },
     "place": "Fila {row}, n.º {pos} desde la izquierda",
     "placeStrip": "Regleta de bornes, n.º {pos} desde la izquierda",
@@ -572,11 +580,15 @@
       },
       "cable-overload": {
         "title": "Automático demasiado grande para el cable",
-        "hint": "{rating} A en un cable de {section} mm²: el cable se sobrecalienta antes de que salte el automático. El límite para esta sección es {max} A."
+        "hint": "{rating} A en un cable de {section} mm²: el cable se sobrecalienta antes de que salte el automático. Soporta como máximo {max} A."
       },
       "cable-marginal": {
         "title": "Automático al límite del cable",
-        "hint": "{rating} A en {section} mm² solo es aceptable en buenas condiciones de instalación. Se recomiendan {max} A."
+        "hint": "{rating} A en {section} mm²: según la instalación, el cable soporta de {min} a {max} A. Indica el método de instalación del circuito para tener una respuesta clara."
+      },
+      "cable-thin": {
+        "title": "Cable demasiado fino",
+        "hint": "{section} mm² con {rating} A: la instalación fija para enchufes, luces y aparatos necesita al menos {min} mm²."
       },
       "cable-unknown": {
         "title": "Sección del cable sin indicar",
@@ -629,6 +641,10 @@
       "socket-no-rcd": {
         "title": "Enchufe sin protección diferencial completa",
         "hint": "Los datos no demuestran un diferencial de 30 mA en todas las alimentaciones de «{point}». Los circuitos de enchufes lo necesitan."
+      },
+      "light-no-rcd": {
+        "title": "Luz sin protección diferencial completa",
+        "hint": "Los datos no demuestran un diferencial de 30 mA en todas las alimentaciones de «{point}». En Alemania es obligatorio en los circuitos de alumbrado nuevos de viviendas desde 2018 (DIN VDE 0100-410); las instalaciones antiguas pueden estar permitidas sin él."
       },
       "rcd-class": {
         "title": "Diferencial tipo AC delante de equipos inverter",
@@ -690,7 +706,7 @@
     "rules": {
       "cable": {
         "title": "Sección del cable y calibre del automático",
-        "body": "El automático protege el cable, no el aparato. Cobre empotrado: 1,5 mm² hasta 10 A, 2,5 mm² hasta 16 A, 4 mm² hasta 25 A, 6 mm² hasta 32 A. Un automático mayor deja que el cable se sobrecaliente."
+        "body": "El automático protege el cable, no el aparato. Lo que soporta el cobre depende de la instalación: 1,5 mm² monofásico de 14 a 19,5 A, 2,5 mm² de 18,5 a 27 A. Se calcula con 30 °C y un cable solo; el agrupamiento y el calor reducen los valores y no se tienen en cuenta."
       },
       "load": {
         "title": "Carga del circuito",
@@ -1118,6 +1134,7 @@
       "publishedHint": "La web se actualizará cuando termine GitHub Actions.",
       "commit": "Commit",
       "failed": "No se ha podido publicar",
+      "conflict": "En {target} hay una versión en la que este borrador no se basa. ¿Sustituirla de todos modos? Los cambios que solo estén allí desaparecerán del sitio.",
       "badToken": "El token no es válido o no tiene permiso de escritura",
       "notFound": "No se ha encontrado el repositorio o la rama",
       "manual": "También puedes hacerlo a mano: descarga panel.enc.json y reemplaza {path} en el repositorio.",
