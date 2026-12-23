@@ -64,6 +64,7 @@ async function submit() {
             </button>
           </div>
           <p v-if="data.error === 'wrong-password'" class="text-sm text-destructive">{{ $t('unlock.wrong') }}</p>
+          <p v-else-if="data.error" class="text-sm text-destructive">{{ $t(data.error === 'newer' ? 'start.newer' : 'start.invalid') }}</p>
         </div>
         <label class="flex items-center gap-2 text-sm">
           <Checkbox v-model="remember" />

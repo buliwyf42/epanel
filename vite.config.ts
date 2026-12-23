@@ -1,5 +1,5 @@
 import { fileURLToPath, URL } from 'node:url'
-import { readFileSync, rmSync } from 'node:fs'
+import { readdirSync, readFileSync, rmSync } from 'node:fs'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import VueI18nPlugin from '@intlify/unplugin-vue-i18n/vite'
@@ -22,7 +22,7 @@ const repoUrl = process.env.GITHUB_REPOSITORY ? `https://github.com/${process.en
 // The locale messages and the zod parser are dynamic imports, so the browser would only discover them
 // after main.js runs. Preloading them from the HTML saves that round trip on every cold start.
 function preloadStartupChunks(): Plugin {
-  const locales = ['ru', 'en', 'sr', 'es']
+  const locales = readdirSync(page('./src/i18n')).flatMap((f) => (f.endsWith('.json') ? [f.slice(0, -5)] : []))
   return {
     name: 'preload-startup-chunks',
     apply: 'build',
@@ -32,12 +32,14 @@ function preloadStartupChunks(): Plugin {
         if (!ctx.bundle) return html
         const chunks = Object.values(ctx.bundle).flatMap((c) => (c.type === 'chunk' ? [c] : []))
         const url = (file: string) => base + file
-        // compiled locale chunks get anonymous virtual ids, so they are told apart by one of their strings
+        // a locale chunk is named after its file or after the plugin that compiled it, depending on the plugin's version;
+        // one of its strings tells which it is
         const files: Record<string, string> = {}
         for (const l of locales) {
           const marker = (JSON.parse(readFileSync(page(`./src/i18n/${l}.json`), 'utf8')) as { common: { loading: string } }).common.loading
-          const chunk = chunks.find((c) => c.fileName.includes('intlify') && c.code.includes(marker))
-          if (chunk) files[l] = url(chunk.fileName)
+          const chunk = chunks.find((c) => (c.name === l || c.fileName.includes('intlify')) && c.code.includes(marker))
+          if (!chunk) throw new Error(`no chunk found for the locale ${l}, it would not be preloaded`)
+          files[l] = url(chunk.fileName)
         }
         const parser = chunks.find((c) => c.moduleIds.some((m) => m.endsWith('/src/domain/bundle.ts')))
         const pick = `(function(){var f=${JSON.stringify(files)},l;try{l=localStorage.getItem('panel.locale')}catch(e){}l=f[l]?l:(navigator.language||'').slice(0,2);if(!f[l])l='ru';var e=document.createElement('link');e.rel='modulepreload';e.href=f[l];document.head.appendChild(e)})()`

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { applyCatalog, CATALOG, catalogEntry, catalogGroups, orderNoFor } from '../catalog'
+import { CATALOG } from '@/catalog'
+import { applyCatalog, catalogEntry, catalogGroups, orderNoFor } from '../catalog'
 import { BUS_SYSTEMS, DEVICE_TYPES } from '../model'
 import { runChecks } from '../checks'
 import { buildGraph } from '../graph'
@@ -59,14 +60,14 @@ describe('device catalog', () => {
 
   it('loads every maker file and groups a type by maker', () => {
     expect(new Set(CATALOG.map((e) => e.brand))).toEqual(new Set(['ABB', 'Condor', 'DEHN', 'Doepke', 'ETI', 'Fronius', 'Hager', 'Kopp', 'Pollmann', 'Shelly', 'Siemens']))
-    const mcb = catalogGroups('mcb')
+    const mcb = catalogGroups(CATALOG, 'mcb')
     expect(mcb.map((g) => g.brand)).toEqual(['ABB', 'Doepke', 'ETI', 'Hager', 'Kopp', 'Shelly', 'Siemens'])
     expect(mcb.find((g) => g.brand === 'Shelly')!.entries.map((e) => e.model)).toEqual(['Pro CB'])
   })
 
   it('copies the maker data and keeps the links of terminals with the same id', () => {
     const d = Device.parse({ id: 'FI1', type: 'rcd', model: 'old', poles: 4, rating: 40, leakage: 30, rcdClass: 'A', terminals: [{ id: '1/2', role: 'in', to: 'XB.A1', crossSection: 10 }, { id: 'x', role: 'in' }] })
-    const e = catalogEntry('abb-f200')!
+    const e = catalogEntry(CATALOG, 'abb-f200')!
     applyCatalog(d, e)
     expect(d).toMatchObject({ catalog: 'abb-f200', brand: 'ABB', model: 'F204 A-40/0,03', poles: 4, width: 4, rating: 40, leakage: 30 })
     expect(orderNoFor(d, e)).toBe('2CSF204101R1400')
@@ -82,7 +83,7 @@ describe('device catalog', () => {
   })
 
   it('fits a device into a series and derives model, width, terminals and order number', () => {
-    const e = catalogEntry('shelly-pro-cb')!
+    const e = catalogEntry(CATALOG, 'shelly-pro-cb')!
     const d = Device.parse({ id: 'Q1', type: 'mcb', poles: 3, rating: 20, terminals: [{ id: '2', side: 'bottom', role: 'out', to: 'X.1' }] })
     applyCatalog(d, e)
     // 20 A is not in the range: the first rating is taken, poles and curve fit
@@ -94,8 +95,8 @@ describe('device catalog', () => {
   it('names Doepke and Hager variants as the makers do', () => {
     const fit = (id: string, v: object) => {
       const d = Device.parse({ id: 'X', type: 'mcb', ...v })
-      applyCatalog(d, catalogEntry(id)!)
-      return { model: d.model, orderNo: orderNoFor(d, catalogEntry(id)!), width: d.width }
+      applyCatalog(d, catalogEntry(CATALOG, id)!)
+      return { model: d.model, orderNo: orderNoFor(d, catalogEntry(CATALOG, id)!), width: d.width }
     }
     expect(fit('doepke-dls-6h', { poles: 3, curve: 'C', rating: 25 })).toEqual({ model: 'DLS 6h C25-3', orderNo: '09914295', width: 3 })
     expect(fit('abb-s200', { poles: 1, curve: 'B', rating: 16 })).toEqual({ model: 'S201-B16', orderNo: '2CDS251001R1165', width: 1 })
@@ -109,7 +110,7 @@ describe('device catalog', () => {
     // counter-check: an actuator without a bus is taken for KNX and the check fires
     expect(codes(panel({ id: 'KM1', type: 'actuator' }))).toContain('bus-no-psu')
     const d = Device.parse({ id: 'KM1', type: 'actuator' })
-    applyCatalog(d, catalogEntry('shelly-pro-4pm-v1')!)
+    applyCatalog(d, catalogEntry(CATALOG, 'shelly-pro-4pm-v1')!)
     expect(d.smart?.system).toBe('wifi')
     expect(codes(panel(d))).not.toContain('bus-no-psu')
   })

@@ -1,6 +1,7 @@
 import { isEnvelope, type EncryptedEnvelope } from './crypto'
 import type { Bundle, ValidationIssue } from './model'
 import { PanelData, type PanelInput, safeParsePanel } from './schema'
+import { keepUnknown } from './unknown'
 
 export function makeBundle(data: PanelInput, assets: Record<string, string> = {}): Bundle {
   return { format: 'panel-bundle', version: 1, data: PanelData.parse(data), assets }
@@ -14,15 +15,22 @@ export function validateData(data: unknown): ValidationIssue[] {
 export type ParsedInput =
   | { kind: 'bundle'; bundle: Bundle }
   | { kind: 'encrypted'; envelope: EncryptedEnvelope }
-  | { kind: 'invalid'; issues: ValidationIssue[] }
+  // newer: written in a format this version of the app does not know yet
+  | { kind: 'invalid'; issues: ValidationIssue[]; newer?: true }
+
+// raised only when older versions of the app must not open the file any more; a new optional field needs no new version
+const FORMAT_VERSION = 1
 
 export function bundleFromUnknown(raw: unknown): ParsedInput {
   if (isEnvelope(raw)) return { kind: 'encrypted', envelope: raw }
-  const obj = raw as { format?: string; data?: unknown; assets?: Record<string, string> }
+  const obj = raw as { format?: string; version?: unknown; data?: unknown; assets?: Record<string, string> }
+  if ((obj?.format === 'panel-bundle' || obj?.format === 'panel-enc') && typeof obj.version === 'number' && obj.version > FORMAT_VERSION)
+    return { kind: 'invalid', newer: true, issues: [{ path: 'version', message: String(obj.version) }] }
   const isBundle = obj && typeof obj === 'object' && obj.format === 'panel-bundle'
-  const r = safeParsePanel(isBundle ? obj.data : raw)
+  const source = isBundle ? obj.data : raw
+  const r = safeParsePanel(source)
   if (!r.ok) return { kind: 'invalid', issues: r.issues }
-  return { kind: 'bundle', bundle: { format: 'panel-bundle', version: 1, data: r.data, assets: isBundle ? (obj.assets ?? {}) : {} } }
+  return { kind: 'bundle', bundle: { format: 'panel-bundle', version: 1, data: keepUnknown(source, r.data), assets: isBundle ? (obj.assets ?? {}) : {} } }
 }
 
 // js-yaml is only needed for hand-written files, so it stays out of the startup bundle

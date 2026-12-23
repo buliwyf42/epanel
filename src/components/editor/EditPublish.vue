@@ -109,7 +109,7 @@ async function runImport(text: string, pw?: string) {
   } else if (r.reason === 'needs-password' || r.reason === 'wrong-password') {
     pendingImport.value = text
     if (r.reason === 'wrong-password') toast.error(t('unlock.wrong'))
-  } else toast.error(t('start.invalid'), { description: r.details?.slice(0, 3).join('\n') })
+  } else toast.error(t(r.reason === 'newer' ? 'start.newer' : 'start.invalid'), { description: r.details?.slice(0, 3).join('\n') })
 }
 
 const gh = ref(emptyTarget())

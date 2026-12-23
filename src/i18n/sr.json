@@ -105,6 +105,7 @@
     "createSubmit": "Napravi",
     "encrypted": "„{name}“ je šifrovan. Unesite lozinku.",
     "invalid": "Fajl nije moguće pročitati",
+    "newer": "Fajl je iz novije verzije aplikacije. Ažurirajte aplikaciju.",
     "replaceDraft": "Otvoriti „{name}“? Nesačuvane izmene u nacrtu biće izgubljene."
   },
   "device": {

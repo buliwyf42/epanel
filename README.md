@@ -38,6 +38,7 @@ The interface is available in Russian, English, Serbian (Latin) and Spanish, wit
 - **A new password protects only what you publish from then on.** Git keeps every earlier version, and in a public repository anyone can still download one and open it with the old password, for example from an old QR code. If the old password got out, publish to a new repository and delete the old one. That does not reach copies someone has already made.
 - A remembered password, and with it a remembered GitHub token, can be read by every page on the same address (`https://<user>.github.io` is one address for all your projects). Host the panel on an address of its own if other sites live there, and leave the token unremembered.
 - Links between the panels of a house carry the password only to panels on the same address.
+- Fields a version of the app does not know are kept when it saves a file, so a file from a newer version loses nothing. Versions before this one drop them.
 - Plain YAML/JSON is only for seeding and development. Do not commit it with real data.
 
 ## Get your own

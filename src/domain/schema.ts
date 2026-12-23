@@ -96,7 +96,7 @@ export const Device = z.object({
   notes: z.array(Note).default([]),
   photos: z.array(z.string()).default([]),
   smart: Smart.optional(),
-  // catalog entry the maker's data was copied from (src/catalog/devices.json); the values themselves live on the device
+  // catalog entry the maker's data was copied from (src/catalog/); the values themselves live on the device
   catalog: z.string().optional(),
   // reserved for a future live-data adapter (e.g. a Home Assistant entity id)
   entity: z.string().optional(),

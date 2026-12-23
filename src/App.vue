@@ -54,7 +54,7 @@ async function openFromOs(f: { name: string; path?: string; text: string }) {
   if (r.reason === 'needs-password') {
     data.pendingFile = f
     data.status = 'empty'
-  } else toast.error(i18n.global.t('start.invalid'), { description: r.details?.slice(0, 3).join('\n') })
+  } else toast.error(i18n.global.t(r.reason === 'newer' ? 'start.newer' : 'start.invalid'), { description: r.details?.slice(0, 3).join('\n') })
 }
 </script>
 

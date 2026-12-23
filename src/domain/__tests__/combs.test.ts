@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { removeDevice, renameDevice } from '@/editor/ops'
 import { runChecks } from '../checks'
 import { defaultSpan, orientUnderCombs, placeCombs, type OrientMemory } from '../combs'
+import { CATALOG } from '@/catalog'
 import { applyCatalog, catalogEntry } from '../catalog'
 import { buildGraph } from '../graph'
 import { createIsolation } from '../isolation'
@@ -72,7 +73,7 @@ describe('comb busbar', () => {
     expect(buildGraph(d).upstreamOf('F2')).toBe('K1')
     // picking a series value again must not turn the terminals back
     Object.assign(f2, { poles: 1, curve: 'B', rating: 16 })
-    applyCatalog(f2, catalogEntry('abb-s200')!)
+    applyCatalog(f2, catalogEntry(CATALOG, 'abb-s200')!)
     expect(f2.terminals.map((t) => `${t.id}:${t.role}`)).toEqual(['1:out', '2:in'])
     expect(buildGraph(d).upstreamOf('F2')).toBe('K1')
   })
