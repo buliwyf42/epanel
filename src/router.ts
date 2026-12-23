@@ -22,9 +22,12 @@ export type NavName = (typeof ALL_NAV)[number]['name']
 
 export const NAV: readonly (typeof ALL_NAV)[number][] = viewerOnly ? ALL_NAV.filter((n) => n.name !== 'edit') : ALL_NAV
 
+const isPanel = (name: unknown) => name === 'panel' || name === 'device'
+
 export const router = createRouter({
   history: createWebHashHistory(),
-  scrollBehavior: () => ({ top: 0 }),
+  // picking a device only changes the address of the panel page; jumping up would move the panel away under the finger
+  scrollBehavior: (to, from) => (isPanel(to.name) && isPanel(from.name) ? false : { top: 0 }),
   routes: [
     // the desktop editor opens on editing; the viewer itself is its preview window
     editorFirst ? { path: '/', name: 'panel', redirect: '/edit' } : { path: '/', name: 'panel', component: PanelView },

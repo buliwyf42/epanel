@@ -19,6 +19,8 @@ const props = defineProps<{
   focusPoint?: string | null
   selectedRoute?: string | null
   showRoutes?: boolean
+  // cable runs of the selection; shown even when the routes are hidden
+  litRoutes?: Set<string>
 }>()
 const emit = defineEmits<{ point: [id: string]; route: [id: string]; canvas: [] }>()
 
@@ -220,23 +222,21 @@ function build() {
     g.add(mesh)
   }
 
-  if (props.showRoutes !== false) {
-    for (const r of d.value.routes) {
-      const path = routePath(r)
-      if (path.length < 2) continue
-      const curve = new THREE.CurvePath<THREE.Vector3>()
-      for (let i = 1; i < path.length; i++) curve.add(new THREE.LineCurve3(path[i - 1]!, path[i]!))
-      const radius = r.kind === 'conduit' ? 4.5 : r.kind === 'low' ? 1.6 : 2.2
-      const color = r.kind === 'conduit' ? 0x9ca3af : r.kind === 'bus' ? 0x16a34a : r.kind === 'low' ? CABLE_COLORS[r.cables[0]?.type ?? 'other'] : routeColor(r.device)
-      const mesh = new THREE.Mesh(
-        new THREE.TubeGeometry(curve, Math.max(8, path.length * 12), radius, 8, false),
-        new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.2, transparent: true, opacity: r.kind === 'conduit' ? 0.55 : 1 }),
-      )
-      mesh.userData.routeId = r.id
-      mesh.userData.conduit = r.kind === 'conduit'
-      routeMeshes.set(r.id, mesh)
-      g.add(mesh)
-    }
+  for (const r of d.value.routes) {
+    const path = routePath(r)
+    if (path.length < 2) continue
+    const curve = new THREE.CurvePath<THREE.Vector3>()
+    for (let i = 1; i < path.length; i++) curve.add(new THREE.LineCurve3(path[i - 1]!, path[i]!))
+    const radius = r.kind === 'conduit' ? 4.5 : r.kind === 'low' ? 1.6 : 2.2
+    const color = r.kind === 'conduit' ? 0x9ca3af : r.kind === 'bus' ? 0x16a34a : r.kind === 'low' ? CABLE_COLORS[r.cables[0]?.type ?? 'other'] : routeColor(r.device)
+    const mesh = new THREE.Mesh(
+      new THREE.TubeGeometry(curve, Math.max(8, path.length * 12), radius, 8, false),
+      new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.2, transparent: true, opacity: r.kind === 'conduit' ? 0.55 : 1 }),
+    )
+    mesh.userData.routeId = r.id
+    mesh.userData.conduit = r.kind === 'conduit'
+    routeMeshes.set(r.id, mesh)
+    g.add(mesh)
   }
 
   world.value = g
@@ -279,10 +279,12 @@ function applyState() {
   }
   for (const [id, mesh] of routeMeshes) {
     const mat = mesh.material as THREE.MeshStandardMaterial
-    const sel = props.selectedRoute === id
+    const lit = !!props.litRoutes?.has(id)
+    const sel = props.selectedRoute === id || lit
+    mesh.visible = props.showRoutes !== false || lit
     mat.emissiveIntensity = sel ? 0.9 : 0.2
     const base = mesh.userData.conduit ? 0.55 : 1
-    mat.opacity = props.selectedRoute && !sel ? base * 0.25 : base
+    mat.opacity = (props.selectedRoute || props.litRoutes?.size) && !sel ? base * 0.25 : base
   }
   invalidate()
 }
@@ -335,7 +337,7 @@ function pick(e: PointerEvent): THREE.Intersection | undefined {
   const rect = renderer.domElement.getBoundingClientRect()
   ndc.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1)
   raycaster.setFromCamera(ndc, camera)
-  return raycaster.intersectObjects([...pointMeshes.values(), ...routeMeshes.values()], false)[0]
+  return raycaster.intersectObjects([...pointMeshes.values(), ...[...routeMeshes.values()].filter((m) => m.visible)], false)[0]
 }
 
 function onDown(e: PointerEvent) {
@@ -429,8 +431,8 @@ onBeforeUnmount(() => {
 })
 
 // build() recreates the whole scene; while dragging in the editor that would run on every pointer move
-watchDebounced(() => [d.value.rooms, d.value.points, d.value.routes, d.value.plan.wallHeight, d.value.plan.openings, props.showRoutes, isDark.value, locale.value], build, { deep: true, debounce: 120 })
-watch(() => [props.highlightPoints, props.deadPoints, props.unclearPoints, props.focusPoint, props.selectedRoute], applyState)
+watchDebounced(() => [d.value.rooms, d.value.points, d.value.routes, d.value.plan.wallHeight, d.value.plan.openings, isDark.value, locale.value], build, { deep: true, debounce: 120 })
+watch(() => [props.highlightPoints, props.deadPoints, props.unclearPoints, props.focusPoint, props.selectedRoute, props.litRoutes, props.showRoutes], applyState)
 </script>
 
 <template>

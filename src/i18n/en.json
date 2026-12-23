@@ -315,6 +315,23 @@
     "outside": {
       "title": "Outside the panel",
       "account": "Account number:"
+    },
+    "leads": {
+      "title": "Wires of {id}: {n}",
+      "none": "No connections are entered for {id}.",
+      "schematic": "Schematic: the connections are in the data, the actual way inside the panel is not.",
+      "noConductor": "conductor not entered",
+      "byHand": "only “fed from” entered, terminal unknown",
+      "unclear": "not certain",
+      "hide": "Hide",
+      "show": "See the wires in the panel ({n})",
+      "points": "See the points it feeds on the plan ({n})",
+      "doubt": {
+        "unknown-target": "The other end is missing from the data",
+        "conductor-mismatch": "The two ends name different conductors",
+        "conflict": "“Fed from” and the terminals disagree",
+        "direction": "Two outputs joined, direction unknown"
+      }
     }
   },
   "plan": {
@@ -337,7 +354,11 @@
     "simStatus": "Points without power: {n}. Switched off:",
     "deviceHighlight": "Points highlighted: {n}",
     "roomDevices": "Circuits in this room",
-    "wet": "wet zone"
+    "wet": "wet zone",
+    "leads": {
+      "some": "Cable runs entered: {n}",
+      "none": "No cable run is entered for this."
+    }
   },
   "find": {
     "title": "What to switch off?",

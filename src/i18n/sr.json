@@ -315,6 +315,23 @@
     "outside": {
       "title": "Van table",
       "account": "Broj računa:"
+    },
+    "leads": {
+      "title": "Provodnici za {id}: {n}",
+      "none": "Za {id} nisu uneti spojevi.",
+      "schematic": "Šematski: spojevi su u podacima, stvarna putanja u tabli nije.",
+      "noConductor": "provodnik nije unet",
+      "byHand": "uneto samo „Napaja se iz“, klema nepoznata",
+      "unclear": "nije sigurno",
+      "hide": "Sakrij",
+      "show": "Prikaži provodnike u tabli ({n})",
+      "points": "Prikaži na planu šta napaja ({n})",
+      "doubt": {
+        "unknown-target": "Drugi kraj nedostaje u podacima",
+        "conductor-mismatch": "Na krajevima su uneti različiti provodnici",
+        "conflict": "„Napaja se iz“ i kleme su u suprotnosti",
+        "direction": "Spojena dva izlaza, smer nepoznat"
+      }
     }
   },
   "plan": {
@@ -337,7 +354,11 @@
     "simStatus": "Tačaka bez struje: {n}. Isključeni:",
     "deviceHighlight": "Označeno tačaka: {n}",
     "roomDevices": "Strujna kola u ovoj prostoriji",
-    "wet": "vlažna prostorija"
+    "wet": "vlažna prostorija",
+    "leads": {
+      "some": "Unete trase kablova: {n}",
+      "none": "Za ovo nije uneta trasa kabla."
+    }
   },
   "find": {
     "title": "Šta isključiti?",
