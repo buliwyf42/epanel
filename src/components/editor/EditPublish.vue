@@ -9,11 +9,11 @@ import { toJson, toYaml } from '@/domain/bundle'
 import { pruneAssets, type Bundle } from '@/domain/model'
 import { isoDay } from '@/domain/maintenance'
 import { tr } from '@/domain/model'
-import { emptyTarget, GithubError, loadTarget, publishFile, saveTarget } from '@/lib/github'
+import { emptyTarget, GithubError, loadTarget, PublishConflict, publishFile, saveTarget } from '@/lib/github'
 import { branchExists, canSignIn, freshToken, getRepo, SignInError } from '@/lib/githubAuth'
 import { useDraft } from '@/composables/useDraft'
 import { useText } from '@/composables/useText'
-import { isDesktop, openTextFile, saveTextFile } from '@/platform'
+import { confirmAction, isDesktop, openTextFile, saveTextFile } from '@/platform'
 import FormRow from './FormRow.vue'
 import GithubConnect from './GithubConnect.vue'
 import PasswordDialog from './PasswordDialog.vue'
@@ -133,17 +133,32 @@ const ghReady = computed(() => gh.value.owner && gh.value.repo && gh.value.branc
 
 // a saved branch goes stale when the repository is made again under the same name (master, then main);
 // a 404 then gets one retry on the branch GitHub reports as default now
-async function publishWithBranchRepair(text: string) {
+async function publishWithBranchRepair(text: string, base: string | undefined) {
   const message = `Update panel data ${isoDay(new Date())}`
   try {
-    return await publishFile(gh.value, text, message)
+    return await publishFile(gh.value, text, message, base)
   } catch (e) {
     if (!(e instanceof GithubError && e.status === 404) || !canSignIn) throw e
     const { owner, repo, branch } = gh.value
     if (await branchExists(gh.value.token, owner, repo, branch)) throw e
     gh.value.branch = (await getRepo(gh.value.token, owner, repo)).defaultBranch
     await persistTarget()
-    return await publishFile(gh.value, text, message)
+    return await publishFile(gh.value, text, message, base)
+  }
+}
+
+// null: the repository holds a file this draft does not build on, and the user keeps it. A file that changes again
+// while the question is open is asked about again
+async function publishOrAsk(text: string) {
+  for (let base = data.publishBase(); ; ) {
+    try {
+      return await publishWithBranchRepair(text, base)
+    } catch (e) {
+      if (!(e instanceof PublishConflict)) throw e
+      const { owner, repo, path } = gh.value
+      if (!(await confirmAction(t('editor.publish.conflict', { target: `${owner}/${repo}/${path}` })))) return null
+      base = e.sha
+    }
   }
 }
 
@@ -156,7 +171,10 @@ async function publish() {
     await freshToken(gh.value, persistTarget)
     // the picked site and the remember checkbox are only saved here
     await persistTarget()
-    const { commitUrl } = await publishWithBranchRepair(text)
+    const done = await publishOrAsk(text)
+    if (!done) return
+    const { commitUrl, sha } = done
+    data.markPublished(sha)
     await data.commitDraft(written)
     toast.success(t('editor.publish.published'), {
       description: t('editor.publish.publishedHint'),
