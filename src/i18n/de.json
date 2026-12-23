@@ -346,9 +346,21 @@
     "alsoCuts": "Auch abgeschaltet durch:",
     "openInPanel": "Im Verteiler zeigen",
     "everything": "Ganze Wohnung stromlos schalten",
-    "everythingHint": "Hauptschalter",
     "controlledBy": "Gesteuert über",
-    "controlledByHint": "Das ist ein Smart-Home-Relais und trennt den Stromkreis nicht sicher. Vor Arbeiten an Leitungen den vorgeschalteten Automaten ausschalten."
+    "controlledByHint": "Das ist ein Smart-Home-Relais und trennt den Stromkreis nicht sicher. Vor Arbeiten an Leitungen die oben genannte Abschaltstelle ausschalten, bei mehreren alle.",
+    "switchOffAll": "Alle ausschalten: {n} Geräte, eines allein genügt nicht",
+    "networked": "{ids}: vernetzt, könnte aus der Ferne wieder eingeschaltet werden. Vor Arbeiten gegen Wiedereinschalten sichern und Spannungsfreiheit feststellen.",
+    "unclear": {
+      "title": "Abschaltstelle nicht eindeutig",
+      "known": "Bekannte Abschaltstellen, laut Daten nicht nachweislich ausreichend",
+      "hint": "Die Anlage weiter als unter Spannung stehend behandeln, bis die Spannungsfreiheit am Ort festgestellt ist.",
+      "no-source": "{device}: keine Einspeisung eingetragen",
+      "unknown-feeder": "{device}: Einspeisung {other} ist in diesem Verteiler nicht eingetragen",
+      "loop": "{device}: speist sich laut Daten über andere Geräte selbst",
+      "open-input": "{device}: Quelle eines zweiten Eingangs ist nicht eingetragen",
+      "conflict": "{device}: Gespeist von {other} laut Feld, aber die Klemmverbindungen nennen etwas anderes",
+      "tied-output": "{device}: Ausgang ist mit einem Ausgang von {other} verbunden, Rückspeisung möglich"
+    }
   },
   "emergency": {
     "title": "Etwas hat ausgelöst",
@@ -643,6 +655,10 @@
       "clamps-exceeded": {
         "title": "Zu viele Leiter an einer Klemme",
         "hint": "Klemme {terminal} von {device} hat {count} Verbindungen, aber nur {clamps} Klemmstellen."
+      },
+      "upstream-conflict": {
+        "title": "Einspeisung widersprüchlich",
+        "hint": "{device}: Von Hand ist {upstream} als Einspeisung eingetragen, die Klemmverbindungen nennen {feeders}. Eingänge und Ausgänge der Klemmen prüfen; eine Kammschiene kann sie vertauscht haben."
       }
     },
     "rules": {
@@ -926,7 +942,8 @@
       "color": "Farbe",
       "catalogModel": "Modell",
       "catalogGeneric": "Generisch",
-      "catalogHint": "Ein Produkt wählen, um Herstellerdaten und Klemmenbezeichnungen zu übernehmen. Alles bleibt editierbar."
+      "catalogHint": "Ein Produkt wählen, um Herstellerdaten und Klemmenbezeichnungen zu übernehmen. Alles bleibt editierbar.",
+      "dropUpstream": "Handeintrag {id} entfernen"
     },
     "smart": {
       "title": "Smart-Home-Bus",
@@ -1175,7 +1192,9 @@
       "last": "Bis",
       "side": "Seite",
       "conductors": "Phasen",
-      "feed": "Einspeisung"
+      "feed": "Einspeisung",
+      "turned": "Ein- und Ausgänge an die Kammschiene angepasst: {ids}. Bitte prüfen.",
+      "kept": "Ein- und Ausgänge nicht geändert: {ids}. Diese Geräte speisen die Schiene oder sind schon anders verdrahtet. Bitte prüfen."
     }
   },
   "landing": {

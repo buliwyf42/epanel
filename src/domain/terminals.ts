@@ -11,6 +11,11 @@ export interface TerminalRef {
 
 export const refKey = (device: string, terminal: string) => `${device}.${terminal}`
 
+// N and PE are no supply to switch off. A device of type `bus` is an N or PE bar unless its terminal says otherwise
+export function isNeutral({ device, terminal }: TerminalRef): boolean {
+  return terminal.conductor ? terminal.conductor === 'N' || terminal.conductor === 'PE' : device.type === 'bus'
+}
+
 export interface TerminalIndex {
   // every link seen from both ends, keyed by refKey
   links: Map<string, TerminalRef[]>

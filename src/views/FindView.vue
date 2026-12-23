@@ -2,9 +2,10 @@
 import { computed, ref } from 'vue'
 import { ChevronLeft, DoorOpen, House, Search } from '@lucide/vue'
 import DeviceChip from '@/components/common/DeviceChip.vue'
+import MainSwitchOff from '@/components/common/MainSwitchOff.vue'
 import SwitchOffCard from '@/components/common/SwitchOffCard.vue'
 import { POINT_ICONS } from '@/components/common/kinds'
-import { locate, placeText } from '@/domain/layout'
+import { createIsolation } from '@/domain/isolation'
 import { POINT_KINDS, type PlanPoint } from '@/domain/model'
 import { useText } from '@/composables/useText'
 import { useData } from '@/stores/data'
@@ -37,11 +38,12 @@ const results = computed<PlanPoint[]>(() => {
   return [...new Map(out.map((p) => [p.id, p])).values()].slice(0, 12)
 })
 
+// named by the data, or found as the top of every circuit; never guessed from the first breaker without a feeder
 const main = computed(() => {
-  const id = data.data?.supply.input ?? data.graph?.roots.find((r) => r.type === 'mcb' || r.type === 'switch')?.id
-  return id ? data.graph?.byId.get(id) : undefined
+  if (!data.graph || !data.data) return false
+  const all = createIsolation(data.graph).isolateAll(data.data)
+  return all.required.length + all.unclear.length > 0
 })
-const mainPlace = computed(() => (main.value ? locate(data.layout, main.value.id) : undefined))
 
 function roomName(id?: string) {
   return tx(data.data?.rooms.find((r) => r.id === id)?.name)
@@ -130,20 +132,13 @@ function back() {
           </button>
         </div>
 
-        <RouterLink
-          v-if="main"
-          :to="`/d/${main.id}`"
-          class="mt-6 flex items-center gap-4 rounded-2xl border border-danger/30 bg-danger/8 p-4 transition hover:border-danger/60"
-        >
-          <House class="size-6 text-danger" />
-          <div class="flex-1">
+        <div v-if="main" class="mt-6 flex items-start gap-4 rounded-2xl border border-danger/30 bg-danger/8 p-4">
+          <House class="size-6 shrink-0 text-danger" />
+          <div class="min-w-0 flex-1 space-y-2">
             <div class="font-medium">{{ t('find.everything') }}</div>
-            <div class="text-sm text-muted-foreground">
-              {{ t('find.everythingHint') }}<template v-if="mainPlace"> · {{ t(...placeText(mainPlace)) }}</template>
-            </div>
+            <MainSwitchOff places />
           </div>
-          <DeviceChip :device="main" size="lg" />
-        </RouterLink>
+        </div>
       </template>
     </div>
   </div>

@@ -346,9 +346,21 @@
     "alsoCuts": "Also cut by:",
     "openInPanel": "Show in the panel",
     "everything": "Cut power to the whole apartment",
-    "everythingHint": "Main breaker",
     "controlledBy": "Controlled via",
-    "controlledByHint": "This is a smart-home relay and does not reliably isolate the circuit. Switch off the breaker above it before touching wires."
+    "controlledByHint": "This is a smart-home relay and does not reliably isolate the circuit. Before touching wires, switch off the device named above, or all of them if there are several.",
+    "switchOffAll": "Switch off all of these: {n} devices, one alone is not enough",
+    "networked": "{ids}: networked, could be switched on again remotely. Before working, secure against reclosing and verify that the circuit is dead.",
+    "unclear": {
+      "title": "It is not clear what to switch off",
+      "known": "Known devices; the data does not prove that they are enough",
+      "hint": "Treat the installation as live until you have verified on site that it is dead.",
+      "no-source": "{device}: no feeder entered",
+      "unknown-feeder": "{device}: its feeder {other} is not in this panel",
+      "loop": "{device}: feeds itself through other devices",
+      "open-input": "{device}: the source of a second input is not entered",
+      "conflict": "{device}: fed from {other} according to its field, but the terminal links name something else",
+      "tied-output": "{device}: its output is linked to an output of {other}, so it can be fed from behind"
+    }
   },
   "emergency": {
     "title": "Something tripped",
@@ -643,6 +655,10 @@
       "clamps-exceeded": {
         "title": "Too many conductors on a terminal",
         "hint": "Terminal {terminal} of {device} has {count} connections but only {clamps} clamping points."
+      },
+      "upstream-conflict": {
+        "title": "Contradictory feeder",
+        "hint": "{device}: {upstream} is set by hand as the feeder, but the terminal links name {feeders}. Check which terminals are inputs and outputs; a comb busbar may have swapped them."
       }
     },
     "rules": {
@@ -926,7 +942,8 @@
       "color": "Colour",
       "catalogModel": "Model",
       "catalogGeneric": "Generic",
-      "catalogHint": "Pick a product to copy its maker data and terminal marks. Everything stays editable."
+      "catalogHint": "Pick a product to copy its maker data and terminal marks. Everything stays editable.",
+      "dropUpstream": "Remove manual entry {id}"
     },
     "smart": {
       "title": "Smart-home bus",
@@ -1175,7 +1192,9 @@
       "last": "To",
       "side": "Side",
       "conductors": "Phases",
-      "feed": "Feed"
+      "feed": "Feed",
+      "turned": "Inputs and outputs adapted to the comb busbar: {ids}. Please check.",
+      "kept": "Inputs and outputs left unchanged: {ids}. These devices feed the busbar or are already wired differently. Please check."
     }
   },
   "landing": {
