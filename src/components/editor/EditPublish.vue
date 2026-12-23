@@ -50,7 +50,7 @@ function askPassword(): Promise<boolean> {
 function onPasswordSet(pw: string) {
   const changed = pwDialog.value === 'change'
   data.setPassword(pw)
-  if (changed) toast.success(t('editor.publish.passwordChanged'), { description: t('editor.publish.passwordChangedHint') })
+  if (changed) toast.success(t('editor.publish.passwordChanged'), { description: t('editor.publish.passwordChangedHint'), duration: 15_000 })
   pwWaiter?.(true)
   pwWaiter = null
 }
@@ -270,6 +270,7 @@ async function publish() {
         </FormRow>
       </div>
       <label v-if="gh.token" class="flex items-center gap-2 text-sm"><Checkbox v-model="rememberToken" /> {{ t(canSignIn ? 'editor.github.remember' : 'editor.publish.rememberToken') }}</label>
+      <p v-if="gh.token && rememberToken && !isDesktop" class="flex gap-2 text-xs text-muted-foreground"><TriangleAlert class="size-3.5 shrink-0 text-warn" />{{ t('editor.publish.rememberTokenWarn') }}</p>
       <div class="flex flex-wrap gap-2">
         <Button :disabled="!ghReady || !!busy" @click="publish">
           <LoaderCircle v-if="busy === 'publish'" class="animate-spin" /><CloudUpload v-else /> {{ t('editor.publish.publish') }}

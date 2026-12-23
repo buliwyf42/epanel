@@ -5,6 +5,7 @@ import { makeBundle, toJson } from '@/domain/bundle'
 import { encryptJson } from '@/domain/crypto'
 import { gitBlobSha } from '@/lib/gitSha'
 import { useData } from '../data'
+import { useSite } from '../site'
 
 const idb = vi.hoisted(() => new Map<string, unknown>())
 vi.mock('idb-keyval', () => ({
@@ -16,13 +17,14 @@ vi.mock('idb-keyval', () => ({
 const PW = 'same password'
 const bundle = (title: string, id?: string) => makeBundle({ meta: { title, id }, supply: {} })
 const files: Record<string, string> = {}
+const local = new Map<string, string>()
 
 // opens the panel at this path as a fresh page would
-async function open(path: string) {
+async function open(path: string, key: string | undefined = PW) {
   vi.stubGlobal('document', { baseURI: `https://power.lan${path}` })
   setActivePinia(createPinia())
   const data = useData()
-  await data.init({ key: PW })
+  await data.init({ key: key || undefined })
   return data
 }
 
@@ -35,9 +37,14 @@ async function edit(data: ReturnType<typeof useData>, address: string) {
 
 beforeEach(async () => {
   idb.clear()
+  local.clear()
   for (const id of ['vs00', 'vs30']) files[`https://power.lan/${id}/app/panel.enc.json`] = JSON.stringify(await encryptJson(bundle(id, id), PW, 1000))
-  vi.stubGlobal('localStorage', { getItem: () => null, setItem() {}, removeItem() {} })
-  vi.stubGlobal('fetch', async (url: string) => new Response(files[url]))
+  vi.stubGlobal('localStorage', {
+    getItem: (k: string) => local.get(k) ?? null,
+    setItem: (k: string, v: string) => void local.set(k, v),
+    removeItem: (k: string) => void local.delete(k),
+  })
+  vi.stubGlobal('fetch', async (url: string | URL) => new Response(files[String(url)]))
 })
 afterEach(() => vi.unstubAllGlobals())
 
@@ -83,4 +90,35 @@ it('keeps a file imported while an upload is running', async () => {
   await data.importIntoDraft(toJson(bundle('imported')))
   await data.commitDraft(written)
   expect(data.draft?.data.meta.title).toBe('imported')
+})
+
+it('remembers a password per panel and leaves those of other panels alone', async () => {
+  local.set('panel.key', 'password of another panel')
+  expect((await open('/vs00/app/', '')).status).toBe('locked')
+  expect(local.get('panel.key')).toBe('password of another panel')
+  await open('/vs00/app/')
+  expect(local.get('panel.key:/vs00/app/')).toBe(PW)
+  expect((await open('/vs00/app/', '')).status).toBe('ready')
+})
+
+it('takes the password of an older version, and locking removes it as well', async () => {
+  local.set('panel.key', PW)
+  const data = await open('/vs30/app/', '')
+  expect(data.status).toBe('ready')
+  data.lock()
+  expect(local.size).toBe(0)
+  expect((await open('/vs30/app/', '')).status).toBe('locked')
+})
+
+it('links to panels on this host with the password, to others without, and to nothing but web pages', async () => {
+  const b = bundle('vs00', 'vs00')
+  b.data.meta.site = '/site.json'
+  files['https://power.lan/vs00/app/panel.enc.json'] = JSON.stringify(await encryptJson(b, PW, 1000))
+  files['https://power.lan/site.json'] = JSON.stringify(
+    ['/a/app/', 'https://power.lan/b/app/', 'https://evil.example/app/', '//evil.example/app/', 'http://power.lan/app/', 'javascript:alert(1)//'].map((app, i) => ({ id: `p${i}`, title: 't', app, from: 'vs00.Q1' })),
+  )
+  await open('/vs00/app/')
+  const site = useSite()
+  await vi.waitFor(() => expect(site.boards).toHaveLength(6))
+  expect(site.fedBy('Q1').map((x) => x.href?.includes('k='))).toEqual([true, true, false, false, false, undefined])
 })

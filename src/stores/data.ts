@@ -15,6 +15,8 @@ import { isDesktop, viewerOnly } from '@/platform'
 export type Status = 'idle' | 'loading' | 'locked' | 'ready' | 'empty' | 'error'
 export type Source = 'published' | 'demo' | 'file' | 'new' | 'preview'
 
+// one password per panel. Older versions kept a single one for the whole host, which panels with different passwords
+// kept deleting for each other; it is still read, but only locking removes it
 const KEY_STORAGE = 'panel.key'
 // drafts were once kept under this name alone, shared by every panel on the host
 const DRAFT = 'panel.draft'
@@ -27,7 +29,7 @@ const parsing = () => import('@/domain/bundle')
 
 function readStoredKey(): string | null {
   try {
-    return localStorage.getItem(KEY_STORAGE)
+    return localStorage.getItem(panelKey(KEY_STORAGE)) ?? localStorage.getItem(KEY_STORAGE)
   } catch {
     return null
   }
@@ -35,8 +37,8 @@ function readStoredKey(): string | null {
 
 function writeStoredKey(v: string | null) {
   try {
-    if (v === null) localStorage.removeItem(KEY_STORAGE)
-    else localStorage.setItem(KEY_STORAGE, v)
+    if (v === null) localStorage.removeItem(panelKey(KEY_STORAGE))
+    else localStorage.setItem(panelKey(KEY_STORAGE), v)
   } catch {
     // private mode: the key just won't survive a reload
   }
@@ -260,6 +262,12 @@ export const useData = defineStore('data', () => {
   function lock() {
     cancelAutosave()
     writeStoredKey(null)
+    try {
+      // left in place it would unlock the panel again on the next visit
+      localStorage.removeItem(KEY_STORAGE)
+    } catch {
+      // storage blocked: nothing was remembered either
+    }
     password.value = null
     published.value = null
     draft.value = null

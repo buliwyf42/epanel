@@ -12,6 +12,7 @@ import { applyUpdate, needRefresh, offlineReady } from '@/composables/usePwa'
 import { useText } from '@/composables/useText'
 import { useTheme, type ThemeMode } from '@/composables/useTheme'
 import { isDesktop } from '@/platform'
+import { PBKDF2_ITERATIONS } from '@/domain/crypto'
 import { useData } from '@/stores/data'
 import { useTour } from '@/tour/useTour'
 
@@ -144,7 +145,7 @@ async function discard() {
         <div class="flex justify-between p-3.5"><dt class="text-muted-foreground">{{ t('settings.version') }}</dt><dd class="font-mono">{{ version }}{{ isDesktop ? ' · desktop' : '' }}</dd></div>
         <div class="flex justify-between p-3.5"><dt class="text-muted-foreground">{{ t('settings.dataSource') }}</dt><dd>{{ sourceLabel }}<template v-if="data.file"> · {{ data.file.name }}</template></dd></div>
         <div v-if="data.data?.meta.updated" class="flex justify-between p-3.5"><dt class="text-muted-foreground">{{ t('settings.updated') }}</dt><dd>{{ data.data.meta.updated }}</dd></div>
-        <div class="flex justify-between p-3.5"><dt class="text-muted-foreground">{{ t('settings.encryption') }}</dt><dd>AES-256-GCM · PBKDF2 310k</dd></div>
+        <div class="flex justify-between p-3.5"><dt class="text-muted-foreground">{{ t('settings.encryption') }}</dt><dd>AES-256-GCM · PBKDF2 {{ PBKDF2_ITERATIONS / 1000 }}k</dd></div>
       </dl>
     </section>
   </div>

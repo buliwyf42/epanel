@@ -6,8 +6,9 @@ export interface EncryptedEnvelope {
   data: string
 }
 
-// OWASP 2023 guidance for PBKDF2-HMAC-SHA256
-const PBKDF2_ITERATIONS = 310_000
+// OWASP guidance for PBKDF2-HMAC-SHA256. The count is stored in the file, so older files open as before and get this
+// one the next time they are saved
+export const PBKDF2_ITERATIONS = 600_000
 // envelopes come from files people hand around: a huge count would hang the tab at unlock
 const MIN_ITERATIONS = 1_000
 const MAX_ITERATIONS = 5_000_000
