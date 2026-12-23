@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { removeDevice, renameDevice } from '@/editor/ops'
 import { buildGraph } from '../graph'
+import { createIsolation } from '../isolation'
 import { referenceIssues } from '../model'
 import { defaultTerminals } from '../terminals'
 import { tiny } from './fixture'
@@ -49,9 +50,9 @@ describe('terminals', () => {
     expect(buildGraph(wired()).upstreamOf('QS')).toBe('N')
     expect(buildGraph(wired('II')).upstreamOf('QS')).toBe('G')
     const off = buildGraph(wired('0'))
-    expect(off.isPowered('QS', new Set())).toBe(false)
-    expect(off.isFed('XB', new Set())).toBe(false)
-    expect(buildGraph(wired('I')).isFed('XB', new Set())).toBe(true)
+    expect(createIsolation(off).simulate(new Set()).powered('QS')).toBe('dead')
+    expect(createIsolation(off).simulate(new Set()).fed('XB')).toBe('dead')
+    expect(createIsolation(buildGraph(wired('I'))).simulate(new Set()).fed('XB')).toBe('live')
     // the live group without a linked source makes the switch a root, not a fallback to group I
     const g2 = wired('II')
     g2.devices.find((x) => x.id === 'QS')!.terminals[1]!.to = undefined
@@ -134,7 +135,7 @@ describe('terminal rename', () => {
 })
 
 describe('several feeders per group', () => {
-  it('is powered only while every live feeder is', () => {
+  it('is dead only once every feeder is off', () => {
     const d = tiny({
       rows: [{ id: 'r1', modules: 12, items: [] }],
       points: [],
@@ -155,10 +156,12 @@ describe('several feeders per group', () => {
     const g = buildGraph(d)
     expect(g.upstreamOf('D')).toBe('A')
     expect(g.feedersOf('D')).toEqual(['A', 'B'])
-    expect(g.isFed('D', new Set())).toBe(true)
-    // switching off the second feeder, not the tree parent, still cuts D
-    expect(g.isFed('D', new Set(['B']))).toBe(false)
-    expect(g.isFed('D', new Set(['A']))).toBe(false)
+    const fed = (...off: string[]) => createIsolation(g).simulate(new Set(off)).fed('D')
+    expect(fed()).toBe('live')
+    // one pole without its feeder does not make the device dead, whichever of the two it is
+    expect(fed('B')).toBe('live')
+    expect(fed('A')).toBe('live')
+    expect(fed('A', 'B')).toBe('dead')
   })
 })
 

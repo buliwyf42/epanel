@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useSimulation } from '@/composables/useSimulation'
 import { placeCombs } from '@/domain/combs'
 import { tr } from '@/domain/model'
 import { useData } from '@/stores/data'
@@ -24,7 +25,7 @@ const emit = defineEmits<{ select: [id: string]; add: [row: number, index: numbe
 
 const data = useData()
 const ui = useUi()
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 
 const rows = computed(() => (props.onlyRow === undefined ? data.layout : data.layout.filter((_, i) => i === props.onlyRow)))
 // an overfull row widens the box so the extra modules show up flagged instead of spilling past the frame
@@ -69,16 +70,7 @@ function isOn(id: string) {
   return !ui.off.has(id)
 }
 
-// computed once per simulation change, not on every hover re-render
-const deadDevices = computed(() => {
-  const g = data.graph
-  if (!g || !ui.off.size) return new Set<string>()
-  return new Set([...g.byId.keys()].filter((id) => !g.isFed(id, ui.off)))
-})
-
-function isEnergized(id: string) {
-  return !deadDevices.value.has(id)
-}
+const { deviceVoltage } = useSimulation()
 
 function isDimmed(id: string) {
   if (props.focus) return id !== props.focus
@@ -103,7 +95,7 @@ const isSlot = (ri: number, index: number) => props.activeSlot?.row === rowIndex
 function label(id: string) {
   const d = data.graph?.byId.get(id)
   // starts with what is printed on the module (id, rating) so voice control can target it by that
-  return d ? [d.id, d.rating ? `${d.curve ?? ''}${d.rating}` : '', tr(d.label, locale.value)].filter(Boolean).join(' ') : id
+  return d ? [d.id, d.rating ? `${d.curve ?? ''}${d.rating}` : '', tr(d.label, locale.value), deviceVoltage(id) === 'unclear' ? t('panel.legend.unclear') : ''].filter(Boolean).join(' ') : id
 }
 </script>
 
@@ -174,7 +166,7 @@ function label(id: string) {
             :device="item.device"
             :width="item.width"
             :on="isOn(item.device.id)"
-            :energized="isEnergized(item.device.id)"
+            :voltage="deviceVoltage(item.device.id)"
             :selected="isSelected(item.device.id)"
             :dimmed="isDimmed(item.device.id)"
             :issue="issueByDevice.get(item.device.id)"

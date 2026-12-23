@@ -5,6 +5,7 @@ import { pruneAssets, resolveAsset } from '../model'
 import { maxRatingFor, runChecks } from '../checks'
 import { decryptJson, encryptJson, isEnvelope, WrongPasswordError } from '../crypto'
 import { buildGraph } from '../graph'
+import { createIsolation } from '../isolation'
 import { layoutPanel, locate, placeText } from '../layout'
 import { coincidence, deviceLoad, pointsLoad } from '../load'
 import { buildSearch, whatToSwitchOff } from '../lookup'
@@ -58,9 +59,9 @@ describe('graph', () => {
   })
 
   it('de-energises everything downstream of a switched-off device', () => {
-    const off = new Set(['D1'])
-    expect(g.isPowered('Q0', off)).toBe(true)
-    expect(g.isPowered('A1', off)).toBe(false)
+    const sim = createIsolation(g).simulate(new Set(['D1']))
+    expect(sim.powered('Q0')).toBe('live')
+    expect(sim.powered('A1')).toBe('dead')
     expect(g.pointsOf('D1').map((p) => p.id).sort()).toEqual(['p1', 'p2'])
   })
 
@@ -235,10 +236,8 @@ describe('maintenance', () => {
 describe('simulation', () => {
   it('keeps the supply side of a switched-off breaker live', () => {
     const g = buildGraph(tiny({ devices: [{ id: 'Q0', type: 'mcb' }, { id: 'Q1', type: 'mcb', upstream: 'Q0' }] }))
-    const off = new Set(['Q0'])
-    expect(g.isFed('Q0', off)).toBe(true)
-    expect(g.isPowered('Q0', off)).toBe(false)
-    expect(g.isFed('Q1', off)).toBe(false)
+    const sim = createIsolation(g).simulate(new Set(['Q0']))
+    expect([sim.fed('Q0'), sim.powered('Q0'), sim.fed('Q1')]).toEqual(['live', 'dead', 'dead'])
   })
 })
 

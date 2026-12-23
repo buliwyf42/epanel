@@ -9,14 +9,15 @@ import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 import ContactList from '@/components/common/ContactList.vue'
+import SimulationHints from '@/components/common/SimulationHints.vue'
 import DeviceDetails from '@/components/panel/DeviceDetails.vue'
 import PanelEnclosure from '@/components/panel/PanelEnclosure.vue'
 import OutsideDevices from '@/components/panel/OutsideDevices.vue'
 import PanelList from '@/components/panel/PanelList.vue'
 import PanelViewToggle from '@/components/panel/PanelViewToggle.vue'
 import { TYPE_ACCENT } from '@/components/panel/geometry'
-import { pointPowered } from '@/domain/graph'
 import { DEVICE_TYPES, SMART_TYPES, type DeviceType } from '@/domain/model'
+import { useSimulation } from '@/composables/useSimulation'
 import { useText } from '@/composables/useText'
 import { useData } from '@/stores/data'
 import { useSite } from '@/stores/site'
@@ -87,10 +88,7 @@ const stats = computed(() => {
   ]
 })
 
-const deadPoints = computed(() => {
-  if (!data.graph || !data.data) return 0
-  return data.data.points.filter((p) => !pointPowered(data.graph!, p, ui.off)).length
-})
+const { deadPoints } = useSimulation()
 
 const errors = computed(() => data.checks.filter((c) => c.level === 'error').length)
 const warns = computed(() => data.checks.filter((c) => c.level === 'warn').length)
@@ -195,9 +193,10 @@ watch(
     <Transition name="fade">
       <div v-if="ui.simulate" class="no-print mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-live/40 bg-live/10 px-4 py-2.5 text-sm">
         <Power class="size-4 text-live" />
-        <span class="flex-1">{{ ui.off.size ? t('panel.simStatus', { devices: ui.off.size, points: deadPoints }) : t('panel.simHint') }}</span>
+        <span class="flex-1">{{ ui.off.size ? t('panel.simStatus', { devices: ui.off.size, points: deadPoints.size }) : t('panel.simHint') }}</span>
         <Button v-if="ui.off.size" size="sm" variant="outline" @click="router.push('/plan')"><ScanSearch /> {{ t('panel.simShowPlan') }}</Button>
         <Button v-if="ui.off.size" size="sm" variant="ghost" @click="ui.resetSimulation()"><RotateCcw /> {{ t('panel.simReset') }}</Button>
+        <SimulationHints class="w-full" />
       </div>
     </Transition>
 
@@ -214,6 +213,7 @@ watch(
           <span class="flex items-center gap-1.5"><span class="inline-block h-2 w-3 rounded-sm bg-[#2f9e44]" /> {{ t('panel.legend.off') }}</span>
           <span class="flex items-center gap-1.5"><span class="inline-block size-2 rounded-full bg-live" /> {{ t('panel.legend.live') }}</span>
           <span class="flex items-center gap-1.5"><span class="inline-block size-3 rounded-full bg-warn text-center text-[8px] leading-3 font-bold text-white">!</span> {{ t('panel.legend.issue') }}</span>
+          <span v-if="ui.off.size" class="flex items-center gap-1.5"><span class="inline-block size-3 rounded-full bg-warn text-center text-[8px] leading-3 font-bold text-white">?</span> {{ t('panel.legend.unclear') }}</span>
           <span>{{ t('panel.legend.tap') }}</span>
         </div>
         <OutsideDevices class="no-print mt-6" />

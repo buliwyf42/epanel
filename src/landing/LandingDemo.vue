@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { Power, RotateCcw } from '@lucide/vue'
+import SimulationHints from '@/components/common/SimulationHints.vue'
 import FloorPlan from '@/components/plan/FloorPlan.vue'
 import PanelEnclosure from '@/components/panel/PanelEnclosure.vue'
-import { pointPowered } from '@/domain/graph'
+import { useSimulation } from '@/composables/useSimulation'
 import { useText } from '@/composables/useText'
 import { useData } from '@/stores/data'
 import { useUi } from '@/stores/ui'
@@ -22,10 +23,7 @@ onMounted(async () => {
   ui.toggleOff('QD1')
 })
 
-const dead = computed(() => {
-  if (!data.graph || !data.data) return new Set<string>()
-  return new Set(data.data.points.filter((p) => !pointPowered(data.graph!, p, ui.off)).map((p) => p.id))
-})
+const { deadPoints: dead, unclearPoints: unclear } = useSimulation()
 const offLabels = computed(() => [...ui.off].map((id) => data.graph?.byId.get(id)).filter(Boolean))
 </script>
 
@@ -46,13 +44,14 @@ const offLabels = computed(() => [...ui.off].map((id) => data.graph?.byId.get(id
     </div>
     <div class="flex flex-col gap-4">
       <div class="relative min-h-72 flex-1 overflow-hidden rounded-3xl border bg-card">
-        <FloorPlan v-if="ready" :interactive="false" :dead-points="dead" :show-routes="false" />
+        <FloorPlan v-if="ready" :interactive="false" :dead-points="dead" :unclear-points="unclear" :show-routes="false" />
       </div>
       <div class="rounded-2xl border bg-card p-4 text-sm">
         <div class="flex items-center gap-2 font-medium">
           <span class="relative flex size-2.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-live opacity-75" /><span class="relative inline-flex size-2.5 rounded-full bg-live" /></span>
           {{ t('landing.hero.live', { n: dead.size }) }}
         </div>
+        <SimulationHints class="mt-2" />
         <div v-if="offLabels.length" class="mt-2 flex flex-wrap gap-1.5">
           <button v-for="d in offLabels" :key="d!.id" class="rounded-md border px-2 py-0.5 text-xs hover:bg-accent" @click="ui.toggleOff(d!.id)">
             <b class="font-mono">{{ d!.id }}</b> · {{ tx(d!.label) }}

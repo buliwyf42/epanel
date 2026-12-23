@@ -296,12 +296,15 @@
     "zoom": "Zoom",
     "simHint": "Geräte antippen, um sie „abzuschalten“, und sehen, was stromlos wird.",
     "simStatus": "Abgeschaltete Geräte: {devices}. Stromlose Punkte: {points}.",
+    "simUnclear": "Nicht eindeutig – Punkte: {points}, Geräte: {devices}. Weiter als unter Spannung stehend behandeln. Mögliche Gründe: Lücke oder Widerspruch in den Daten, Rückspeisung oder ein Gerät, das nicht freischaltet (z. B. Schütz).",
+    "simPosition": "Gilt nur für die gewählte Stellung: {devices}. Ein anderer Eingang ist nicht spannungsfrei; nach dem Umschalten können die Abgänge unter Spannung stehen.",
     "simShowPlan": "Im Plan",
     "simReset": "Alles einschalten",
     "legend": {
       "on": "Anzeige: ein",
       "off": "Anzeige: aus",
       "live": "unter Spannung",
+      "unclear": "Spannungszustand nicht eindeutig",
       "issue": "hat einen Befund",
       "tap": "Gerät antippen für Details"
     },
@@ -359,7 +362,8 @@
       "loop": "{device}: speist sich laut Daten über andere Geräte selbst",
       "open-input": "{device}: Quelle eines zweiten Eingangs ist nicht eingetragen",
       "conflict": "{device}: Gespeist von {other} laut Feld, aber die Klemmverbindungen nennen etwas anderes",
-      "tied-output": "{device}: Ausgang ist mit einem Ausgang von {other} verbunden, Rückspeisung möglich"
+      "tied-output": "{device}: Ausgang ist mit einem Ausgang von {other} verbunden, Rückspeisung möglich",
+      "back-feed": "{device}: Rückspeisung über eine parallele Einspeisung möglich"
     }
   },
   "emergency": {

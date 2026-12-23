@@ -10,13 +10,14 @@ import { Switch } from '@/components/ui/switch'
 import DeviceChip from '@/components/common/DeviceChip.vue'
 import PhotoLightbox from '@/components/common/PhotoLightbox.vue'
 import RouteCard from '@/components/common/RouteCard.vue'
+import SimulationHints from '@/components/common/SimulationHints.vue'
 import SwitchOffCard from '@/components/common/SwitchOffCard.vue'
 import { POINT_COLORS, POINT_ICONS } from '@/components/common/kinds'
 import FloorPlan from '@/components/plan/FloorPlan.vue'
-import { pointPowered } from '@/domain/graph'
 import { areaM2 } from '@/domain/geometry'
 import { devicesForRoom } from '@/domain/lookup'
 import { POINT_KINDS } from '@/domain/model'
+import { useSimulation } from '@/composables/useSimulation'
 import { useText } from '@/composables/useText'
 import { useData } from '@/stores/data'
 import { useUi } from '@/stores/ui'
@@ -69,10 +70,9 @@ const highlight = computed(() => {
   return undefined
 })
 
-const dead = computed(() => {
-  if (!ui.simulate || !data.graph || !data.data) return undefined
-  return new Set(data.data.points.filter((p) => !pointPowered(data.graph!, p, ui.off)).map((p) => p.id))
-})
+const { deadPoints, unclearPoints } = useSimulation()
+const dead = computed(() => (ui.simulate ? deadPoints.value : undefined))
+const unclear = computed(() => (ui.simulate ? unclearPoints.value : undefined))
 
 const roomDevices = computed(() => (room.value && data.graph && data.data ? devicesForRoom(data.graph, data.data, room.value.id) : []))
 
@@ -138,6 +138,7 @@ const kindsPresent = computed(() => POINT_KINDS.filter((k) => data.data?.points.
       <span v-if="ui.off.size" class="ml-1 inline-flex flex-wrap gap-1 align-middle">
         <button v-for="id in ui.off" :key="id" @click="ui.toggleOff(id)"><DeviceChip :device="data.graph!.byId.get(id)!" size="sm" /></button>
       </span>
+      <SimulationHints class="mt-2" />
     </div>
 
     <div class="flex min-h-0 flex-1 gap-5">
@@ -146,6 +147,7 @@ const kindsPresent = computed(() => POINT_KINDS.filter((k) => data.data?.points.
           v-if="view === '3d'"
           :highlight-points="highlight"
           :dead-points="dead"
+          :unclear-points="unclear"
           :focus-point="pointId"
           :selected-route="routeId"
           :show-routes="ui.planLayers.routes || ui.planLayers.lowvoltage || ui.planLayers.bus || !!device"
@@ -159,6 +161,7 @@ const kindsPresent = computed(() => POINT_KINDS.filter((k) => data.data?.points.
           :highlight-room="roomId"
           :focus-point="pointId"
           :dead-points="dead"
+          :unclear-points="unclear"
           :show-routes="ui.planLayers.routes || !!device"
           @point="onPoint"
           @room="onRoom"

@@ -62,8 +62,8 @@ export function buildTerminalIndex(devices: readonly Device[]): TerminalIndex {
   return { links, feeds }
 }
 
-// every device that feeds the live group: a 3-phase device can take each phase from a different one, and it is only
-// powered while all of them are. Without links it is the hand-set upstream.
+// every device that feeds the live group: a 3-phase device can take each phase from a different one. Without links it is
+// the hand-set upstream. This only shapes the tree; what is live or dead is decided in simulation.ts.
 export function liveFeeders(d: Device, idx: TerminalIndex): string[] {
   const groups = idx.feeds.get(d.id)
   if (!groups) return d.upstream ? [d.upstream] : []
@@ -73,8 +73,7 @@ export function liveFeeders(d: Device, idx: TerminalIndex): string[] {
   return groups.values().next().value ?? []
 }
 
-// the feeder the tree hangs a device under: the first of the live feeders. The tree stays a tree for the diagram;
-// power checks use all live feeders (graph.isFed).
+// the feeder the tree hangs a device under: the first of the live feeders. The tree stays a tree for the diagram.
 export function effectiveUpstream(d: Device, idx: TerminalIndex): string | undefined {
   return liveFeeders(d, idx)[0]
 }

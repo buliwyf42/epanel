@@ -3,10 +3,13 @@ import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { Power, RotateCcw } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
+import SimulationHints from '@/components/common/SimulationHints.vue'
 import { Switch } from '@/components/ui/switch'
 import { TYPE_ACCENT } from '@/components/panel/geometry'
 import { deviceLoad } from '@/domain/load'
 import type { Device } from '@/domain/model'
+import type { Voltage } from '@/domain/simulation'
+import { useSimulation } from '@/composables/useSimulation'
 import { useText } from '@/composables/useText'
 import { useData } from '@/stores/data'
 import { useUi } from '@/stores/ui'
@@ -15,6 +18,7 @@ const data = useData()
 const ui = useUi()
 const router = useRouter()
 const { t, tx } = useText()
+const { deviceVoltage, powered } = useSimulation()
 
 const NODE_W = 150
 const NODE_H = 56
@@ -34,7 +38,8 @@ interface Node {
 
 interface Edge {
   path: string
-  to: Device | null
+  // the device whose output the line starts at, null for the grid
+  from: Device | null
 }
 
 const SKIP = new Set(['bus', 'terminal'])
@@ -65,7 +70,7 @@ const tree = computed(() => {
   }
   chain.forEach((n, i) => {
     nodes.push(n)
-    if (i > 0) edges.push({ path: `M ${chain[i - 1]!.x + NODE_W} ${PAD + NODE_H / 2} H ${n.x}`, to: n.d })
+    if (i > 0) edges.push({ path: `M ${chain[i - 1]!.x + NODE_W} ${PAD + NODE_H / 2} H ${n.x}`, from: chain[i - 1]!.d })
   })
   let tapsBottom = PAD + NODE_H
   const tapRows = new Map<Node, number>()
@@ -74,7 +79,7 @@ const tree = computed(() => {
     tapRows.set(parent, row + 1)
     const node: Node = { d, x: parent.x + INDENT, y: PAD + NODE_H + ROW_GAP * 2 + row * (NODE_H + ROW_GAP), leaf: true }
     nodes.push(node)
-    edges.push({ path: `M ${parent.x + 10} ${parent.y + NODE_H} V ${node.y + NODE_H / 2} H ${node.x}`, to: d })
+    edges.push({ path: `M ${parent.x + 10} ${parent.y + NODE_H} V ${node.y + NODE_H / 2} H ${node.x}`, from: parent.d })
     tapsBottom = Math.max(tapsBottom, node.y + NODE_H)
   }
 
@@ -90,8 +95,8 @@ const tree = computed(() => {
       row += 1
       maxDepth = Math.max(maxDepth, depth)
       nodes.push(node)
-      if (parent) edges.push({ path: `M ${parent.x + 10} ${parent.y + NODE_H} V ${node.y + NODE_H / 2} H ${node.x}`, to: d })
-      else edges.push({ path: `M ${hub.x + NODE_W / 2} ${hub.y + NODE_H} V ${busY} H ${node.x + NODE_W / 2} V ${node.y}`, to: d })
+      if (parent) edges.push({ path: `M ${parent.x + 10} ${parent.y + NODE_H} V ${node.y + NODE_H / 2} H ${node.x}`, from: parent.d })
+      else edges.push({ path: `M ${hub.x + NODE_W / 2} ${hub.y + NODE_H} V ${busY} H ${node.x + NODE_W / 2} V ${node.y}`, from: hub.d })
       bottom = Math.max(bottom, node.y + NODE_H)
       kids(d).forEach((k) => place(k, depth + 1, node))
     }
@@ -100,14 +105,14 @@ const tree = computed(() => {
   }
 
   // a dead branch shares the bus with live ones, so it goes underneath them
-  edges.sort((a, b) => Number(energized(a.to)) - Number(energized(b.to)))
+  edges.sort((a, b) => Number(lineVoltage(a) !== 'dead') - Number(lineVoltage(b) !== 'dead'))
   const width = Math.max(colX - COL_GAP, hub.x + NODE_W) + PAD
   return { nodes, edges, width, height: bottom + PAD }
 })
 
-function energized(d: Device | null) {
-  return !d || (data.graph?.isPowered(d.id, ui.off) ?? true)
-}
+// a line carries what the device above puts out, a node shows what reaches the device itself
+const lineVoltage = (e: Edge): Voltage => (e.from ? powered(e.from.id) : 'live')
+const COLOR: Record<Voltage, string> = { live: 'var(--live)', dead: 'var(--muted-foreground)', unclear: 'var(--warn)' }
 
 function clip(text: string, max = 22) {
   return text.length > max ? `${text.slice(0, max - 1)}…` : text
@@ -146,6 +151,7 @@ function activate(d: Device | null) {
       <Button v-if="ui.off.size" size="sm" variant="ghost" @click="ui.resetSimulation()"><RotateCcw /> {{ t('panel.simReset') }}</Button>
     </div>
 
+    <SimulationHints class="mb-4 rounded-xl border border-warn/50 bg-warn/12 px-4 py-2.5" />
     <div data-tour="schema-tree" class="min-h-0 overflow-hidden rounded-2xl border bg-card lg:flex-1">
       <svg :viewBox="`0 0 ${tree.width} ${tree.height}`" preserveAspectRatio="xMidYMid meet" class="block h-auto w-full lg:h-full">
         <defs>
@@ -156,8 +162,8 @@ function activate(d: Device | null) {
         <rect :width="tree.width" :height="tree.height" fill="url(#schema-grid)" />
         <g fill="none">
           <template v-for="(e, i) in tree.edges" :key="i">
-            <path :d="e.path" :stroke="energized(e.to) ? 'var(--live)' : 'var(--muted-foreground)'" :stroke-opacity="energized(e.to) ? 0.35 : 0.25" stroke-width="5" />
-            <path v-if="energized(e.to)" :d="e.path" stroke="var(--live)" stroke-width="2" class="flow-line" />
+            <path :d="e.path" :stroke="COLOR[lineVoltage(e)]" :stroke-opacity="lineVoltage(e) !== 'dead' ? 0.35 : 0.25" stroke-width="5" />
+            <path v-if="lineVoltage(e) !== 'dead'" :d="e.path" :stroke="COLOR[lineVoltage(e)]" stroke-width="2" class="flow-line" />
             <path v-else :d="e.path" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="2 4" />
           </template>
         </g>
@@ -170,9 +176,10 @@ function activate(d: Device | null) {
             <rect :width="NODE_W" :height="NODE_H" rx="9" fill="var(--background)" :stroke="ui.off.has(n.d.id) ? 'var(--danger)' : 'var(--border)'" :stroke-width="ui.off.has(n.d.id) ? 2 : 1" />
             <rect width="5" :height="NODE_H" rx="2.5" :fill="TYPE_ACCENT[n.d.type]" />
             <text x="14" y="17" class="nid">{{ n.d.id }}</text>
-            <circle :cx="NODE_W - 12" cy="12" r="4" :fill="energized(n.d) ? 'var(--live)' : 'var(--muted-foreground)'" :opacity="energized(n.d) ? 1 : 0.4" />
+            <text v-if="deviceVoltage(n.d.id) === 'unclear'" :x="NODE_W - 12" y="16" text-anchor="middle" class="unclear">?<title>{{ t('panel.legend.unclear') }}</title></text>
+            <circle v-else :cx="NODE_W - 12" cy="12" r="4" :fill="COLOR[deviceVoltage(n.d.id)]" :opacity="deviceVoltage(n.d.id) !== 'dead' ? 1 : 0.4" />
             <text x="14" y="31" class="nrating">{{ [rating(n.d) || t(`device.typeShort.${n.d.type}`), n.leaf ? loadKw(n.d) : ''].filter(Boolean).join(' · ') }}</text>
-            <text x="14" y="47" class="leaf-label" :class="{ dead: !energized(n.d) }">
+            <text x="14" y="47" class="leaf-label" :class="{ dead: deviceVoltage(n.d.id) === 'dead' }">
               <title>{{ tx(n.d.label) }}</title>
               {{ clip(tx(n.d.label)) }}
             </text>
@@ -212,6 +219,12 @@ function activate(d: Device | null) {
   font-family: var(--font-sans);
   font-size: 11.5px;
   fill: var(--foreground);
+}
+.unclear {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--warn);
 }
 .leaf-label.dead {
   fill: var(--muted-foreground);

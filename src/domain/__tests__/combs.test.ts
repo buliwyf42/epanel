@@ -4,6 +4,7 @@ import { runChecks } from '../checks'
 import { defaultSpan, orientUnderCombs, placeCombs, type OrientMemory } from '../combs'
 import { applyCatalog, catalogEntry } from '../catalog'
 import { buildGraph } from '../graph'
+import { createIsolation } from '../isolation'
 import { layoutPanel } from '../layout'
 import { whatToSwitchOff } from '../lookup'
 import { referenceIssues } from '../model'
@@ -28,8 +29,8 @@ describe('comb busbar', () => {
     expect(g.upstreamOf('K1')).toBe('FI')
     // F3 sits one blank module further: its tooth is on the fourth module, which is L1 again
     expect(placeCombs(d)[0]!.teeth.map((t) => t.conductor)).toEqual(['L1', 'L2', 'L1'])
-    expect(g.isFed('F2', new Set())).toBe(true)
-    expect(g.isFed('F2', new Set(['FI']))).toBe(false)
+    expect(createIsolation(g).simulate(new Set()).fed('F2')).toBe('live')
+    expect(createIsolation(g).simulate(new Set(['FI'])).fed('F2')).toBe('dead')
     expect(referenceIssues(d)).toEqual([])
   })
 
@@ -106,7 +107,7 @@ describe('comb over a leading RCD', () => {
     expect(roles(d, 'F1')).toEqual(['1:out', '2:in'])
     const g = buildGraph(d)
     expect(g.upstreamOf('XB')).toBe('Q0')
-    expect(g.isFed('XS', new Set(['FI']))).toBe(true)
+    expect(createIsolation(g).simulate(new Set(['FI'])).fed('XS')).toBe('live')
     expect(named()).toContain('"id":"Q0"')
     expect(named()).not.toContain('"id":"FI"')
   })
