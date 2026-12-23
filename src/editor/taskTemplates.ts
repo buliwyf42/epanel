@@ -14,8 +14,9 @@ const TASK_TEMPLATES: TaskTemplate[] = [
     id: 'rcd-test',
     types: ['rcd', 'rcbo'],
     intervalDays: 30,
-    title: { ru: 'Нажать кнопку «Тест» на УЗО и дифавтоматах', en: 'Press the TEST button on all RCDs and RCBOs', sr: 'Pritisnuti TEST na svim FID sklopkama', es: 'Pulsar TEST en todos los diferenciales' },
+    title: { de: 'TEST an allen FI und FI/LS drücken', ru: 'Нажать кнопку «Тест» на УЗО и дифавтоматах', en: 'Press the TEST button on all RCDs and RCBOs', sr: 'Pritisnuti TEST na svim FID sklopkama', es: 'Pulsar TEST en todos los diferenciales' },
     howTo: {
+      de: 'Die Taste „T“ drücken. Das Gerät muss auslösen. Danach wieder einschalten. Löst es nicht aus, ist es defekt: Elektriker rufen.',
       ru: 'Нажмите «Т». Устройство должно отключиться. Включите обратно. Если не отключилось, устройство неисправно: звоните электрику.',
       en: 'Press T. The device must trip. Switch it back on. If it does not trip, it is faulty: call an electrician.',
       sr: 'Pritisnite T. Uređaj mora da se isključi. Uključite ga ponovo. Ako se ne isključi, neispravan je: zovite električara.',
@@ -26,8 +27,9 @@ const TASK_TEMPLATES: TaskTemplate[] = [
     id: 'spd-check',
     types: ['spd'],
     intervalDays: 180,
-    title: { ru: 'Проверить индикатор УЗИП', en: 'Check the surge protector indicator', sr: 'Proveriti indikator prenaponske zaštite', es: 'Revisar el indicador del protector' },
+    title: { de: 'Anzeige des Überspannungsschutzes prüfen', ru: 'Проверить индикатор УЗИП', en: 'Check the surge protector indicator', sr: 'Proveriti indikator prenaponske zaštite', es: 'Revisar el indicador del protector' },
     howTo: {
+      de: 'Das Sichtfenster muss grün sein. Rot heißt: Das Schutzmodul ist verbraucht und muss ersetzt werden.',
       ru: 'Окошко должно быть зелёным. Красное значит, что картридж отработал и его нужно заменить.',
       en: 'The window must be green. Red means the cartridge is spent and must be replaced.',
       sr: 'Prozorčić mora biti zelen. Crven znači da je uložak istrošen i treba ga zameniti.',
@@ -38,8 +40,9 @@ const TASK_TEMPLATES: TaskTemplate[] = [
     id: 'meter-reading',
     types: ['meter'],
     intervalDays: 30,
-    title: { ru: 'Передать показания счётчика', en: 'Submit meter readings', sr: 'Prijaviti stanje brojila', es: 'Enviar la lectura del contador' },
+    title: { de: 'Zählerstand melden', ru: 'Передать показания счётчика', en: 'Submit meter readings', sr: 'Prijaviti stanje brojila', es: 'Enviar la lectura del contador' },
     howTo: {
+      de: 'Den Stand notieren (bei mehreren Tarifen jeden einzeln) und auf der Website oder in der App des Versorgers melden.',
       ru: 'Перепишите показания (у многотарифного счётчика по каждой зоне) и передайте через сайт или приложение энергосбыта.',
       en: 'Write down the reading (each tariff zone on a multi-rate meter) and submit it on the utility website or app.',
       sr: 'Zapišite stanje (za svaku tarifu na dvotarifnom brojilu) i prijavite ga preko sajta ili aplikacije elektrodistribucije.',
