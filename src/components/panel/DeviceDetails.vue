@@ -89,6 +89,7 @@ const specs = computed(() => {
   if (d.leakage) rows.push([t('device.field.leakage'), `${d.leakage} mA${d.rcdClass ? ` · ${t('device.field.class')} ${d.rcdClass}` : ''}`])
   if (d.circuit?.cable) rows.push([t('device.field.cable'), d.circuit.cable])
   else if (d.circuit?.crossSection) rows.push([t('device.field.section'), `${d.circuit.crossSection} ${t('units.mm2')}`])
+  if (d.circuit?.installation) rows.push([t('device.field.installation'), `${d.circuit.installation} · ${t(`device.installation.${d.circuit.installation}`)}`])
   if (d.circuit?.lengthM) rows.push([t('device.field.length'), `${d.circuit.lengthM} ${t('units.m')}`])
   if (d.brand || d.model) rows.push([t('device.field.model'), [d.brand, d.model].filter(Boolean).join(' ')])
   if (d.serial) rows.push([t('device.field.serial'), d.serial])

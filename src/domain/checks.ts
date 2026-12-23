@@ -1,3 +1,4 @@
+import { ampacity, MIN_SECTION } from './ampacity'
 import type { PowerGraph } from './graph'
 import { createIsolation } from './isolation'
 import { aggregateLoad, deviceLoad, pointsLoad } from './load'
@@ -15,24 +16,8 @@ export interface CheckResult {
   params: Record<string, string | number>
 }
 
-// copper, concealed installation, PUE 7.1.34 / IEC 60364-5-52 rounded to standard breaker steps
-const MAX_RATING_BY_SECTION: [section: number, nominal: number, tolerated: number][] = [
-  [1, 6, 6],
-  [1.5, 10, 13],
-  [2.5, 16, 20],
-  [4, 25, 25],
-  [6, 32, 40],
-  [10, 50, 50],
-  [16, 63, 63],
-  [25, 80, 80],
-  [35, 100, 100],
-]
-
-export function maxRatingFor(section: number): { nominal: number; tolerated: number } | undefined {
-  let best: { nominal: number; tolerated: number } | undefined
-  for (const [s, nominal, tolerated] of MAX_RATING_BY_SECTION) if (section >= s) best = { nominal, tolerated }
-  return best
-}
+// below MIN_SECTION nothing above this rating is even arguable
+const THIN_MAX_A = 6
 
 const OVERCURRENT: readonly Device['type'][] = ['mcb', 'rcbo', 'afdd', 'fuse', 'neozed']
 const INVERTER_PROFILES = new Set(['washer', 'dishwasher', 'cooktop', 'inverter-ac', 'ev'])
@@ -67,11 +52,10 @@ export function runChecks(data: PanelData, g: PowerGraph): CheckResult[] {
     const hasLoad = g.pointsOf(d.id, false).length > 0
 
     if (OVERCURRENT.includes(d.type) && d.rating && section) {
-      const max = maxRatingFor(section)
-      if (max && d.rating > max.tolerated)
-        out.push({ level: 'error', code: 'cable-overload', device: d.id, params: { rating: d.rating, section, max: max.nominal } })
-      else if (max && d.rating > max.nominal)
-        out.push({ level: 'warn', code: 'cable-marginal', device: d.id, params: { rating: d.rating, section, max: max.nominal } })
+      const limit = ampacity(section, d.poles >= 3 || d.phase === 'L1L2L3' ? 3 : 2, d.circuit?.installation)
+      if (!limit) out.push({ level: d.rating > THIN_MAX_A ? 'error' : 'warn', code: 'cable-thin', device: d.id, params: { rating: d.rating, section, min: MIN_SECTION } })
+      else if (d.rating > limit.max) out.push({ level: 'error', code: 'cable-overload', device: d.id, params: { rating: d.rating, section, max: limit.max } })
+      else if (d.rating > limit.min) out.push({ level: 'warn', code: 'cable-marginal', device: d.id, params: { rating: d.rating, section, min: limit.min, max: limit.max } })
     }
     if (OVERCURRENT.includes(d.type) && hasLoad && !section)
       out.push({ level: 'info', code: 'cable-unknown', device: d.id, params: {} })
@@ -127,6 +111,9 @@ export function runChecks(data: PanelData, g: PowerGraph): CheckResult[] {
       out.push({ level: 'error', code: 'wet-no-rcd', point: p.id, device: p.device, params: {} })
     else if (p.kind === 'socket' && !guarded)
       out.push({ level: 'warn', code: 'socket-no-rcd', point: p.id, device: p.device, params: {} })
+    // DIN VDE 0100-410 (2018) 411.3.4; older installations may do without, hence no error
+    else if (p.kind === 'light' && !guarded)
+      out.push({ level: 'warn', code: 'light-no-rcd', point: p.id, device: p.device, params: {} })
 
     if (p.profile && INVERTER_PROFILES.has(p.profile))
       for (const rcd of isolation.rcdsOf(p.device))

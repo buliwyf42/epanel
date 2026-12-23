@@ -172,6 +172,7 @@
       "class": "type",
       "cable": "Cable",
       "section": "Cross-section",
+      "installation": "Installation method",
       "length": "Circuit length",
       "model": "Model",
       "phase": "Phase",
@@ -181,6 +182,13 @@
       "entityHint": "E.g. the power sensor of this circuit. Shown in the details, linked when the Home Assistant address is set.",
       "orderNo": "Order number",
       "breaking": "Breaking capacity"
+    },
+    "installation": {
+      "A1": "Single cores in conduit in an insulated wall",
+      "A2": "Cable in conduit in an insulated wall",
+      "B1": "Single cores in conduit on or in a wall",
+      "B2": "Cable in conduit or trunking on or in a wall",
+      "C": "Cable in plaster or directly on a wall"
     },
     "place": "Row {row}, #{pos} from the left",
     "placeStrip": "Terminal strip, #{pos} from the left",
@@ -572,11 +580,15 @@
       },
       "cable-overload": {
         "title": "Breaker too large for the cable",
-        "hint": "{rating} A on a {section} mm² cable: the cable overheats before the breaker trips. The limit for this size is {max} A."
+        "hint": "{rating} A on a {section} mm² cable: the cable overheats before the breaker trips. It carries {max} A at most."
       },
       "cable-marginal": {
         "title": "Breaker at the cable's limit",
-        "hint": "{rating} A on {section} mm² is only acceptable in good installation conditions. {max} A is recommended."
+        "hint": "{rating} A on {section} mm²: the cable carries {min} to {max} A depending on how it is laid. Enter the installation method of the circuit to get a clear answer."
+      },
+      "cable-thin": {
+        "title": "Cable too thin",
+        "hint": "{section} mm² on {rating} A: fixed wiring for sockets, lights and appliances needs at least {min} mm²."
       },
       "cable-unknown": {
         "title": "Cable size not set",
@@ -629,6 +641,10 @@
       "socket-no-rcd": {
         "title": "Socket without full RCD protection",
         "hint": "The data does not show a 30 mA RCD on every feeder of \"{point}\". Socket circuits require one."
+      },
+      "light-no-rcd": {
+        "title": "Light without full RCD protection",
+        "hint": "The data does not show a 30 mA RCD on every feeder of \"{point}\". Germany has required one for new lighting circuits in homes since 2018 (DIN VDE 0100-410); older installations may be allowed without."
       },
       "rcd-class": {
         "title": "Type AC RCD in front of inverter equipment",
@@ -690,7 +706,7 @@
     "rules": {
       "cable": {
         "title": "Cable size and breaker rating",
-        "body": "A breaker protects the cable, not the appliance. Copper in walls: 1.5 mm² up to 10 A, 2.5 mm² up to 16 A, 4 mm² up to 25 A, 6 mm² up to 32 A. A larger breaker lets the cable overheat."
+        "body": "A breaker protects the cable, not the appliance. What copper carries depends on how it is laid: 1.5 mm² single-phase 14 to 19.5 A, 2.5 mm² 18.5 to 27 A. The figures assume 30 °C and a cable on its own; bundling and heat lower them and are not considered."
       },
       "load": {
         "title": "Circuit load",
@@ -1118,6 +1134,7 @@
       "publishedHint": "The site updates once GitHub Actions finishes.",
       "commit": "Commit",
       "failed": "Publishing failed",
+      "conflict": "{target} holds a version this draft is not based on. Replace it anyway? Changes made only there will be missing from the site.",
       "badToken": "The token is invalid or lacks write access",
       "notFound": "Repository or branch not found",
       "manual": "You can also do it by hand: download panel.enc.json and replace {path} in the repository.",
