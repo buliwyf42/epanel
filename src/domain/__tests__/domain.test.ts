@@ -65,8 +65,8 @@ describe('graph', () => {
     expect(g.pointsOf('D1').map((p) => p.id).sort()).toEqual(['p1', 'p2'])
   })
 
-  it('finds the RCD chain', () => {
-    expect(g.rcdChain('A1').map((x) => x.id)).toEqual(['D1'])
+  it('finds the RCD in front of a circuit', () => {
+    expect(createIsolation(g).rcdsOf('A1').map((x) => x.id)).toEqual(['D1'])
   })
 
   it('detects supply cycles instead of looping forever', () => {

@@ -108,6 +108,7 @@
     "replaceDraft": "¿Abrir «{name}»? Se perderán los cambios sin guardar del borrador."
   },
   "device": {
+    "rcdPartial": "No demostrada en todas las alimentaciones ({rcds})",
     "type": {
       "mcb": "Magnetotérmico",
       "rcd": "Diferencial",
@@ -601,12 +602,12 @@
         "hint": "«{point}» no está vinculado a ningún automático."
       },
       "wet-no-rcd": {
-        "title": "Zona húmeda sin diferencial",
-        "hint": "«{point}» está en una zona húmeda, pero no tiene delante un diferencial o RCBO de 30 mA o menos. Es obligatorio."
+        "title": "Zona húmeda sin protección diferencial completa",
+        "hint": "«{point}» está en una zona húmeda, pero los datos no demuestran un diferencial o RCBO de 30 mA o menos en todas las alimentaciones. Es obligatorio."
       },
       "socket-no-rcd": {
-        "title": "Enchufe sin diferencial",
-        "hint": "«{point}» no está protegido por un diferencial de 30 mA. Los circuitos de enchufes lo necesitan."
+        "title": "Enchufe sin protección diferencial completa",
+        "hint": "Los datos no demuestran un diferencial de 30 mA en todas las alimentaciones de «{point}». Los circuitos de enchufes lo necesitan."
       },
       "rcd-class": {
         "title": "Diferencial tipo AC delante de equipos inverter",

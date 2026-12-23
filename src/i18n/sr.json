@@ -108,6 +108,7 @@
     "replaceDraft": "Otvoriti „{name}“? Nesačuvane izmene u nacrtu biće izgubljene."
   },
   "device": {
+    "rcdPartial": "Nije potvrđena za svako napajanje ({rcds})",
     "type": {
       "mcb": "Automatski osigurač",
       "rcd": "FID sklopka",
@@ -601,12 +602,12 @@
         "hint": "„{point}“ nije povezana sa osiguračem."
       },
       "wet-no-rcd": {
-        "title": "Vlažna prostorija bez FID zaštite",
-        "hint": "„{point}“ je u vlažnoj prostoriji, ali ispred nje nema FID sklopke ni FID osigurača od 30 mA ili manje. To je obavezno."
+        "title": "Vlažna prostorija bez potpune FID zaštite",
+        "hint": "„{point}“ je u vlažnoj prostoriji, ali podaci ne potvrđuju FID sklopku ili FID osigurač od 30 mA ili manje za svako napajanje. To je obavezno."
       },
       "socket-no-rcd": {
-        "title": "Utičnica bez FID zaštite",
-        "hint": "„{point}“ nije zaštićena FID sklopkom od 30 mA. Za strujna kola utičnica ona je obavezna."
+        "title": "Utičnica bez potpune FID zaštite",
+        "hint": "Podaci ne potvrđuju FID sklopku od 30 mA za svako napajanje za „{point}“. Za strujna kola utičnica ona je obavezna."
       },
       "rcd-class": {
         "title": "FID tipa AC ispred inverterskih uređaja",
