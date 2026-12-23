@@ -15,6 +15,7 @@ import { useData } from '@/stores/data'
 const props = defineProps<{
   highlightPoints?: Set<string>
   deadPoints?: Set<string>
+  unclearPoints?: Set<string>
   focusPoint?: string | null
   selectedRoute?: string | null
   showRoutes?: boolean
@@ -205,7 +206,7 @@ function applyState() {
     const mat = mesh.material as THREE.MeshStandardMaterial
     const lit = props.highlightPoints?.has(id) || props.focusPoint === id
     const dead = props.deadPoints?.has(id)
-    mat.color.set(dead ? '#6b7280' : POINT_COLORS[mesh.userData.kind as PlanPoint['kind']])
+    mat.color.set(dead ? '#6b7280' : props.unclearPoints?.has(id) ? '#f59e0b' : POINT_COLORS[mesh.userData.kind as PlanPoint['kind']])
     mat.emissiveIntensity = 0.25
     mat.opacity = anyLit && !lit ? 0.2 : 1
     mesh.scale.setScalar(lit ? 1.7 : 1)
@@ -362,7 +363,7 @@ onBeforeUnmount(() => {
 
 // build() recreates the whole scene; while dragging in the editor that would run on every pointer move
 watchDebounced(() => [d.value.rooms, d.value.points, d.value.routes, d.value.plan.wallHeight, d.value.plan.openings, props.showRoutes, isDark.value, locale.value], build, { deep: true, debounce: 120 })
-watch(() => [props.highlightPoints, props.deadPoints, props.focusPoint, props.selectedRoute], applyState)
+watch(() => [props.highlightPoints, props.deadPoints, props.unclearPoints, props.focusPoint, props.selectedRoute], applyState)
 </script>
 
 <template>

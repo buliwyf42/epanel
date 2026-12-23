@@ -41,6 +41,7 @@ export const RCD_TYPES: readonly DeviceType[] = ['rcd', 'rcbo']
 // devices that physically break the circuit and are safe to rely on before touching wires;
 // bus actuators and contactors are software-driven relays and never count as isolation
 export const ISOLATING_TYPES: readonly DeviceType[] = ['mcb', 'rcd', 'rcbo', 'switch', 'afdd', 'fuse', 'neozed']
+export const isolates = (d: Pick<Device, 'type'>) => ISOLATING_TYPES.includes(d.type)
 export const SMART_TYPES: readonly DeviceType[] = ['actuator', 'bus-psu', 'bus-gateway', 'bus-io']
 
 // a terminal's role decides which way power flows over a link: in ← out; a bus terminal (terminal block, busbar) is both

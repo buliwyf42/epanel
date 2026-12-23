@@ -2,8 +2,9 @@
 // this walks every documented phase feeder, both inputs of a transfer switch, and says so when the data leaves a gap:
 // a missing breaker in the answer is worse than no answer.
 import type { PowerGraph } from './graph'
-import { ISOLATING_TYPES, type Device, type PanelData, type PointKind, type Terminal } from './model'
-import { feedGroups, isNeutral, refKey } from './terminals'
+import { isolates, type Device, type PanelData, type PointKind, type Terminal } from './model'
+import { simulate, type Simulation } from './simulation'
+import { feedGroups, isNeutral, refKey, type TerminalRef } from './terminals'
 
 export type UnclearCode =
   // nothing feeds this device and it does not isolate
@@ -18,6 +19,8 @@ export type UnclearCode =
   | 'conflict'
   // its output is tied to another output, so it can be fed from behind
   | 'tied-output'
+  // with everything named switched off, a parallel feeder elsewhere could still reach it from behind
+  | 'back-feed'
 
 export interface Unclear {
   code: UnclearCode
@@ -37,12 +40,48 @@ export interface Isolation {
 // what hangs on a bus or data line needs no mains switched off
 export const SELV_KINDS: readonly PointKind[] = ['panel', 'sensor', 'data', 'network']
 
-const isolates = (d: Device) => ISOLATING_TYPES.includes(d.type)
+// one way power gets into a device; without a terminal it is a hand-set feeder
+export interface Input {
+  from: string
+  at?: TerminalRef
+  source?: TerminalRef
+}
+
+export interface Sources {
+  ids: string[]
+  inputs: Input[]
+  // the inputs of a transfer switch, N and PE left out
+  groups: string[]
+  unclear: Unclear[]
+  // hand-set feeders that a link-derived one overrides, to be compared with the whole chain
+  overridden: { device: string; upstream: string }[]
+}
+
+// what the simulation needs to know about the wiring, so both answers rest on the same feeders
+export interface Wiring {
+  g: PowerGraph
+  sources(id: string): Sources
+  conflicts(id: string): Unclear[]
+  tiedOutputs(d: Device): Unclear[]
+  // the feeders of a device that it feeds itself
+  loopFeeders(id: string): string[]
+}
 
 export function createIsolation(g: PowerGraph) {
-  // the other ends of a terminal's phase links
-  const phaseLinks = (device: Device, terminal: Terminal) =>
-    isNeutral({ device, terminal }) ? [] : (g.terminals.links.get(refKey(device.id, terminal.id)) ?? []).filter((o) => o.device.id !== device.id && !isNeutral(o))
+  // everything a phase link joins is one wire, also across a clamp that carries two of them: a feed clamped to any end of
+  // it counts for all. N and PE are left out
+  const wires = new Map<string, TerminalRef[]>()
+  function wireOf(device: Device, terminal: Terminal): TerminalRef[] {
+    const start = refKey(device.id, terminal.id)
+    if (isNeutral({ device, terminal })) return []
+    const hit = wires.get(start)
+    if (hit) return hit
+    const wire = new Map<string, TerminalRef>([[start, { device, terminal }]])
+    for (const k of wire.keys()) for (const o of g.terminals.links.get(k) ?? []) if (!isNeutral(o)) wire.set(refKey(o.device.id, o.terminal.id), o)
+    const all = [...wire.values()]
+    for (const k of wire.keys()) wires.set(k, all)
+    return all
+  }
 
   // blocks bridged bus to bus are one node: the bridge has no direction, so a feed into one of them feeds all
   function bridged(id: string): Device[] {
@@ -52,17 +91,15 @@ export function createIsolation(g: PowerGraph) {
       const d = stack.pop()
       if (!d || out.has(d.id)) continue
       out.set(d.id, d)
-      for (const t of d.terminals) if (t.role === 'bus') for (const o of phaseLinks(d, t)) if (o.terminal.role === 'bus') stack.push(o.device)
+      for (const t of d.terminals) if (t.role === 'bus') for (const o of wireOf(d, t)) if (o.terminal.role === 'bus') stack.push(o.device)
     }
     return [...out.values()]
   }
 
-  interface Sources {
-    ids: string[]
-    unclear: Unclear[]
-    // hand-set feeders that a link-derived one overrides, to be compared with the whole chain
-    overridden: { device: string; upstream: string }[]
-  }
+  // the other outputs and busbars that feed an input or a busbar
+  const feedsAt = (d: Device, t: Terminal) => wireOf(d, t).filter((o) => o.device.id !== d.id && (o.terminal.role === 'out' || (o.terminal.role === 'bus' && t.role === 'in')))
+  const linkFed = (d: Device) => d.terminals.some((t) => t.role !== 'out' && feedsAt(d, t).length > 0)
+
   const sourceCache = new Map<string, Sources>()
 
   function sources(id: string): Sources {
@@ -70,30 +107,37 @@ export function createIsolation(g: PowerGraph) {
     if (hit) return hit
     const members = bridged(id)
     const inside = new Set(members.map((m) => m.id))
-    const ids = new Set<string>()
+    const inputs: Input[] = []
     const unclear: Unclear[] = []
     const overridden: Sources['overridden'] = []
+    let groups: string[] = []
     for (const d of members) {
       let linked = false
+      let openJumper = false
       const fedGroups = new Set<string>()
-      for (const t of d.terminals) {
-        if (t.role === 'out') continue
-        for (const o of phaseLinks(d, t)) {
-          if (!(o.terminal.role === 'out' || (o.terminal.role === 'bus' && t.role === 'in'))) continue
-          linked = true
-          if (t.group) fedGroups.add(t.group)
-          if (!inside.has(o.device.id)) ids.add(o.device.id)
-        }
+      for (const terminal of d.terminals) {
+        if (terminal.role === 'out') continue
+        const at = { device: d, terminal }
+        const feeds = feedsAt(d, terminal)
+        if (feeds.length) linked = true
+        // a jumper from breaker to breaker: the hand-set feeder of the one is the feeder of the other
+        const byHand = wireOf(d, terminal).flatMap(({ device: p, terminal: t }) => (p.id !== d.id && t.role === 'in' && terminal.role === 'in' && p.upstream && p.upstream !== d.id && !linkFed(p) ? [p.upstream] : []))
+        if (!feeds.length && !byHand.length && terminal.role === 'in' && wireOf(d, terminal).some((o) => o.device.id !== d.id && o.terminal.role === 'in')) openJumper = true
+        if (terminal.group && (feeds.length || byHand.length)) fedGroups.add(terminal.group)
+        inputs.push(...feeds.map((source) => ({ from: source.device.id, at, source })), ...byHand.map((from) => ({ from, at })))
       }
-      if (d.upstream && !inside.has(d.upstream)) {
-        if (linked) overridden.push({ device: d.id, upstream: d.upstream })
-        else ids.add(d.upstream)
+      if (d.upstream) {
+        if (!linked) inputs.push({ from: d.upstream })
+        else if (!inside.has(d.upstream)) overridden.push({ device: d.id, upstream: d.upstream })
       }
       // both inputs count whatever the position says: a transfer switch can change over at any time
-      const groups = feedGroups(d).filter((x) => d.terminals.some((t) => t.group === x && t.role !== 'out' && !isNeutral({ device: d, terminal: t })))
-      if ((d.type === 'ats' && groups.length < 2) || (groups.length > 1 && groups.some((x) => !fedGroups.has(x)))) unclear.push({ code: 'open-input', device: d.id })
+      // an input entered as N or PE throughout (a bridge in island mode) is documented and no supply
+      const own = feedGroups(d).filter((x) => d.terminals.some((t) => t.group === x && t.role !== 'out' && !isNeutral({ device: d, terminal: t })))
+      if ((d.type === 'ats' && feedGroups(d).length < 2) || (own.length > 1 && own.some((x) => !fedGroups.has(x))) || (linked && openJumper)) unclear.push({ code: 'open-input', device: d.id })
+      if (d.id === id) groups = own
     }
-    const s = { ids: [...ids], unclear, overridden }
+    const outer = inputs.filter((i) => !inside.has(i.from))
+    const s = { ids: [...new Set(outer.map((i) => i.from))], inputs: outer, groups, unclear, overridden }
     sourceCache.set(id, s)
     return s
   }
@@ -105,19 +149,41 @@ export function createIsolation(g: PowerGraph) {
     return [...seen]
   }
 
+  // devices that feed each other: where the power really comes in is missing from the data, and it may be at any of them.
+  // Blocks bridged to the device count as the device
+  const loopCache = new Map<string, string[]>()
+  function loopFeeders(id: string): string[] {
+    const hit = loopCache.get(id)
+    if (hit) return hit
+    const same = bridged(id).map((m) => m.id)
+    const own = sources(id).ids.filter((x) => closure(x).some((y) => same.includes(y)))
+    loopCache.set(id, own)
+    return own
+  }
+
   function conflicts(id: string): Unclear[] {
     return sources(id).overridden.flatMap(({ device, upstream }) => (closure(id).includes(upstream) ? [] : [{ code: 'conflict' as const, device, other: upstream }]))
   }
 
-  // two outputs on one wire: with this one off, the other still feeds it. A tooth of a comb this device feeds is no such case
+  // two outputs on one wire: with this one off, the other still feeds it. A tooth of a comb this device feeds is no such
+  // case, but an isolating device with its own feeder, or its own input, on its output is bypassed
   function tiedOutputs(d: Device): Unclear[] {
-    const out: Unclear[] = []
+    const cutsOff = isolates(d) || d.type === 'ats'
+    const bypassed = cutsOff && d.terminals.some((t) => t.role === 'in' && wireOf(d, t).some((o) => o.device.id === d.id && o.terminal.role === 'out'))
+    const out: Unclear[] = bypassed ? [{ code: 'loop', device: d.id }] : []
     for (const t of d.terminals)
-      if (t.role === 'out')
-        for (const o of phaseLinks(d, t))
-          if (o.terminal.role === 'out' && !sources(o.device.id).ids.includes(d.id) && !sources(d.id).ids.includes(o.device.id)) out.push({ code: 'tied-output', device: d.id, other: o.device.id })
+      if (t.role === 'out' && !isNeutral({ device: d, terminal: t }))
+        for (const o of g.terminals.links.get(refKey(d.id, t.id)) ?? []) {
+          const x = o.device.id
+          if (o.terminal.role === 'out' && x !== d.id && !isNeutral(o) && !sources(x).ids.includes(d.id) && (cutsOff || !sources(d.id).ids.includes(x))) out.push({ code: 'tied-output', device: d.id, other: x })
+        }
     return out
   }
+
+  const wiring: Wiring = { g, sources, conflicts, tiedOutputs, loopFeeders }
+
+  // the switch-off answer has to hold whatever a transfer switch is set to, unlike the simulation
+  const deadWithout = (id: string, off: readonly Device[]) => simulate(wiring, new Set(off.map((d) => d.id)), true).powered(id) === 'dead'
 
   // the doubts about one device; an isolating device cuts its own feed, so only what sits behind it matters
   const doubts = (d: Device): Unclear[] => (isolates(d) ? tiedOutputs(d) : [...tiedOutputs(d), ...sources(d.id).unclear, ...conflicts(d.id)])
@@ -171,9 +237,14 @@ export function createIsolation(g: PowerGraph) {
     // one of several feeders can sit above all the others; then it is the whole answer
     const sole = unclear.size ? undefined : [...required.values()].find((d) => cuts(id, d.id))
     const must = sole ? [sole] : [...required.values()]
+    if (!unclear.size && !deadWithout(id, must)) {
+      const looped = [...done].filter((x) => loopFeeders(x).length > 0)
+      if (looped.length) for (const device of looped) note({ code: 'loop', device })
+      else note({ code: 'back-feed', device: id })
+    }
     return {
       required: must,
-      alternatives: above.filter((d) => !must.includes(d) && !(sole && required.has(d.id)) && cuts(id, d.id)),
+      alternatives: above.filter((d) => !must.includes(d) && !(sole && required.has(d.id)) && cuts(id, d.id) && deadWithout(id, [d])),
       unclear: [...unclear.values()],
     }
   }
@@ -203,7 +274,6 @@ export function createIsolation(g: PowerGraph) {
       if (cur === main?.id) return false
       const s = sources(cur)
       for (const u of [...s.unclear, ...conflicts(cur), ...tiedOutputs(d)]) note(u)
-      if (g.cycles.includes(cur)) note({ code: 'loop', device: cur })
       let open = s.ids.length === 0
       for (const x of s.ids) open = bare(x, cur) || open
       if (open && isolates(d)) {
@@ -214,15 +284,23 @@ export function createIsolation(g: PowerGraph) {
       return open
     }
 
+    const circuits: string[] = []
     for (const d of g.byId.values()) {
+      // also above the main switch: one that feeds its own supply does not cut it
+      if (loopFeeders(d.id).length) note({ code: 'loop', device: d.id })
       if (aboveMain.has(d.id)) continue
       const hasPoints = g.pointsOf(d.id, false).some((p) => !SELV_KINDS.includes(p.kind))
       if (!hasPoints && !(isolates(d) && g.children.get(d.id)?.length)) continue
+      circuits.push(d.id)
       if (main && cuts(d.id, main.id)) continue
       if (bare(d.id, d.id)) note({ code: 'no-source', device: d.id })
+    }
+    if (!unclear.size) {
+      const left = simulate(wiring, new Set(required.keys()), true)
+      for (const device of circuits) if (left.powered(device) !== 'dead') note({ code: 'back-feed', device })
     }
     return { required: [...required.values()], unclear: [...unclear.values()] }
   }
 
-  return { isolate, isolateAll, conflicts }
+  return { isolate, isolateAll, conflicts, simulate: (off: ReadonlySet<string>): Simulation => simulate(wiring, off) }
 }

@@ -296,12 +296,15 @@
     "zoom": "Uvećanje",
     "simHint": "Dodirujte uređaje da ih „isključite“ i vidite šta ostaje bez struje.",
     "simStatus": "Isključeno uređaja: {devices}. Tačaka bez struje: {points}.",
+    "simUnclear": "Nije sigurno – tačke: {points}, uređaji: {devices}. Smatrajte da su pod naponom. Mogući razlozi: praznina ili protivrečnost u podacima, povratno napajanje ili uređaj koji ne rastavlja kolo (na primer kontaktor).",
+    "simPosition": "Važi samo za izabrani položaj: {devices}. Drugi ulaz nije bez napona; posle prebacivanja izlazi mogu biti pod naponom.",
     "simShowPlan": "Na planu",
     "simReset": "Uključi sve",
     "legend": {
       "on": "indikator: uključen",
       "off": "indikator: isključen",
       "live": "pod naponom",
+      "unclear": "stanje napona nije sigurno",
       "issue": "ima problem",
       "tap": "Dodirnite uređaj za detalje"
     },
@@ -359,7 +362,8 @@
       "loop": "{device}: napaja sam sebe preko drugih uređaja",
       "open-input": "{device}: izvor drugog ulaza nije unet",
       "conflict": "{device}: prema polju ga napaja {other}, ali veze klema navode nešto drugo",
-      "tied-output": "{device}: izlaz je spojen sa izlazom uređaja {other}, moguće je povratno napajanje"
+      "tied-output": "{device}: izlaz je spojen sa izlazom uređaja {other}, moguće je povratno napajanje",
+      "back-feed": "{device}: moguće povratno napajanje preko paralelnog napajanja"
     }
   },
   "emergency": {

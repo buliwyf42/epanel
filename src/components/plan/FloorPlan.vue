@@ -18,6 +18,7 @@ const props = withDefaults(
     highlightRoom?: string | null
     focusPoint?: string | null
     deadPoints?: Set<string>
+    unclearPoints?: Set<string>
     interactive?: boolean
     mini?: boolean
     showRoutes?: boolean
@@ -126,10 +127,11 @@ const points = computed(() =>
     .filter((p) => layer(p.kind))
     .map((p) => {
       const dead = props.deadPoints?.has(p.id) ?? false
+      const unclear = props.unclearPoints?.has(p.id) ?? false
       const lit = props.highlightPoints?.has(p.id) ?? false
       const focus = props.focusPoint === p.id
       const dim = (hasHighlight.value && !lit && !focus) || (!!props.highlightRoom && p.room !== props.highlightRoom)
-      return { p, dead, lit, focus, dim }
+      return { p, dead, unclear, lit, focus, dim }
     }),
 )
 
@@ -319,13 +321,13 @@ defineExpose({ pz })
 
       <g>
         <g
-          v-for="{ p, dead, lit, focus, dim } in points"
+          v-for="{ p, dead, unclear, lit, focus, dim } in points"
           :key="p.id"
           :transform="`translate(${p.x}, ${p.y})`"
           class="point cursor-pointer"
           :class="{ 'is-dim': dim, 'is-dead': dead }"
           role="button"
-          :aria-label="tx(p.label, t(`point.kind.${p.kind}`))"
+          :aria-label="[tx(p.label, t(`point.kind.${p.kind}`)), unclear ? t('panel.legend.unclear') : ''].filter(Boolean).join(', ')"
           @click.stop="onPointClick(p.id)"
         >
           <g class="marker">
@@ -342,6 +344,10 @@ defineExpose({ pz })
               :stroke-width="2.4"
             />
             <line v-if="dead" :x1="-markerR" :y1="markerR" :x2="markerR" :y2="-markerR" stroke="var(--danger)" :stroke-width="markerR * 0.25" stroke-linecap="round" />
+            <g v-if="unclear" :transform="`translate(${markerR * 0.95}, ${-markerR * 0.95})`">
+              <circle :r="markerR * 0.7" fill="var(--warn)" stroke="var(--background)" :stroke-width="markerR * 0.15" />
+              <text :y="markerR * 0.4" text-anchor="middle" fill="white" font-weight="700" :font-size="markerR * 1.1">?</text>
+            </g>
             <text v-if="layer('labels') && !mini && p.device" :y="markerR + 13" text-anchor="middle" class="pid">{{ p.device }}</text>
           </g>
         </g>

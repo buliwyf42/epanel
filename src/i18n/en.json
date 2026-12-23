@@ -296,12 +296,15 @@
     "zoom": "Zoom",
     "simHint": "Tap devices to \"switch them off\" and see what loses power.",
     "simStatus": "Devices off: {devices}. Points without power: {points}.",
+    "simUnclear": "Not certain – points: {points}, devices: {devices}. Treat them as live. Possible reasons: a gap or contradiction in the data, back-feed, or a device that does not isolate (a contactor, for example).",
+    "simPosition": "Only true for the selected position: {devices}. Another input is not dead; once the switch changes over, its outputs can be live.",
     "simShowPlan": "On the plan",
     "simReset": "Turn everything on",
     "legend": {
       "on": "flag: on",
       "off": "flag: off",
       "live": "energised",
+      "unclear": "voltage state not certain",
       "issue": "has an issue",
       "tap": "Tap a device for details"
     },
@@ -359,7 +362,8 @@
       "loop": "{device}: feeds itself through other devices",
       "open-input": "{device}: the source of a second input is not entered",
       "conflict": "{device}: fed from {other} according to its field, but the terminal links name something else",
-      "tied-output": "{device}: its output is linked to an output of {other}, so it can be fed from behind"
+      "tied-output": "{device}: its output is linked to an output of {other}, so it can be fed from behind",
+      "back-feed": "{device}: could be fed from behind through a parallel supply"
     }
   },
   "emergency": {

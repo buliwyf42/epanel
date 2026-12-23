@@ -296,12 +296,15 @@
     "zoom": "Zoom",
     "simHint": "Toca los dispositivos para «apagarlos» y ver qué se queda sin corriente.",
     "simStatus": "Dispositivos apagados: {devices}. Puntos sin corriente: {points}.",
+    "simUnclear": "No es seguro – puntos: {points}, dispositivos: {devices}. Tratarlos como si tuvieran tensión. Posibles motivos: datos incompletos o contradictorios, retorno de tensión o un dispositivo que no aísla (por ejemplo, un contactor).",
+    "simPosition": "Solo vale para la posición elegida: {devices}. Otra entrada no está sin tensión; al conmutar, las salidas pueden tener tensión.",
     "simShowPlan": "En el plano",
     "simReset": "Encender todo",
     "legend": {
       "on": "indicador: conectado",
       "off": "indicador: desconectado",
       "live": "con tensión",
+      "unclear": "estado de tensión no seguro",
       "issue": "tiene una incidencia",
       "tap": "Toca un dispositivo para ver los detalles"
     },
@@ -359,7 +362,8 @@
       "loop": "{device}: se alimenta a sí mismo a través de otros dispositivos",
       "open-input": "{device}: falta indicar la fuente de una segunda entrada",
       "conflict": "{device}: según su campo lo alimenta {other}, pero las conexiones de bornes indican otra cosa",
-      "tied-output": "{device}: su salida está unida a una salida de {other}; puede recibir tensión por detrás"
+      "tied-output": "{device}: su salida está unida a una salida de {other}; puede recibir tensión por detrás",
+      "back-feed": "{device}: posible retorno de tensión por una alimentación en paralelo"
     }
   },
   "emergency": {

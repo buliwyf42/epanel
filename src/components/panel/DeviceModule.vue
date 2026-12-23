@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { BLOCK_COLORS, blockColor, POSITION_OFF, SMART_TYPES, type Device } from '@/domain/model'
 import { useData } from '@/stores/data'
 import { useUi } from '@/stores/ui'
+import type { Voltage } from '@/domain/simulation'
 import { shownTerminals } from '@/domain/terminals'
 import { HEIGHT, MODULE } from './geometry'
 
@@ -11,14 +12,15 @@ const props = defineProps<{
   width: number
   // lever position: false only when the user switched it off in simulation
   on: boolean
-  // whether voltage reaches this device at all
-  energized: boolean
+  // whether voltage reaches this device at all; 'unclear' is drawn as live, with a question mark
+  voltage: Voltage
   selected?: boolean
   dimmed?: boolean
   issue?: 'error' | 'warn'
 }>()
 
 const store = useData()
+const energized = computed(() => props.voltage !== 'dead')
 const W = computed(() => props.width * MODULE)
 const poles = computed(() => Math.max(1, Math.min(props.device.poles, Math.round(props.width))))
 const t = computed(() => props.device.type)
@@ -367,6 +369,14 @@ const busR = computed(() => Math.min(5, busPitch.value * 0.38))
       class="dead"
       pointer-events="none"
     />
+
+    <g v-if="voltage === 'unclear'" class="unclear" pointer-events="none">
+      <rect x="1" y="0" :width="W - 2" :height="HEIGHT" rx="4" fill="none" stroke="var(--warn)" stroke-width="2.5" stroke-dasharray="5 4" />
+      <g :transform="`translate(9, 40)`">
+        <circle r="8" fill="var(--warn)" stroke="white" stroke-width="1.5" />
+        <text y="4" text-anchor="middle" class="issue">?</text>
+      </g>
+    </g>
 
     <g v-if="issue" :transform="`translate(${W - 9}, 40)`">
       <circle r="8" :fill="issue === 'error' ? 'var(--danger)' : 'var(--warn)'" stroke="white" stroke-width="1.5" />

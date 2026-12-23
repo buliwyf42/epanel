@@ -1,7 +1,7 @@
 import type { Device, PanelData, PlanPoint } from './model'
 import { RCD_TYPES } from './model'
 import { combDevices } from './combs'
-import { buildTerminalIndex, effectiveUpstream, isOpen, liveFeeders, type TerminalIndex } from './terminals'
+import { buildTerminalIndex, effectiveUpstream, liveFeeders, type TerminalIndex } from './terminals'
 
 export interface PowerGraph {
   byId: Map<string, Device>
@@ -11,9 +11,6 @@ export interface PowerGraph {
   ancestors(id: string): Device[]
   descendants(id: string): Device[]
   pointsOf(id: string, deep?: boolean): PlanPoint[]
-  isPowered(id: string, off: ReadonlySet<string>): boolean
-  // whether the device's own input is live: a switched-off breaker still has voltage on its supply side
-  isFed(id: string, off: ReadonlySet<string>): boolean
   rcdChain(id: string): Device[]
   depth(id: string): number
   // the feeder the tree uses: from terminal links when they name one, else the hand-set upstream
@@ -101,25 +98,6 @@ export function buildGraph(input: Pick<PanelData, 'devices' | 'points'> & Partia
     return [own, ...descendants(id).map((d) => pointsByDevice.get(d.id) ?? [])].flat()
   }
 
-  function isFed(id: string, off: ReadonlySet<string>): boolean {
-    // fed when every live feeder is on, closed and fed itself; a changeover switch in position 0 is off by itself.
-    // Walks all feeders, not just the tree parent, so one phase block switched off shows up.
-    // an unknown feeder stands for a supply outside the panel and a loop stops the walk, both as before (the reference
-    // check and the cycle check report them). ponytail: no memo, fine for panel-sized graphs.
-    const walk = (cur: string, seen: Set<string>): boolean =>
-      feeders(cur).every((f) => {
-        const fd = byId.get(f)
-        if (!fd || seen.has(f)) return true
-        return !off.has(f) && !isOpen(fd) && walk(f, new Set(seen).add(f))
-      })
-    return walk(id, new Set([id]))
-  }
-
-  function isPowered(id: string, off: ReadonlySet<string>): boolean {
-    const self = byId.get(id)
-    return !off.has(id) && !(self && isOpen(self)) && isFed(id, off)
-  }
-
   function rcdChain(id: string): Device[] {
     const self = byId.get(id)
     return [self, ...ancestors(id)].filter((d): d is Device => !!d && RCD_TYPES.includes(d.type))
@@ -129,10 +107,5 @@ export function buildGraph(input: Pick<PanelData, 'devices' | 'points'> & Partia
     return ancestors(id).length
   }
 
-  return { byId, children, roots, cycles, ancestors, descendants, pointsOf, isFed, isPowered, rcdChain, depth, upstreamOf: (id) => upOf.get(id), feedersOf: feeders, terminals }
-}
-
-export function pointPowered(g: PowerGraph, p: PlanPoint, off: ReadonlySet<string>): boolean {
-  if (!p.device) return true
-  return g.isPowered(p.device, off)
+  return { byId, children, roots, cycles, ancestors, descendants, pointsOf, rcdChain, depth, upstreamOf: (id) => upOf.get(id), feedersOf: feeders, terminals }
 }

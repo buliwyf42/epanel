@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Power, TriangleAlert } from '@lucide/vue'
+import { CircleQuestionMark, Power, TriangleAlert } from '@lucide/vue'
 import DeviceChip from '@/components/common/DeviceChip.vue'
 import type { Device } from '@/domain/model'
+import { useSimulation } from '@/composables/useSimulation'
 import { useText } from '@/composables/useText'
 import { useData } from '@/stores/data'
 import { useUi } from '@/stores/ui'
@@ -21,11 +22,7 @@ const issueByDevice = computed(() => {
   return m
 })
 
-const deadDevices = computed(() => {
-  const g = data.graph
-  if (!g || !ui.off.size) return new Set<string>()
-  return new Set([...g.byId.keys()].filter((id) => !g.isFed(id, ui.off)))
-})
+const { deviceVoltage } = useSimulation()
 
 function rating(d: Device) {
   return [d.rating ? `${d.curve ?? ''}${d.rating}A` : '', d.leakage ? `${d.leakage}mA` : ''].filter(Boolean).join(' · ')
@@ -59,7 +56,8 @@ function activate(id: string) {
               <DeviceChip :device="item.device" size="sm" />
               <span class="min-w-0 flex-1 truncate text-sm">{{ tx(item.device.label) }}</span>
               <TriangleAlert v-if="issueByDevice.has(item.device.id)" class="size-4 shrink-0" :class="issueByDevice.get(item.device.id) === 'error' ? 'text-danger' : 'text-warn'" />
-              <Power v-if="ui.simulate" class="size-4 shrink-0" :class="ui.off.has(item.device.id) ? 'text-ok' : deadDevices.has(item.device.id) ? 'text-muted-foreground' : 'text-danger'" />
+              <CircleQuestionMark v-if="ui.simulate && deviceVoltage(item.device.id) === 'unclear'" class="size-4 shrink-0 text-warn" role="img" :aria-label="t('panel.legend.unclear')" />
+              <Power v-if="ui.simulate" class="size-4 shrink-0" :class="ui.off.has(item.device.id) ? 'text-ok' : deviceVoltage(item.device.id) === 'dead' ? 'text-muted-foreground' : 'text-danger'" />
               <span class="shrink-0 font-mono text-xs text-muted-foreground tabular">{{ rating(item.device) }}</span>
             </button>
           </li>
