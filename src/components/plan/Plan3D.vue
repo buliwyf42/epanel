@@ -43,6 +43,68 @@ const routeMeshes = new Map<string, THREE.Mesh>()
 
 const pointGeometry = new THREE.SphereGeometry(7, 20, 14)
 
+// The simulation marks points as the floor plan does: colour alone cannot tell, some kinds are grey or amber themselves
+const BADGE_PX = 18
+type Badge = 'dead' | 'unclear'
+const badgeTextures = new Map<Badge, THREE.CanvasTexture>()
+function badgeTexture(kind: Badge) {
+  const known = badgeTextures.get(kind)
+  if (known) return known
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 64
+  const ctx = canvas.getContext('2d')!
+  if (kind === 'dead') {
+    ctx.lineCap = 'round'
+    for (const [width, color] of [[16, '#ffffff'], [9, '#dc2626']] as const) {
+      ctx.lineWidth = width
+      ctx.strokeStyle = color
+      ctx.beginPath()
+      ctx.moveTo(10, 54)
+      ctx.lineTo(54, 10)
+      ctx.stroke()
+    }
+  } else {
+    ctx.fillStyle = '#f59e0b'
+    ctx.strokeStyle = '#1c1917'
+    ctx.lineWidth = 4
+    ctx.beginPath()
+    ctx.arc(32, 32, 28, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.stroke()
+    ctx.fillStyle = '#1c1917'
+    ctx.font = '700 46px system-ui, sans-serif'
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.fillText('?', 32, 35)
+  }
+  const tex = new THREE.CanvasTexture(canvas)
+  tex.colorSpace = THREE.SRGBColorSpace
+  badgeTextures.set(kind, tex)
+  return tex
+}
+
+function setBadge(mesh: THREE.Mesh, kind: Badge | undefined, opacity: number) {
+  let sprite = mesh.children[0] as THREE.Sprite | undefined
+  if (sprite && sprite.userData.kind !== kind) {
+    sprite.material.dispose()
+    mesh.remove(sprite)
+    sprite = undefined
+  }
+  if (!kind) return
+  if (!sprite) {
+    // the same size on screen at any distance: a point itself is only a few pixels wide
+    sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: badgeTexture(kind), transparent: true, depthTest: false, sizeAttenuation: false }))
+    sprite.userData.kind = kind
+    sprite.renderOrder = 11
+    // across the point when dead, at its upper right when unclear
+    if (kind === 'unclear') sprite.center.set(0, 0)
+    mesh.add(sprite)
+  }
+  sprite.material.opacity = opacity
+  const view = camera ? 2 * Math.tan((camera.fov * Math.PI) / 360) : 1
+  sprite.scale.setScalar(((BADGE_PX / Math.max(1, host.value?.clientHeight ?? 1)) * view) / mesh.scale.x)
+}
+
 function disposeGroup(g: THREE.Object3D) {
   g.traverse((o) => {
     const m = o as THREE.Mesh
@@ -206,11 +268,14 @@ function applyState() {
     const mat = mesh.material as THREE.MeshStandardMaterial
     const lit = props.highlightPoints?.has(id) || props.focusPoint === id
     const dead = props.deadPoints?.has(id)
-    mat.color.set(dead ? '#6b7280' : props.unclearPoints?.has(id) ? '#f59e0b' : POINT_COLORS[mesh.userData.kind as PlanPoint['kind']])
+    const color = dead ? '#6b7280' : POINT_COLORS[mesh.userData.kind as PlanPoint['kind']]
+    mat.color.set(color)
+    mat.emissive.set(color)
     mat.emissiveIntensity = 0.25
     mat.opacity = anyLit && !lit ? 0.2 : 1
     mesh.scale.setScalar(lit ? 1.7 : 1)
     mesh.userData.lit = lit
+    setBadge(mesh, dead ? 'dead' : props.unclearPoints?.has(id) ? 'unclear' : undefined, mat.opacity)
   }
   for (const [id, mesh] of routeMeshes) {
     const mat = mesh.material as THREE.MeshStandardMaterial
@@ -330,7 +395,8 @@ onMounted(() => {
     renderer!.domElement.style.height = '100%'
     camera!.aspect = w / Math.max(1, h)
     camera!.updateProjectionMatrix()
-    invalidate()
+    // the badges are sized in pixels
+    applyState()
   }
   resize = new ResizeObserver(fit)
   resize.observe(el)
@@ -352,6 +418,7 @@ onBeforeUnmount(() => {
   controls?.dispose()
   disposeGroup(scene)
   pointGeometry.dispose()
+  for (const tex of badgeTextures.values()) tex.dispose()
   renderer?.domElement.removeEventListener('pointerdown', onDown)
   renderer?.domElement.removeEventListener('pointerup', onUp)
   renderer?.domElement.removeEventListener('pointermove', onMove)
