@@ -100,6 +100,16 @@ describe('transfer switch', () => {
     }
   })
 
+  it('takes an input entered as N or PE for no missing supply', () => {
+    const second = (conductor?: Term['conductor']) => {
+      const ats = { ...dev('S', 'ats', 'A', [term('a', 'in', undefined, { group: 'I', conductor: 'L1' }), term('b', 'in', undefined, { group: 'II', conductor }), term('2', 'out', 'X.1')]), position: 'I' }
+      return wiring([dev('A', 'mcb'), ats, dev('X', 'terminal', undefined, [term('1', 'in')])])
+    }
+    expect(second('PE').simulate(new Set(['A'])).fed('X')).toBe('dead')
+    expect(second('PE').isolate('X')).toMatchObject({ required: [{ id: 'A' }], unclear: [] })
+    expect(second().simulate(new Set(['A'])).fed('X')).toBe('unclear')
+  })
+
   it('is never dead with an input whose source is not documented', () => {
     for (const p of ['I', '0', undefined]) expect(at(p, ['A'], false)).toMatchObject({ switch: 'unclear', load: 'unclear' })
     expect(at('II', ['A'], false).load).toBe('unclear')

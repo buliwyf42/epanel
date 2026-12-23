@@ -129,8 +129,9 @@ export function createIsolation(g: PowerGraph) {
         else if (!inside.has(d.upstream)) overridden.push({ device: d.id, upstream: d.upstream })
       }
       // both inputs count whatever the position says: a transfer switch can change over at any time
+      // an input entered as N or PE throughout (a bridge in island mode) is documented and no supply
       const own = feedGroups(d).filter((x) => d.terminals.some((t) => t.group === x && t.role !== 'out' && !isNeutral({ device: d, terminal: t })))
-      if ((d.type === 'ats' && own.length < 2) || (own.length > 1 && own.some((x) => !fedGroups.has(x))) || (linked && openJumper)) unclear.push({ code: 'open-input', device: d.id })
+      if ((d.type === 'ats' && feedGroups(d).length < 2) || (own.length > 1 && own.some((x) => !fedGroups.has(x))) || (linked && openJumper)) unclear.push({ code: 'open-input', device: d.id })
       if (d.id === id) groups = own
     }
     const outer = inputs.filter((i) => !inside.has(i.from))
