@@ -1,4 +1,5 @@
 import type { PowerGraph } from './graph'
+import { createIsolation } from './isolation'
 import { aggregateLoad, deviceLoad, pointsLoad } from './load'
 import type { Device, PanelData } from './model'
 import { linksOf, RCD_TYPES, resolveRef, SMART_TYPES } from './model'
@@ -47,6 +48,11 @@ export function runChecks(data: PanelData, g: PowerGraph): CheckResult[] {
   const placed = new Set(data.rows.flatMap((r) => r.items.filter((i): i is string => typeof i === 'string')))
 
   for (const id of g.cycles) out.push({ level: 'error', code: 'cycle', device: id, params: {} })
+
+  const isolation = createIsolation(g)
+  for (const d of data.devices)
+    if (d.upstream && isolation.conflicts(d.id).some((c) => c.device === d.id))
+      out.push({ level: 'warn', code: 'upstream-conflict', device: d.id, params: { upstream: d.upstream, feeders: g.feedersOf(d.id).join(', ') } })
 
   for (const d of data.devices)
     for (const t of d.terminals) {

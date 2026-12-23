@@ -4,6 +4,7 @@ import { Check, ChevronLeft, ChevronRight, CircleCheck, Flame, House, Phone, Plu
 import { Button } from '@/components/ui/button'
 import ContactList from '@/components/common/ContactList.vue'
 import DeviceChip from '@/components/common/DeviceChip.vue'
+import MainSwitchOff from '@/components/common/MainSwitchOff.vue'
 import { POINT_ICONS } from '@/components/common/kinds'
 import OutsideDevices from '@/components/panel/OutsideDevices.vue'
 import PanelEnclosure from '@/components/panel/PanelEnclosure.vue'
@@ -94,7 +95,6 @@ const heavy = computed(() =>
     .slice(0, 6),
 )
 const relay = computed(() => data.data?.devices.find((d) => d.type === 'voltage-relay'))
-const main = computed(() => (data.data?.supply.input ? data.graph?.byId.get(data.data.supply.input) : undefined))
 const hasAside = computed(() => {
   const g = guideScreen.value?.guide
   return (g === 'rcd' && children.value.length > 0) || heavy.value.length > 0 || (g === 'relay' && !!relay.value) || (g === 'all' && data.outside.length > 0)
@@ -162,7 +162,7 @@ const hasAside = computed(() => {
     <div v-else-if="screen.kind === 'danger'" class="space-y-4 rounded-2xl border-2 border-danger bg-danger/10 p-5">
       <div class="flex items-center gap-3 text-lg font-semibold text-danger"><Flame class="size-6" /> {{ t('emergency.danger.title') }}</div>
       <ol class="list-decimal space-y-2 pl-5">
-        <li>{{ t('emergency.danger.s1') }} <DeviceChip v-if="main" :device="main" size="sm" /></li>
+        <li>{{ t('emergency.danger.s1') }} <MainSwitchOff class="mt-1.5" /></li>
         <li>{{ t('emergency.danger.s2') }}</li>
         <li>{{ t('emergency.danger.s3') }}</li>
         <li>{{ t('emergency.danger.s4') }}</li>

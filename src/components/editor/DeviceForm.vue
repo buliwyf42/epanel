@@ -21,11 +21,12 @@ import SmartForm from './SmartForm.vue'
 import TerminalsForm from './TerminalsForm.vue'
 import { applyCatalog, applySeries, catalogEntry, catalogGroups } from '@/domain/catalog'
 import { combDevices } from '@/domain/combs'
+import { createIsolation } from '@/domain/isolation'
 import { buildTerminalIndex, effectiveUpstream, feedGroups } from '@/domain/terminals'
 import { POSITION_OFF } from '@/domain/model'
 
 const props = defineProps<{ id: string }>()
-const { d } = useDraft()
+const { d, data } = useDraft()
 // resolved from the draft instead of passed in, so the form edits the store directly
 const device = computed(() => d.value.devices.find((x) => x.id === props.id)!)
 // picking a model copies its data; "generic" only forgets which entry the values came from
@@ -77,6 +78,8 @@ const derivedUpstream = computed(() => {
   const idx = buildTerminalIndex([...d.value.devices, ...combDevices(d.value)])
   return idx.feeds.has(device.value.id) ? effectiveUpstream(device.value, idx) : undefined
 })
+// a feeder set by hand that the links contradict is hidden behind them, yet it makes the switch-off answer unclear
+const upstreamConflict = computed(() => !!data.graph && createIsolation(data.graph).conflicts(device.value.id).some((c) => c.device === device.value.id))
 const groups = computed(() => feedGroups(device.value))
 
 const isRcd = computed(() => device.value.type === 'rcd' || device.value.type === 'rcbo')
@@ -210,6 +213,10 @@ function circuit() {
       </FormRow>
       <FormRow v-if="derivedUpstream" :label="t('editor.panel.upstream')">
         <div class="rounded-md border px-3 py-2 text-sm"><span class="font-mono">{{ derivedUpstream }}</span> <span class="text-xs text-muted-foreground">· {{ t('editor.terminals.fromLinks') }}</span></div>
+        <div v-if="upstreamConflict" class="mt-1.5 space-y-1.5 rounded-md border border-warn/40 bg-warn/10 px-3 py-2 text-xs">
+          <p>{{ t('checks.code.upstream-conflict.hint', { device: device.id, upstream: device.upstream, feeders: derivedUpstream }) }}</p>
+          <Button variant="outline" size="sm" @click="delete device.upstream">{{ t('editor.panel.dropUpstream', { id: device.upstream }) }}</Button>
+        </div>
       </FormRow>
       <FormRow v-if="groups.length > 1" :label="t('editor.terminals.position')">
         <Select :model-value="device.position ?? '__'" @update:model-value="(v) => (device.position = v === '__' ? undefined : (v as string))">

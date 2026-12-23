@@ -198,8 +198,9 @@ describe('lookup', () => {
   it('answers which breaker to switch off for a point', () => {
     const point = d.points.find((p) => p.id === 'bt-wm')!
     const a = whatToSwitchOff(g, layoutPanel(d), point)!
-    expect(a.device.id).toBe('QFD2')
-    expect(a.place).toMatchObject({ rowIndex: 2 })
+    expect(a.required.map((r) => r.device.id)).toEqual(['QFD2'])
+    expect(a.unclear).toEqual([])
+    expect(a.required[0]!.place).toMatchObject({ rowIndex: 2 })
     expect(a.alternatives.map((x) => x.id)).toContain('QF0')
   })
 })
@@ -308,7 +309,7 @@ describe('bus systems', () => {
     const d = smart()
     const g = buildGraph(d)
     const a = whatToSwitchOff(g, layoutPanel(d), d.points[0]!)!
-    expect(a.device.id).toBe('A1')
+    expect(a.required.map((r) => r.device.id)).toEqual(['A1'])
     expect(a.controlledBy?.id).toBe('QA1')
     expect(a.alternatives.map((x) => x.id)).toEqual(['D1', 'Q0'])
   })

@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
+import { toast } from 'vue-sonner'
 import { Trash2, X } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { linksOf, setLinks, type Comb, type Row } from '@/domain/model'
-import { orientUnderCombs } from '@/domain/combs'
+import { defaultSpan, orientUnderCombs, type OrientMemory } from '@/domain/combs'
 import { refKey } from '@/domain/terminals'
 import { useDraft } from '@/composables/useDraft'
 import { useText } from '@/composables/useText'
@@ -15,7 +16,7 @@ import FormRow from './FormRow.vue'
 // without an id: the combs per rail as chips to pick from; with an id: the settings of that one comb
 const props = defineProps<{ id?: string }>()
 
-const { d } = useDraft()
+const { d, data } = useDraft()
 const { t } = useText()
 const ui = useUi()
 
@@ -39,8 +40,9 @@ function add(row: Row) {
   const taken = new Set([...d.value.devices.map((x) => x.id), ...d.value.rows.flatMap((r) => (r.combs ?? []).map((c) => c.id))])
   let n = 1
   while (taken.has(`K${n}`)) n++
-  const ids = devicesOf(row)
-  row.combs = [...(row.combs ?? []), { id: `K${n}`, first: ids[0]!, last: ids.at(-1)!, side: 'bottom', conductors: ['L1'] }]
+  const span = defaultSpan(devicesOf(row).flatMap((id) => d.value.devices.find((x) => x.id === id) ?? []))
+  if (!span) return
+  row.combs = [...(row.combs ?? []), { id: `K${n}`, ...span, side: 'bottom', conductors: ['L1'] }]
   ui.selectComb(`K${n}`)
 }
 
@@ -57,12 +59,20 @@ function remove() {
 }
 
 // adding, moving or turning a comb re-orients the terminals under it: its side is the supply. Only the list instance
-// watches, it is always mounted while the editor is open
-if (!props.id)
+// watches, it is always mounted while the editor is open. The rewrite is announced: a wrong role names a wrong feeder
+if (!props.id) {
+  const memory: OrientMemory = new Map()
   watch(
-    () => JSON.stringify(d.value.rows.map((r) => (r.combs ?? []).map((c) => [c.first, c.last, c.side]))),
-    () => orientUnderCombs(d.value),
+    [() => JSON.stringify(d.value.rows.map((r) => (r.combs ?? []).map((c) => [c.first, c.last, c.side]))), () => data.draft],
+    ([, draft], [, before]) => {
+      // another file: nothing was edited, and what is remembered belongs to the old one
+      if (draft !== before) return memory.clear()
+      const { turned, kept } = orientUnderCombs(d.value, memory)
+      if (turned.length) toast.info(t('editor.combs.turned', { ids: turned.join(', ') }), { id: 'comb-turned', duration: 10_000 })
+      if (kept.length) toast.warning(t('editor.combs.kept', { ids: kept.join(', ') }), { id: 'comb-kept', duration: 15_000 })
+    },
   )
+}
 
 // a three-phase comb takes one feed per phase, so the feed is a list like a terminal's links
 const feedOf = (c: Comb) => linksOf({ to: c.feed })

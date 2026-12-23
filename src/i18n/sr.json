@@ -346,9 +346,21 @@
     "alsoCuts": "Isključuje je i:",
     "openInPanel": "Prikaži na tabli",
     "everything": "Isključi struju u celom stanu",
-    "everythingHint": "Glavni osigurač",
     "controlledBy": "Upravlja se preko",
-    "controlledByHint": "Ovo je relej pametne kuće i ne prekida strujno kolo pouzdano. Pre rada na instalaciji isključite osigurač iznad njega."
+    "controlledByHint": "Ovo je relej pametne kuće i ne prekida strujno kolo pouzdano. Pre rada na instalaciji isključite gore navedeni uređaj, a ako ih je više, sve.",
+    "switchOffAll": "Isključite sve: broj uređaja {n}, jedan nije dovoljan",
+    "networked": "{ids}: umrežen, mogao bi ponovo da se uključi na daljinu. Pre rada obezbedite od ponovnog uključenja i proverite da nema napona.",
+    "unclear": {
+      "title": "Nije jasno šta treba isključiti",
+      "known": "Poznati uređaji; podaci ne dokazuju da su dovoljni",
+      "hint": "Smatrajte da je instalacija pod naponom dok na licu mesta ne proverite da nije.",
+      "no-source": "{device}: napajanje nije uneto",
+      "unknown-feeder": "{device}: napajanje {other} nije u ovoj tabli",
+      "loop": "{device}: napaja sam sebe preko drugih uređaja",
+      "open-input": "{device}: izvor drugog ulaza nije unet",
+      "conflict": "{device}: prema polju ga napaja {other}, ali veze klema navode nešto drugo",
+      "tied-output": "{device}: izlaz je spojen sa izlazom uređaja {other}, moguće je povratno napajanje"
+    }
   },
   "emergency": {
     "title": "Nešto je izbacilo",
@@ -643,6 +655,10 @@
       "clamps-exceeded": {
         "title": "Previše provodnika na klemi",
         "hint": "Klema {terminal} uređaja {device} ima {count} veza, a samo {clamps} mesta stezanja."
+      },
+      "upstream-conflict": {
+        "title": "Protivrečno napajanje",
+        "hint": "{device}: ručno je uneto napajanje {upstream}, a veze klema navode {feeders}. Proverite koje su kleme ulazi, a koje izlazi; češljasta šina ih je možda zamenila."
       }
     },
     "rules": {
@@ -926,7 +942,8 @@
       "color": "Boja",
       "catalogModel": "Model",
       "catalogGeneric": "Opšti",
-      "catalogHint": "Izaberite proizvod da preuzmete podatke proizvođača i oznake klema. Sve ostaje izmenljivo."
+      "catalogHint": "Izaberite proizvod da preuzmete podatke proizvođača i oznake klema. Sve ostaje izmenljivo.",
+      "dropUpstream": "Ukloni ručni unos {id}"
     },
     "smart": {
       "title": "Magistrala pametne kuće",
@@ -1175,7 +1192,9 @@
       "last": "Do",
       "side": "Strana",
       "conductors": "Faze",
-      "feed": "Napajanje"
+      "feed": "Napajanje",
+      "turned": "Ulazi i izlazi prilagođeni češljastoj šini: {ids}. Proverite.",
+      "kept": "Ulazi i izlazi nisu promenjeni: {ids}. Ovi uređaji napajaju šinu ili su već drugačije povezani. Proverite."
     }
   },
   "landing": {

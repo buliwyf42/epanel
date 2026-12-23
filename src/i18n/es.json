@@ -346,9 +346,21 @@
     "alsoCuts": "También lo cortan:",
     "openInPanel": "Ver en el cuadro",
     "everything": "Cortar la corriente de todo el piso",
-    "everythingHint": "Interruptor general",
     "controlledBy": "Controlado mediante",
-    "controlledByHint": "Es un relé domótico y no corta el circuito de forma fiable. Baja el automático que tiene por encima antes de tocar cables."
+    "controlledByHint": "Es un relé domótico y no corta el circuito de forma fiable. Antes de tocar cables, desconecta el dispositivo indicado arriba o, si hay varios, todos.",
+    "switchOffAll": "Desconecta todos: {n} dispositivos, uno solo no basta",
+    "networked": "{ids}: conectado a la red, podría volver a conectarse a distancia. Antes de trabajar, asegúralo contra la reconexión y comprueba la ausencia de tensión.",
+    "unclear": {
+      "title": "No está claro qué hay que desconectar",
+      "known": "Dispositivos conocidos; los datos no demuestran que basten",
+      "hint": "Considera la instalación con tensión hasta comprobar in situ que no la tiene.",
+      "no-source": "{device}: sin alimentación indicada",
+      "unknown-feeder": "{device}: su alimentación {other} no está en este cuadro",
+      "loop": "{device}: se alimenta a sí mismo a través de otros dispositivos",
+      "open-input": "{device}: falta indicar la fuente de una segunda entrada",
+      "conflict": "{device}: según su campo lo alimenta {other}, pero las conexiones de bornes indican otra cosa",
+      "tied-output": "{device}: su salida está unida a una salida de {other}; puede recibir tensión por detrás"
+    }
   },
   "emergency": {
     "title": "Ha saltado algo",
@@ -643,6 +655,10 @@
       "clamps-exceeded": {
         "title": "Demasiados conductores en una borna",
         "hint": "La borna {terminal} de {device} tiene {count} conexiones y solo {clamps} puntos de apriete."
+      },
+      "upstream-conflict": {
+        "title": "Alimentación contradictoria",
+        "hint": "{device}: se indicó {upstream} a mano como alimentación, pero las conexiones de bornes indican {feeders}. Revisa qué bornes son entradas y salidas; un peine puede haberlas invertido."
       }
     },
     "rules": {
@@ -926,7 +942,8 @@
       "color": "Color",
       "catalogModel": "Modelo",
       "catalogGeneric": "Genérico",
-      "catalogHint": "Elige un producto para copiar los datos del fabricante y las marcas de bornas. Todo sigue editable."
+      "catalogHint": "Elige un producto para copiar los datos del fabricante y las marcas de bornas. Todo sigue editable.",
+      "dropUpstream": "Quitar la entrada manual {id}"
     },
     "smart": {
       "title": "Bus domótico",
@@ -1175,7 +1192,9 @@
       "last": "Hasta",
       "side": "Lado",
       "conductors": "Fases",
-      "feed": "Alimentación"
+      "feed": "Alimentación",
+      "turned": "Entradas y salidas adaptadas al peine: {ids}. Compruébalo.",
+      "kept": "Entradas y salidas sin cambios: {ids}. Estos dispositivos alimentan el peine o ya están cableados de otra forma. Compruébalo."
     }
   },
   "landing": {

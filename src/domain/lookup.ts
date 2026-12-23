@@ -1,5 +1,6 @@
 import type Fuse from 'fuse.js'
 import type { PowerGraph } from './graph'
+import { createIsolation, type Unclear } from './isolation'
 import type { PlacedItem, RowLayout } from './layout'
 import { locate } from './layout'
 import type { Device, PanelData, PlanPoint, Room } from './model'
@@ -44,30 +45,36 @@ export function buildSearch(data: PanelData, FuseCtor: typeof Fuse) {
   }
 }
 
-export interface SwitchOffAnswer {
-  // the closest isolating device: flipping it disturbs the fewest other points
+export interface SwitchOffSpot {
   device: Device
   place?: PlacedItem
-  // isolating devices further up the chain that also cut this point, nearest first
+}
+
+export interface SwitchOffAnswer {
+  // every one of these has to be off: the closest isolating device on each feeder
+  required: SwitchOffSpot[]
+  // isolating devices further up that cut this point on their own, nearest first
   alternatives: Device[]
+  // why the data does not prove that `required` is enough; empty when it does
+  unclear: Unclear[]
   // a bus actuator or contactor that switches the point but does not isolate it
   controlledBy?: Device
 }
 
 export function whatToSwitchOff(g: PowerGraph, layout: RowLayout[], point: PlanPoint): SwitchOffAnswer | undefined {
-  if (!point.device) return undefined
-  const feed = g.byId.get(point.device)
+  const feed = point.device ? g.byId.get(point.device) : undefined
   if (!feed) return undefined
-  const chain = [feed, ...g.ancestors(feed.id)].filter((d) => ISOLATING_TYPES.includes(d.type))
-  const device = chain[0]
-  if (!device) return undefined
+  const { required, alternatives, unclear } = createIsolation(g).isolate(feed.id)
   return {
-    device,
-    place: locate(layout, device.id),
-    alternatives: chain.slice(1),
+    required: required.map((device) => ({ device, place: locate(layout, device.id) })),
+    alternatives,
+    unclear,
     controlledBy: ISOLATING_TYPES.includes(feed.type) ? undefined : feed,
   }
 }
+
+// the isolating devices that carry a bus or network interface, so something other than a hand could close them again
+export const networked = (devices: readonly Device[]): Device[] => devices.filter((d) => d.smart)
 
 export function devicesForRoom(g: PowerGraph, data: PanelData, roomId: string): Device[] {
   const ids = new Set(data.points.filter((p) => p.room === roomId && p.device).map((p) => p.device!))
