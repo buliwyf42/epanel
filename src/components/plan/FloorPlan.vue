@@ -22,6 +22,8 @@ const props = withDefaults(
     interactive?: boolean
     mini?: boolean
     showRoutes?: boolean
+    // cable runs of the selection; shown even when their layer is off
+    litRoutes?: Set<string>
     // render every layer regardless of ui toggles (editor, print)
     allLayers?: boolean
     cursor?: string
@@ -58,6 +60,7 @@ const layer = (k: keyof typeof ui.planLayers) => props.allLayers || ui.planLayer
 const routesVisible = computed(() => props.showRoutes ?? layer('routes'))
 const visibleRoutes = computed(() =>
   d.value.routes.filter((r) => {
+    if (props.litRoutes?.has(r.id)) return true
     if (r.kind === 'power') return routesVisible.value
     if (r.kind === 'bus') return layer('bus') || routesVisible.value
     return layer('lowvoltage') || routesVisible.value
@@ -147,8 +150,9 @@ function routeColor(device?: string) {
   return dev ? TYPE_ACCENT[dev.type] : '#888'
 }
 
-function routeLit(device?: string) {
-  return !!device && litDevices.value.has(device)
+function routeLit(r: Route) {
+  if (props.litRoutes) return props.litRoutes.has(r.id)
+  return !!r.device && litDevices.value.has(r.device)
 }
 
 function onPointClick(id: string) {
@@ -278,7 +282,7 @@ defineExpose({ pz })
         <g
           v-for="r in visibleRoutes"
           :key="r.id"
-          :class="{ 'cursor-pointer': clickableRoutes, 'opacity-25': selectedRoute && selectedRoute !== r.id }"
+          :class="{ 'cursor-pointer': clickableRoutes, 'opacity-25': selectedRoute ? selectedRoute !== r.id : litRoutes?.size && !litRoutes.has(r.id) }"
           class="transition-opacity"
           @click.stop="clickableRoutes && !pz.wasDrag() && emit('route', r.id)"
         >
@@ -296,10 +300,10 @@ defineExpose({ pz })
             fill="none"
             :stroke="routeStroke(r)"
 :stroke-dasharray="r.mount === 'ceiling' ? '1 7' : r.kind === 'power' ? undefined : r.kind === 'low' ? '3 6' : '10 7'"
-            :stroke-width="routeLit(r.device) || selectedRoute === r.id ? 5 : 3"
+            :stroke-width="routeLit(r) || selectedRoute === r.id ? 5 : 3"
             stroke-linecap="round"
             stroke-linejoin="round"
-            :class="{ 'flow-line': routeLit(r.device) || selectedRoute === r.id }"
+            :class="{ 'flow-line': routeLit(r) || selectedRoute === r.id }"
           />
         </g>
       </g>

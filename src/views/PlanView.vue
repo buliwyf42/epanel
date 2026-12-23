@@ -15,6 +15,7 @@ import SwitchOffCard from '@/components/common/SwitchOffCard.vue'
 import { POINT_COLORS, POINT_ICONS } from '@/components/common/kinds'
 import FloorPlan from '@/components/plan/FloorPlan.vue'
 import { areaM2 } from '@/domain/geometry'
+import { routesFor } from '@/domain/leads'
 import { devicesForRoom } from '@/domain/lookup'
 import { POINT_KINDS } from '@/domain/model'
 import { useSimulation } from '@/composables/useSimulation'
@@ -43,6 +44,8 @@ const roomId = ref<string | null>(null)
 const deviceId = ref<string | null>(null)
 const photoId = ref<string | null>(null)
 const routeId = ref<string | null>(null)
+// the point whose circuit and cable runs are lit; like the wires in the panel it outlives the drawer on a phone
+const tracedId = ref<string | null>(null)
 
 watch(
   () => route.query,
@@ -51,6 +54,8 @@ watch(
     roomId.value = typeof q.room === 'string' ? q.room : null
     deviceId.value = typeof q.device === 'string' ? q.device : null
     routeId.value = typeof q.route === 'string' ? q.route : null
+    if (pointId.value) tracedId.value = pointId.value
+    else if (roomId.value || deviceId.value || routeId.value) tracedId.value = null
   },
   { immediate: true },
 )
@@ -59,15 +64,29 @@ function setQuery(q: Record<string, string | undefined>) {
   router.replace({ path: '/plan', query: Object.fromEntries(Object.entries(q).filter(([, v]) => v)) })
 }
 
+function clearSelection() {
+  tracedId.value = null
+  setQuery({})
+}
+
 const point = computed(() => data.data?.points.find((p) => p.id === pointId.value))
+const traced = computed(() => data.data?.points.find((p) => p.id === tracedId.value))
 const room = computed(() => data.data?.rooms.find((r) => r.id === roomId.value))
 const device = computed(() => (deviceId.value ? data.graph?.byId.get(deviceId.value) : undefined))
 const cableRun = computed(() => data.data?.routes.find((r) => r.id === routeId.value))
 
 const highlight = computed(() => {
   if (device.value && data.graph) return new Set(data.graph.pointsOf(device.value.id).map((p) => p.id))
-  if (point.value?.device && data.graph) return new Set(data.graph.pointsOf(point.value.device, false).map((p) => p.id))
+  if (traced.value?.device && data.graph) return new Set(data.graph.pointsOf(traced.value.device, false).map((p) => p.id))
   return undefined
+})
+
+const litRoutes = computed(() => {
+  const d = data.data
+  const g = data.graph
+  if (!d || !g || !(device.value || traced.value)) return undefined
+  const devices = device.value ? [device.value.id, ...g.descendants(device.value.id).map((x) => x.id)] : traced.value?.device ? [traced.value.device] : []
+  return new Set(routesFor(d, new Set(devices), traced.value).map((r) => r.id))
 })
 
 const { deadPoints, unclearPoints } = useSimulation()
@@ -82,11 +101,13 @@ function onPoint(id: string) {
     ui.toggleOff(p.device)
     return
   }
+  // a second tap takes the marking away again
+  if (tracedId.value === id) return clearSelection()
   setQuery({ point: id })
 }
 
 function onRoom(id: string) {
-  if (pointId.value || deviceId.value) return setQuery({})
+  if (tracedId.value || deviceId.value) return clearSelection()
   setQuery(roomId.value === id ? {} : { room: id })
 }
 
@@ -148,37 +169,42 @@ const kindsPresent = computed(() => POINT_KINDS.filter((k) => data.data?.points.
           :highlight-points="highlight"
           :dead-points="dead"
           :unclear-points="unclear"
-          :focus-point="pointId"
+          :focus-point="tracedId"
           :selected-route="routeId"
           :show-routes="ui.planLayers.routes || ui.planLayers.lowvoltage || ui.planLayers.bus || !!device"
+          :lit-routes="litRoutes"
           @point="onPoint"
           @route="(id) => setQuery({ route: id })"
-          @canvas="setQuery({})"
+          @canvas="clearSelection()"
         />
         <FloorPlan
           v-else
           :highlight-points="highlight"
           :highlight-room="roomId"
-          :focus-point="pointId"
+          :focus-point="tracedId"
           :dead-points="dead"
           :unclear-points="unclear"
           :show-routes="ui.planLayers.routes || !!device"
+          :lit-routes="litRoutes"
           @point="onPoint"
           @room="onRoom"
           clickable-routes
           :selected-route="routeId"
           @photo="(id) => (photoId = id)"
           @route="(id) => setQuery({ route: id })"
-          @canvas="setQuery({})"
+          @canvas="clearSelection()"
         />
-        <div v-if="!hasSelection && !ui.simulate" class="pointer-events-none absolute top-3 left-3 rounded-lg bg-background/80 px-3 py-1.5 text-xs text-muted-foreground backdrop-blur">
+        <div v-if="!hasSelection && !litRoutes && !ui.simulate" class="pointer-events-none absolute top-3 left-3 rounded-lg bg-background/80 px-3 py-1.5 text-xs text-muted-foreground backdrop-blur">
           {{ t('plan.hint') }}
+        </div>
+        <div v-if="litRoutes" class="pointer-events-none absolute top-3 left-3 max-w-[calc(100%-1.5rem)] rounded-lg bg-background/80 px-3 py-1.5 text-xs text-muted-foreground backdrop-blur" aria-live="polite">
+          {{ litRoutes.size ? t('plan.leads.some', { n: litRoutes.size }) : t('plan.leads.none') }}
         </div>
       </div>
 
       <aside v-if="wide" data-tour="plan-aside" class="no-print w-96 shrink-0 overflow-y-auto rounded-2xl border bg-card p-5">
         <template v-if="hasSelection">
-          <button class="float-right -mt-1 -mr-1 rounded-md p-1 text-muted-foreground hover:bg-accent" :aria-label="t('common.close')" @click="setQuery({})">
+          <button class="float-right -mt-1 -mr-1 rounded-md p-1 text-muted-foreground hover:bg-accent" :aria-label="t('common.close')" @click="clearSelection()">
             <X class="size-4" />
           </button>
           <SwitchOffCard v-if="point" :key="point.id" :point="point" />

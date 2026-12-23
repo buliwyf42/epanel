@@ -315,6 +315,23 @@
     "outside": {
       "title": "Fuera del cuadro",
       "account": "Número de contrato:"
+    },
+    "leads": {
+      "title": "Cables de {id}: {n}",
+      "none": "No hay conexiones registradas para {id}.",
+      "schematic": "Esquemático: las conexiones constan en los datos, el recorrido real dentro del cuadro no.",
+      "noConductor": "conductor no indicado",
+      "byHand": "solo consta «Alimentado desde», borne desconocido",
+      "unclear": "no seguro",
+      "hide": "Ocultar",
+      "show": "Ver los cables en el cuadro ({n})",
+      "points": "Ver en el plano los puntos que alimenta ({n})",
+      "doubt": {
+        "unknown-target": "El otro extremo falta en los datos",
+        "conductor-mismatch": "Los dos extremos indican conductores distintos",
+        "conflict": "«Alimentado desde» y los bornes se contradicen",
+        "direction": "Dos salidas unidas, sentido desconocido"
+      }
     }
   },
   "plan": {
@@ -337,7 +354,11 @@
     "simStatus": "Puntos sin corriente: {n}. Apagados:",
     "deviceHighlight": "Puntos resaltados: {n}",
     "roomDevices": "Circuitos de esta estancia",
-    "wet": "zona húmeda"
+    "wet": "zona húmeda",
+    "leads": {
+      "some": "Recorridos de cable registrados: {n}",
+      "none": "No hay ningún recorrido de cable registrado para esto."
+    }
   },
   "find": {
     "title": "¿Qué desconecto?",

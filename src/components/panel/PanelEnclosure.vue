@@ -9,6 +9,9 @@ import { useUi } from '@/stores/ui'
 import DeviceModule from './DeviceModule.vue'
 import PanelDefs from './PanelDefs.vue'
 import { HEIGHT, MODULE, RAIL_PAD, ROW_GAP } from './geometry'
+import { drawLeads } from './leadPaths'
+import type { Lead } from '@/domain/leads'
+import { leadColor } from './leadColors'
 
 const props = withDefaults(
   defineProps<{
@@ -18,8 +21,10 @@ const props = withDefaults(
     // editor mode: free rail space and blanks become "+" targets
     addable?: boolean
     activeSlot?: { row: number; index: number } | null
+    // the wiring of one device, drawn over the enclosure
+    leads?: readonly Lead[]
   }>(),
-  { interactive: true, focus: null, onlyRow: undefined, addable: false, activeSlot: null },
+  { interactive: true, focus: null, onlyRow: undefined, addable: false, activeSlot: null, leads: () => [] },
 )
 const emit = defineEmits<{ select: [id: string]; add: [row: number, index: number] }>()
 
@@ -59,7 +64,19 @@ const issueByDevice = computed(() => {
   return m
 })
 
-const focusSet = computed(() => (props.focus ? new Set([props.focus]) : ui.highlighted))
+const drawing = computed(() => {
+  if (!props.leads.length || props.onlyRow !== undefined) return undefined
+  const x0 = frame + RAIL_PAD
+  return drawLeads(props.leads, data.layout, [...combsByRow.value.values()].flat(), { x0, x1: x0 + maxModules.value * MODULE, rowY })
+})
+const wired = computed(() => new Set(props.leads.flatMap((l) => [l.from.device.id, ...(l.to ? [l.to.device.id] : [])])))
+
+const focusSet = computed(() => {
+  if (props.focus) return new Set([props.focus])
+  // both ends of a drawn wire stay readable, unless another device is being pointed at
+  if (wired.value.size && (!ui.hoverDevice || wired.value.has(ui.hoverDevice))) return new Set([...ui.highlighted, ...wired.value])
+  return ui.highlighted
+})
 const anyFocus = computed(() => focusSet.value.size > 0)
 
 function rowY(i: number) {
@@ -203,7 +220,7 @@ function label(id: string) {
         v-for="pc in combsByRow.get(onlyRow ?? ri) ?? []"
         :key="'comb-' + pc.comb.id"
         class="comb"
-        :class="{ 'is-editable': addable, 'is-selected': addable && ui.selectedComb === pc.comb.id }"
+        :class="{ 'is-editable': addable, 'is-selected': addable && ui.selectedComb === pc.comb.id, 'is-wired': drawing?.combs.has(pc.comb.id) }"
         aria-hidden="true"
         @click="addable && editComb(pc.comb.id)"
       >
@@ -224,6 +241,22 @@ function label(id: string) {
         <text :x="pc.start * MODULE + 6" :y="pc.comb.side === 'top' ? 7 : HEIGHT - 3" class="combl">{{ pc.comb.id }} · {{ pc.comb.conductors.join('') }}</text>
       </g>
     </g>
+
+    <!-- the page says in words what is drawn here -->
+    <g v-if="drawing" class="leads" aria-hidden="true" data-testid="leads">
+      <g v-for="p in drawing.paths" :key="p.lead.key" :data-lead="p.lead.key" :class="{ 'is-byhand': p.lead.byHand, 'is-doubt': p.lead.doubt }">
+        <template v-if="p.points.length">
+          <polyline :points="p.points.join(' ')" class="lead-casing" />
+          <polyline :points="p.points.join(' ')" class="lead" :stroke="p.lead.doubt ? 'var(--warn)' : leadColor(p.lead.conductor)" />
+          <polyline v-if="p.lead.conductor === 'PE' && !p.lead.doubt" :points="p.points.join(' ')" class="lead lead-pe" />
+        </template>
+        <circle v-for="([x, y], i) in p.screws" :key="i" :cx="x" :cy="y" r="5.5" :fill="p.lead.doubt ? 'var(--warn)' : leadColor(p.lead.conductor)" stroke="#fff" stroke-width="1.8" />
+      </g>
+      <g v-for="(tag, i) in drawing.tags" :key="i" :transform="`translate(${tag.x}, ${tag.y})`">
+        <rect :x="tag.anchor === 'start' ? -6 : 6 - tag.text.length * 7.3 - 12" y="-10" :width="tag.text.length * 7.3 + 12" height="20" rx="4" class="lead-tag" :class="{ 'is-doubt': tag.doubt }" />
+        <text y="4" :text-anchor="tag.anchor" class="lead-tagl">{{ tag.text }}</text>
+      </g>
+    </g>
   </svg>
 </template>
 
@@ -241,6 +274,48 @@ function label(id: string) {
 }
 .comb.is-selected {
   filter: drop-shadow(0 0 2px var(--color-primary, #2563eb));
+}
+.comb.is-wired {
+  filter: drop-shadow(0 0 2px var(--live)) drop-shadow(0 0 2px var(--live));
+}
+.leads {
+  pointer-events: none;
+}
+.lead,
+.lead-casing {
+  fill: none;
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.lead-casing {
+  stroke: #fff;
+  stroke-width: 6.4;
+  stroke-opacity: 0.9;
+}
+.lead-pe {
+  stroke: #facc15;
+  stroke-dasharray: 7 7;
+  stroke-linecap: butt;
+}
+.is-byhand .lead {
+  stroke-dasharray: 10 6;
+  stroke-linecap: butt;
+}
+.is-doubt .lead {
+  stroke-dasharray: 3 6;
+}
+.lead-tag {
+  fill: #fff;
+  stroke: #57534e;
+}
+.lead-tag.is-doubt {
+  stroke: var(--warn);
+  stroke-width: 2;
+}
+.lead-tagl {
+  font: 600 12px var(--font-mono);
+  fill: #26251f;
 }
 .device-hit:focus-visible {
   outline: none;

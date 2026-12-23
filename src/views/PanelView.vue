@@ -4,7 +4,7 @@ import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import { useOpenedOnce } from '@/composables/useOpenedOnce'
 import { useRoute, useRouter } from 'vue-router'
 import { useMediaQuery } from '@vueuse/core'
-import { ArrowUpFromLine, FilterX, MapPin, Power, RotateCcw, ScanSearch, TriangleAlert, X, ZoomIn, ZoomOut } from '@lucide/vue'
+import { ArrowUpFromLine, Cable, FilterX, MapPin, Power, RotateCcw, ScanSearch, TriangleAlert, X, ZoomIn, ZoomOut } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
@@ -15,8 +15,10 @@ import PanelEnclosure from '@/components/panel/PanelEnclosure.vue'
 import OutsideDevices from '@/components/panel/OutsideDevices.vue'
 import PanelList from '@/components/panel/PanelList.vue'
 import PanelViewToggle from '@/components/panel/PanelViewToggle.vue'
+import LeadsLegend from '@/components/panel/LeadsLegend.vue'
 import { TYPE_ACCENT } from '@/components/panel/geometry'
 import { DEVICE_TYPES, SMART_TYPES, type DeviceType } from '@/domain/model'
+import { createLeads } from '@/domain/leads'
 import { useSimulation } from '@/composables/useSimulation'
 import { useText } from '@/composables/useText'
 import { useData } from '@/stores/data'
@@ -41,8 +43,28 @@ watch(
   { immediate: true },
 )
 
+// the device whose wires are drawn. It follows the selection, but outlives the drawer: on a phone the drawer covers the
+// panel, so the wires are only seen once it is closed
+const wiredDevice = ref<string | null>(ui.selectedDevice)
+watch(
+  () => ui.selectedDevice,
+  (id) => {
+    if (id || wide.value) wiredDevice.value = id
+  },
+)
+const leadsOf = computed(() => (data.data && data.graph ? createLeads(data.data, data.graph).leadsOf : undefined))
+const leads = computed(() => (wiredDevice.value ? (leadsOf.value?.(wiredDevice.value) ?? []) : []))
+
+function hideLeads() {
+  wiredDevice.value = null
+  ui.select(null)
+}
+
 function onSelect(id: string) {
-  ui.select(ui.selectedDevice === id ? null : id)
+  // in the list there are no wires to take away
+  const shown = ui.panelView === 'visual' ? wiredDevice.value : ui.selectedDevice
+  if (shown === id) hideLeads()
+  else ui.select(id)
 }
 
 watch(
@@ -204,10 +226,11 @@ watch(
       <div class="min-w-0">
         <div v-if="ui.panelView === 'visual'" data-tour="panel-board" class="overflow-x-auto rounded-2xl">
           <div :class="zoomed ? 'w-[1100px]' : 'mx-auto max-w-[900px]'">
-            <PanelEnclosure @select="onSelect" />
+            <PanelEnclosure :leads="leads" @select="onSelect" />
           </div>
         </div>
         <PanelList v-else data-tour="panel-board" @select="onSelect" />
+        <LeadsLegend v-if="ui.panelView === 'visual' && wiredDevice && data.graph?.byId.has(wiredDevice)" :id="wiredDevice" :leads="leads" :points="data.graph.pointsOf(wiredDevice, false).length" @hide="hideLeads" />
         <div v-if="ui.panelView === 'visual'" class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">
           <span class="flex items-center gap-1.5"><span class="inline-block h-2 w-3 rounded-sm bg-[#d93a2b]" /> {{ t('panel.legend.on') }}</span>
           <span class="flex items-center gap-1.5"><span class="inline-block h-2 w-3 rounded-sm bg-[#2f9e44]" /> {{ t('panel.legend.off') }}</span>
@@ -250,6 +273,7 @@ watch(
         <DrawerTitle class="sr-only">{{ ui.selectedDevice }}</DrawerTitle>
         <DrawerDescription class="sr-only">{{ t('panel.details') }}</DrawerDescription>
         <div class="overflow-y-auto px-5 pt-2 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+          <Button v-if="ui.panelView === 'visual' && leads.length" variant="outline" size="sm" class="mb-4 w-full" @click="drawerOpen = false"><Cable /> {{ t('panel.leads.show', { n: leads.length }) }}</Button>
           <DeviceDetails v-if="ui.selectedDevice" :id="ui.selectedDevice" :key="ui.selectedDevice" />
         </div>
       </DrawerContent>

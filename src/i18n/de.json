@@ -315,6 +315,23 @@
     "outside": {
       "title": "Außerhalb des Verteilers",
       "account": "Kundennummer:"
+    },
+    "leads": {
+      "title": "Leitungen von {id}: {n}",
+      "none": "Zu {id} sind keine Verbindungen eingetragen.",
+      "schematic": "Schematisch: Die Verbindungen stehen in den Daten, der tatsächliche Weg im Verteiler nicht.",
+      "noConductor": "Leiter nicht eingetragen",
+      "byHand": "nur „Gespeist von“ eingetragen, Klemme unbekannt",
+      "unclear": "nicht eindeutig",
+      "hide": "Ausblenden",
+      "show": "Leitungen im Verteiler ansehen ({n})",
+      "points": "Versorgte Punkte im Plan ansehen ({n})",
+      "doubt": {
+        "unknown-target": "Gegenstelle fehlt in den Daten",
+        "conductor-mismatch": "An beiden Enden sind verschiedene Leiter eingetragen",
+        "conflict": "„Gespeist von“ und Klemmen widersprechen sich",
+        "direction": "Zwei Ausgänge verbunden, Flussrichtung unbekannt"
+      }
     }
   },
   "plan": {
@@ -337,7 +354,11 @@
     "simStatus": "Stromlose Punkte: {n}. Abgeschaltet:",
     "deviceHighlight": "Hervorgehobene Punkte: {n}",
     "roomDevices": "Stromkreise in diesem Raum",
-    "wet": "Nassbereich"
+    "wet": "Nassbereich",
+    "leads": {
+      "some": "Eingetragene Leitungswege: {n}",
+      "none": "Hierfür ist kein Leitungsweg eingetragen."
+    }
   },
   "find": {
     "title": "Was abschalten?",
