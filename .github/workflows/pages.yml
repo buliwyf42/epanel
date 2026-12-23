@@ -2,7 +2,7 @@ name: Pages
 
 on:
   push:
-    # homelab is where the work happens: it is checked, but only main is published
+    # homelab is where the work happens: it is checked, but only main is published, also when started by hand
     branches: [main, homelab]
   pull_request:
   workflow_dispatch:
@@ -42,12 +42,12 @@ jobs:
           if [[ "$repo" == *.github.io ]]; then export BASE_PATH=/; else export BASE_PATH="/$repo/"; fi
           npx vite build
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: dist
 
   deploy:
-    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:
